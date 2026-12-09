@@ -1,0 +1,110 @@
+---
+title: "This Portfolio"
+org: "Independent"
+year: "2026"
+role: "Design and build"
+order: 5
+tint: "ash"
+summary: "A portfolio whose home page is a capsule machine: scroll turns the handle, and each project comes out as a capsule."
+hook: "A grid of thumbnails shows the work, not how its author builds an interface."
+tagline: "One object on the home page,"
+taglineAccent: "and plain pages behind it."
+brief:
+  problem: "A portfolio is usually a grid of thumbnails. It shows the work and says nothing about how its author builds an interface."
+  did: "Built the home page as one scroll-driven scene around a capsule machine, and kept every case study a plain white page that reads without it."
+  result: "The site you are reading. Each project is one content file, the machine turns by scroll or by dragging its handle, and reduced motion gets a still version. It has not been tested on Safari or on phones yet."
+cover: "/projects/portfolio/home.webp"
+coverAlt: "The home page: a chrome capsule machine full of ivory capsules on a black ground, beside the introduction."
+stack:
+  - "Next.js 16 (App Router)"
+  - "React 19"
+  - "TypeScript"
+  - "Tailwind CSS 4"
+  - "GSAP ScrollTrigger"
+  - "Lenis"
+---
+
+<Section
+  eyebrow="The idea"
+  title="The projects come out of a machine."
+  lead="I wanted the home page to be one object a visitor operates, and everything behind it to be as plain as a document."
+>
+
+The home page is a black room with a capsule machine in it. Scrolling turns
+the handle, one capsule per project drops out, and each opens over its own
+card. Pressing a card grows it to the full screen and turns the room white.
+
+A case study is the opposite: a white page of text and screenshots. The capsule
+appears there twice, at the top in the project's colour and at the bottom as
+the way to the next one.
+
+<Spec
+  rows={[
+    ["Home", "One pinned scene, scrubbed by the scroll position. Scrolling back plays it in reverse"],
+    ["Handle", "Can be dragged with a mouse or pen. The pointer's angle is converted to a scroll position, so the handle and the scrollbar are two controls on the same timeline"],
+    ["Case studies", "One MDX file per project. The file's frontmatter creates the capsule, the card, the row in the list and the page"],
+    ["Reduced motion", "No pinned scene. The machine is a still image and the cards are an ordinary grid"],
+  ]}
+/>
+
+<Note>
+The machine, the capsules and the films of them are AI-generated renders, made
+in Higgsfield. The layout, the motion and the code that plays them are mine.
+</Note>
+
+</Section>
+
+<Section
+  eyebrow="Three decisions"
+  title="The motion is data, and the links are real links."
+>
+
+<Cards
+  items={[
+    [
+      "The timing lives in one file.",
+      "Every beat of the scene is a pair of numbers between 0 and 1 in a single module. The component that plays it holds wiring and no numbers, so retiming the scene is an edit to that file.",
+    ],
+    [
+      "The cards are anchors in the document.",
+      "The animation moves the cards; it is not the cards. Each is a link that can be reached by tab and works before any script has run.",
+    ],
+    [
+      "The film is registered to the still.",
+      "The opening is a rendered film that hands over to a still machine. The two did not line up: the film's sphere was 1.2% wider and 0.7% shorter. Fitting the two axes separately removed the jump.",
+    ],
+  ]}
+/>
+
+<Figure
+  src="/projects/portfolio/case.webp"
+  alt="The top of a case study: a clay-coloured open capsule, the title Bidsight, two buttons and the first screenshot, on a white page."
+  caption="A case study. The capsule keeps the project's colour; nothing else on the page does."
+/>
+
+</Section>
+
+<Section
+  eyebrow="What changed"
+  title="The first version had the capsule everywhere."
+>
+
+In the first version the capsule appeared in seven places, each case study had
+its own tinted dark ground, and the summary at the top of a page was drawn as
+a capsule that opened as it was scrolled to. It read as younger than the work
+it was presenting.
+
+I took the capsule out of the case-study bodies and made those pages white.
+The capsule is now only where a visitor enters or leaves a project. The home
+scene lost its first act as well: the introduction used to come out of a
+capsule of its own, and now has an About page, which cut the scroll to a
+little over half its length.
+
+### What is still open
+
+- The site has only been checked in a desktop Chromium browser and its mobile
+  emulation. Safari and real phones are untested.
+- Dragging the handle is mouse and pen only. On a touch screen the same
+  gesture has to scroll the page.
+
+</Section>

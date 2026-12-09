@@ -1,26 +1,1029 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Tokens.
+
+   A black room and one object in it. Nothing else on the page is allowed to
+   be as interesting as the machine: one sans face, one grey for secondary
+   text, one blue for anything that can be pressed, and surfaces that differ
+   from the ground by a few percent of lightness rather than by a border.
+   --------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* The room */
+  --void: #000000; /* page */
+  --void-lift: #161617; /* tiles */
+  --rule: #2c2c2e; /* hairlines, used rarely */
+
+  /* Type */
+  --mist: #f5f5f7; /* primary */
+  --mist-dim: #a1a1a6; /* secondary */
+  --mist-faint: #86868b; /* metadata */
+
+  /* The object. These are the machine's own materials and do not change
+     with the room — that is the point of staging rather than restyling. */
+  --body: #edeae4; /* matte off-white */
+  --charcoal: #232323;
+  --charcoal-soft: #2e2e2e;
+  --aluminium: #b9bcbe;
+  --aluminium-dark: #8f9396;
+  --aluminium-light: #d7dadb;
+
+  /* The one interactive colour: links, the button, the focus ring. */
+  /* The one colour on the site, and it is the capsules' own: the warm ivory
+     sampled from the capsule render. */
+  --signal: #e9e4d8;
+  --signal-fill: #e9e4d8;
+  --signal-ink: #0b0b0c;
+
+  /* Capsule tints, muted, one per project */
+  --tint-plum: #c9a6cf;
+  --tint-clay: #c4a79b;
+  --tint-sage: #a8b4a3;
+  --tint-ash: #b1aab8;
+  --tint-iris: #a3acd9;
+  --tint-mint: #a3cdb0;
+
+  --measure: 34rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 520ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--void);
+  --color-void-lift: var(--void-lift);
+  --color-rule: var(--rule);
+  --color-mist: var(--mist);
+  --color-mist-dim: var(--mist-dim);
+  --color-mist-faint: var(--mist-faint);
+
+  --color-body: var(--body);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-aluminium: var(--aluminium);
+  --color-aluminium-dark: var(--aluminium-dark);
+  --color-aluminium-light: var(--aluminium-light);
+  --color-signal: var(--signal);
+  --color-signal-fill: var(--signal-fill);
+
+  --color-tint-plum: var(--tint-plum);
+  --color-tint-clay: var(--tint-clay);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-ash: var(--tint-ash);
+  --color-tint-iris: var(--tint-iris);
+  --color-tint-mint: var(--tint-mint);
+
+  /* San Francisco where the system has it, Geist everywhere else. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Lenis drives scrolling on the client; native smooth scroll would fight it. */
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  background: var(--void);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--mist);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--void);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* In the base layer, so a utility on the element (mt-6, mx-auto) wins. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+}
+
+/* Headlines: the same face as everything else, heavier and set tight. Size
+   does the work; there is no second typeface on the site. */
+.display {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--signal-fill);
+  color: var(--signal-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------------- */
+
+/* Secondary information: smaller and grey, same face. */
+.meta {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  letter-spacing: -0.016em;
+  color: var(--mist-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one button shape on the site. */
+.pill {
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 0.875rem;
+  background: var(--signal-fill);
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--signal-ink);
+  transition:
+    background-color var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+.pill:hover {
+  background: var(--pill-hover, #fff);
+}
+.pill:active {
+  transform: scale(0.98);
+}
+
+/* A text link: a hairline in the capsule's ivory under the words, and the
+   capsule itself in front of them, which turns when the link is pointed at. */
+.link {
+  color: var(--mist);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  text-decoration-color: color-mix(in srgb, var(--signal) 32%, transparent);
+  transition: text-decoration-color var(--dur-base) var(--ease-out-soft);
+}
+.link::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.5em;
+  vertical-align: -0.2em;
+  background: url(/machine/capsule-closed.webp) center / contain no-repeat;
+  transition: transform 500ms var(--ease-out-soft);
+}
+.group:hover .link,
+a.link:hover {
+  text-decoration-color: var(--signal);
+}
+.group:hover .link::before,
+a.link:hover::before {
+  transform: rotate(70deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link::before {
+    transition: none;
+  }
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Once the opening clip's frames are decoded, it takes over from the stills. */
+[data-film="ready"] [data-capsule-film] {
+  display: block;
+}
+[data-film="ready"] [data-capsule-still] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion. The hero branches to a static component in React; this is
+   the belt to that braces.
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Case study body. MDX renders a flat run of elements, so the measure is set
+ * here on the run rather than on each component: text keeps a reading width,
+ * and anything marked .case-wide (figures, pull quotes) may run past it.
+ */
+@layer components {
+  .case > * {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+  .case > * + * {
+    margin-top: 1.25rem;
+  }
+  .case > .case-wide {
+    max-width: 61rem;
+    margin-block: 3.5rem;
+  }
+  .case > .case-deck + * {
+    margin-top: 2rem;
+  }
+  .case > h2 + *,
+  .case > h3 + * {
+    margin-top: 1rem;
+  }
+  .case > dl,
+  .case > aside {
+    margin-block: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   StudySignal case study (/work/study-signal).
+
+   The page takes its colour from the product: each section's accent is the
+   colour the device's light ring shows in that section. The five values are
+   sampled from the renders (scripts/prep-study-signal.mjs lists which), and
+   they live on .ss so the rest of the site keeps its one ivory.
+
+   Green is the page's colour, as it is the capsule's. The other four appear
+   only where the device itself is in that state: the mode switcher, the
+   break, a break running over. Every case
+   study may set --ss-accent to its own project's colour in the same way.
+   --------------------------------------------------------------------------- */
+
+.ss {
+  --ss-focus: #8af0a8; /* mode_focus_v2 */
+  --ss-collab: #b894f1; /* mode_collaborate_v2 */
+  --ss-break: #88ccf1; /* mode_break_v2 */
+  --ss-warn: #f5c757; /* mode_overtime_v2, the yellow half of the ring */
+  --ss-over: #f7757a; /* mode_overtime_v2, the red half */
+  --ss-accent: var(--ss-focus);
+}
+:root[data-ground] .ss {
+  /* On the white page the same five, dark enough to be type. */
+  --ss-focus: #177a3e;
+  --ss-collab: #6a47c2;
+  --ss-break: #1f6fa8;
+  --ss-warn: #8a5a00;
+  --ss-over: #c2333a;
+}
+.ss [data-accent="focus"] {
+  --ss-accent: var(--ss-focus);
+}
+.ss [data-accent="collab"] {
+  --ss-accent: var(--ss-collab);
+}
+.ss [data-accent="break"] {
+  --ss-accent: var(--ss-break);
+}
+.ss [data-accent="warn"] {
+  --ss-accent: var(--ss-warn);
+}
+.ss [data-accent="over"] {
+  --ss-accent: var(--ss-over);
+}
+
+@layer components {
+  .ss-section {
+    margin-inline: auto;
+    max-width: 64rem;
+    padding: 7rem 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .ss-section {
+      padding-block: 11rem;
+    }
+  }
+
+  /* The label over a section heading, in the ring's colour. */
+  .ss-eyebrow {
+    color: var(--ss-accent);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 900ms var(--ease-out-soft);
+  }
+
+  .ss-h {
+    margin-top: 0.75rem;
+    font-size: clamp(2.25rem, 6.2vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.038em;
+    line-height: 1.04;
+  }
+
+  .ss-lead {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+    font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--mist-dim);
+  }
+
+  .ss-accent {
+    color: var(--ss-accent);
+    transition: color 900ms var(--ease-out-soft);
+  }
+
+  .ss-tile {
+    border-radius: 1.5rem;
+    background: var(--void-lift);
+  }
+  @media (min-width: 768px) {
+    .ss-tile {
+      border-radius: 1.75rem;
+    }
+  }
+
+  /* Scanned worksheets and sketches are white paper; on a black page they
+     glare, so they sit a little dimmed, like the screens on the home page. */
+  .ss-paper {
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+}
+
+/* Things rise into place as they enter the viewport. Scroll-driven, so there
+   is no script and nothing is hidden where the feature is missing. */
+@keyframes ss-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The written case studies rise the same way: every paragraph, table,
+       figure and widget inside a <Section> comes up as it enters. */
+    /* Only what is marked: the section headings and tiles. The running
+       text, tables and figures of a case study stay where they are. */
+    .ss-rise {
+      animation: ss-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+/* The lid of a capsule that opens on hover (components/machine/CapsuleMark). */
+.group:hover .capsule-mark-lid,
+.group:focus-visible .capsule-mark-lid {
+  transform: var(--lid-open);
+}
+
+/* Where a row already shows its project's capsule, the link does not repeat it. */
+.link-bare::before {
+  content: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Case study entrance (components/case/CaseIntro).
+
+   The capsule starts large in the middle of the screen and moves to where it
+   lives, at the top left of the page column. Its start is worked out here from
+   the layout's own numbers — the column is 64rem wide with 1.5rem of padding,
+   and sits under a 3rem site header plus the article's top padding — so no
+   script has to measure anything.
+   --------------------------------------------------------------------------- */
+.case-capsule {
+  --cc-size: clamp(4.5rem, 8vw, 6.5rem);
+  --cc-top: 7rem;
+  --cc-x: calc(50vw - var(--cc-size) / 2 - max(1.5rem, (100vw - 64rem) / 2 + 1.5rem));
+  --cc-y: calc(50svh - var(--cc-size) / 2 - var(--cc-top));
+  width: var(--cc-size);
+  height: var(--cc-size);
+  animation: case-capsule-arrive 1050ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@media (min-width: 48rem) {
+  .case-capsule {
+    --cc-top: 9rem;
+  }
+}
+@keyframes case-capsule-arrive {
+  0% {
+    opacity: var(--cc-from, 0);
+    transform: translate(var(--cc-x), var(--cc-y)) scale(2.4);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(var(--cc-x), var(--cc-y)) scale(2.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Open is the resting state; the animations run from closed to it. */
+.case-capsule-closed {
+  opacity: 0;
+  animation: case-fade-out 260ms 950ms both;
+}
+.case-capsule-open {
+  animation: case-fade-in 260ms 950ms both;
+}
+.case-capsule-lid {
+  transform: translate(-10%, -34%) rotate(-12deg);
+  animation: case-lid 820ms 1000ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes case-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes case-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes case-lid {
+  from { transform: none; }
+}
+
+/* What comes out of it: each piece starts up and to the left, where the
+   capsule is, and settles into its place, one after another. */
+.case-out {
+  animation: case-out 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(1180ms + var(--i, 0) * 42ms);
+}
+@keyframes case-out {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate(-0.6em, -0.9em) scale(0.94);
+  }
+}
+
+/* The body below is too large to blur and move; it only fades. */
+.case-fade {
+  animation: case-fade-in 700ms both;
+  animation-delay: calc(1180ms + var(--i, 0) * 42ms);
+}
+
+/* A cover's dark-mode twin: there when the cover arrives, gone a moment
+   later. Hidden at rest, so reduced motion simply shows the light screen. */
+.case-cover-dark {
+  opacity: 0;
+  animation: case-fade-out 1100ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(1180ms + var(--i, 0) * 42ms + 1500ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-cover-dark,
+  .case-fade,
+  .case-capsule,
+  .case-capsule-closed,
+  .case-capsule-open,
+  .case-capsule-lid,
+  .case-out {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The end of a case study (components/case/NextCapsule).
+
+   At rest, and under reduced motion, this is a centred link: capsule, label,
+   title. With motion allowed the section is two screens tall and its stage
+   sticks, so the scroll through it can bring the capsule in and grow it to
+   the next page's starting point: the same size, 2.4 times, in the middle of
+   the screen, as .case-capsule begins from.
+   --------------------------------------------------------------------------- */
+.next-capsule {
+  --in: 1;
+  --show: 1;
+  --grow: 0;
+  --text: 1;
+}
+.next-capsule-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.next-capsule-shell {
+  display: block;
+  width: clamp(4.5rem, 8vw, 6.5rem);
+  aspect-ratio: 1;
+}
+.next-capsule-hint {
+  display: none;
+}
+.next-capsule-shell {
+  position: relative;
+}
+.next-capsule-film {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Once the turning capsule is decoded it replaces the still one, and the
+   capsule no longer spins flat like a wheel: the light stays where it is and
+   the capsule turns under it. */
+.next-capsule[data-film] .next-capsule-film {
+  opacity: 1;
+}
+.next-capsule[data-film] .next-capsule-still {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .next-capsule {
+    height: 190svh;
+  }
+  .next-capsule-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+  }
+  .next-capsule-shell {
+    position: absolute;
+    left: calc(50% - clamp(4.5rem, 8vw, 6.5rem) / 2);
+    top: calc(50% - clamp(4.5rem, 8vw, 6.5rem) / 2);
+    opacity: var(--show);
+    transform: translateX(calc((1 - var(--in)) * -44vw))
+      rotate(calc((1 - var(--in)) * -320deg)) scale(calc(1 + var(--grow) * 1.4));
+    will-change: transform;
+  }
+  .next-capsule[data-film] .next-capsule-shell {
+    transform: translateX(calc((1 - var(--in)) * -44vw)) scale(calc(1 + var(--grow) * 1.4));
+  }
+  .next-capsule-text {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    top: calc(50% + 4.75rem);
+    opacity: var(--text);
+  }
+  .next-capsule-hint {
+    display: block;
+  }
+  /* Arriving from the page before: the capsule is already there, so it does
+     not fade in. A variable, not a second animation: swapping the animation's
+     name back afterwards would start it again. */
+  html[data-handoff] .case-capsule {
+    --cc-from: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The case studies' room.
+
+   The home page is a black room with one object in it. A case study is the
+   opposite: a white page, because what it shows is light interfaces and long
+   text, and both sit better on white than dimmed on black. Only the tokens
+   change, so everything built from them follows.
+
+   The room (page background, site header) is coloured from the root element,
+   which components/case/Ground marks while the page is on screen. The
+   project's own colour survives as its capsule and its accent
+   (--ss-accent, set on the article from lib/tints).
+   --------------------------------------------------------------------------- */
+:root[data-ground] {
+  color-scheme: light;
+  --void: #ffffff;
+  --void-lift: #f5f5f7;
+  --rule: #d2d2d7;
+  --mist: #1d1d1f;
+  --mist-dim: #515154;
+  --mist-faint: #6e6e73;
+  --signal: #1d1d1f;
+  --signal-fill: #1d1d1f;
+  --signal-ink: #ffffff;
+  --pill-hover: #3a3a3c;
+}
+/* Hairlines and washes written in white for the black room. */
+:root[data-ground] [class*="ring-white"] {
+  --tw-ring-color: rgb(0 0 0 / 0.1);
+}
+:root[data-ground] [class*="border-white"] {
+  border-color: rgb(0 0 0 / 0.1);
+}
+/* StudySignal's films are shot on black. On the white page each is a black
+   frame with rounded corners, the way a product film sits on a light page. */
+.ss-film {
+  overflow: hidden;
+  border-radius: clamp(1rem, 2.4vw, 1.75rem);
+  background: #000;
+}
+html {
+  transition: background-color 600ms;
+}
+
+.case-paper {
+  margin-inline: clamp(0.5rem, 1.6vw, 1.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--void);
+  color: var(--mist);
+  --void: #f5f5f7;
+  --void-lift: #e8e8ed;
+  --rule: #d2d2d7;
+}
+[data-ground="plum"] .case-paper {
+  --mist: #21102a;
+  --mist-dim: #594660;
+  --mist-faint: #7b6882;
+  --ss-accent: #8a3a9c;
+  --ss-focus: #8a3a9c;
+}
+[data-ground="clay"] .case-paper {
+  --mist: #24130c;
+  --mist-dim: #5f4a41;
+  --mist-faint: #806b62;
+  --ss-accent: #a8502c;
+  --ss-focus: #a8502c;
+}
+[data-ground="sage"] .case-paper {
+  --mist: #101c10;
+  --mist-dim: #46563f;
+  --mist-faint: #68775f;
+  --ss-accent: #2f7a2b;
+  --ss-focus: #2f7a2b;
+}
+[data-ground="ash"] .case-paper {
+  --mist: #1a1430;
+  --mist-dim: #524a6b;
+  --mist-faint: #736c8a;
+  --ss-accent: #6a47c2;
+  --ss-focus: #6a47c2;
+}
+[data-ground="iris"] .case-paper {
+  --mist: #12142e;
+  --mist-dim: #4a4d6e;
+  --mist-faint: #6c6f8c;
+  --ss-accent: #3f51c9;
+  --ss-focus: #3f51c9;
+}
+[data-ground="mint"] .case-paper {
+  --mist: #0c1f14;
+  --mist-dim: #44584b;
+  --mist-faint: #66786c;
+  --ss-accent: #1c8a47;
+  --ss-focus: #1c8a47;
+}
+/* A picture's hairline is drawn in white for the dark ground. */
+.case-paper [class*="ring-white"] {
+  --tw-ring-color: rgb(0 0 0 / 0.12);
+}
+
+/* Case study prose inside a <Section>: flush with the section's heading
+   instead of centred in the page. */
+@layer components {
+  .case.case-flush > * {
+    margin-inline: 0;
+  }
+  .case.case-flush > .case-wide {
+    max-width: none;
+  }
+  .case.case-flush figcaption,
+  .case.case-flush .case-wide > .mx-auto {
+    margin-inline: 0;
+  }
+
+  /* Pictures at three sizes (the `size` of a <Figure>), from 900px up. */
+  @media (min-width: 900px) {
+    /* Smaller, to the right, with its caption beside it and level with the
+       picture's foot. */
+    .case-figure-aside {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: end;
+      gap: 2rem;
+    }
+    .case-figure-aside > img {
+      order: 2;
+    }
+    .case-figure-aside > figcaption {
+      order: 1;
+      margin-top: 0;
+      padding-bottom: 0.25rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 0.9rem;
+    }
+    /* Larger: out of the section to just short of the window's right edge.
+       The section is centred, so half the window plus half the section
+       reaches that edge. */
+    .case-figure-bleed {
+      width: calc(50vw + 50% - 1.5rem);
+    }
+    .case-paper .case-figure-bleed {
+      width: auto;
+    }
+  }
+}
+
+/* StudySignal's header sits closer to the top than the written case studies. */
+.case-capsule.case-capsule-high {
+  --cc-top: 5.5rem;
+}
+@media (min-width: 48rem) {
+  .case-capsule.case-capsule-high {
+    --cc-top: 6.5rem;
+  }
+}
+
+/* The short version at the top of a case study (components/case/Brief). */
+@layer components {
+  .brief {
+    display: grid;
+    gap: 1.75rem 2rem;
+  }
+  .brief dt {
+    color: var(--ss-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.016em;
+  }
+  .brief dd {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    line-height: 1.38;
+    letter-spacing: -0.016em;
+    color: var(--mist);
+  }
+  .brief > div {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.1rem;
+  }
+  @media (min-width: 900px) {
+    .brief {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 clamp(1.5rem, 3vw, 2.75rem);
+    }
+  }
+}
+
+/* The opening film: decided before first paint (components/hero/Opening). */
+:root[data-opening="skip"] .opening {
+  display: none;
+}
+
+/* The opening line arrives after the film has gone, not with it. The film
+   marks the page (data-opening="skip") when it has left or will not play. */
+.opening-line {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out-soft) 350ms;
+}
+:root[data-opening="skip"] .opening-line {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   The tiles, under a pointer (components/hero/ProjectCard).
+
+   The tile the pointer rests on opens sideways, over its neighbours: its own
+   face stays exactly where it was and a second panel is uncovered beside it,
+   saying what was built, the role and the stack. The others step back. The
+   tile is laid over the row, so no tile changes size and nothing reflows.
+
+   Widths are in the row's own unit: each <li> is a container, so 100cqw is
+   one tile. The first tiles open to the right, the last two to the left.
+   Only for a real pointer on a wide screen; a touch goes straight through to
+   the case study, and keyboard focus gets the same as hover.
+   --------------------------------------------------------------------------- */
+.card-more {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 64rem) {
+  .cards > li {
+    container-type: inline-size;
+  }
+  .card {
+    --more: 135cqw;
+    display: flex;
+    width: 100cqw;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    transition:
+      width 520ms var(--ease-out-soft),
+      margin-left 520ms var(--ease-out-soft),
+      opacity 400ms ease,
+      box-shadow 400ms ease;
+  }
+  .cards > li:nth-last-child(-n + 2) .card {
+    flex-direction: row-reverse;
+  }
+  /* The link is the tile's outline here; the face inside it is square, so
+     there is no seam between the face and the panel beside it. */
+  .card-face {
+    flex: none;
+    width: 100cqw;
+    border-radius: 0;
+    --tw-ring-color: transparent;
+    transition: background-color 400ms ease;
+  }
+  .card-more {
+    display: block;
+    flex: none;
+    width: var(--more);
+    background: #19191b;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .card-more > div {
+    padding: 1.75rem 1.75rem 1.75rem 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+    color: var(--mist-dim);
+  }
+  .cards > li:nth-last-child(-n + 2) .card-more > div {
+    padding: 1.75rem 0.5rem 1.75rem 1.75rem;
+  }
+  .card-more p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--mist);
+  }
+  .card-more dl {
+    display: grid;
+    gap: 0.2rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .card-more dt {
+    color: var(--mist-faint);
+  }
+  .card-more dd {
+    margin: 0;
+  }
+  .card-more dd + dt {
+    margin-top: 0.75rem;
+  }
+
+  .cards > li:has(.card:hover),
+  .cards > li:has(.card:focus-visible) {
+    z-index: 2;
+  }
+  .card:hover,
+  .card:focus-visible {
+    width: calc(100cqw + var(--more));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 30px 70px -20px rgb(0 0 0 / 0.95);
+  }
+  .cards > li:nth-last-child(-n + 2) .card:hover,
+  .cards > li:nth-last-child(-n + 2) .card:focus-visible {
+    margin-left: calc(-1 * var(--more));
+  }
+  .card:hover .card-face,
+  .card:focus-visible .card-face {
+    translate: none;
+  }
+  .card:hover .card-more,
+  .card:focus-visible .card-more {
+    opacity: 1;
+    transition-delay: 120ms;
+  }
+  .cards:has(.card:hover) .card:not(:hover),
+  .cards:has(.card:focus-visible) .card:not(:focus-visible) {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-face,
+  .card-more {
+    transition: none;
+  }
+}
+
+/* Until a pointer is on it a tile's screen is grey, so five screens of five
+   different products do not compete; the one being looked at is in colour.
+   Only where there is a pointer to hover with: on a touch screen they would
+   stay grey for ever. */
+@media (hover: hover) and (pointer: fine) {
+  .card img {
+    filter: grayscale(1) brightness(0.82);
+  }
+  .card:hover img,
+  .card:focus-visible img {
+    filter: none;
+  }
+}
+
+/* The sheet a tile grows into when it is opened (ProjectCard, openWith). */
+.card-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #19191b;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+/* The second button of a pair: an outline, so the first stays the one. */
+.pill.pill-quiet {
+  background: transparent;
+  color: var(--signal);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 38%, transparent);
+}
+.pill.pill-quiet:hover {
+  background: color-mix(in srgb, var(--signal) 8%, transparent);
 }

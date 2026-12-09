@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated art masters: huge, regenerable, and must never be served from public/
+art/**/*.png

@@ -1,0 +1,329 @@
+---
+title: "Mentor Matching Console"
+org: "SparkLabs"
+year: "2026"
+role: "Software engineering intern, sole developer"
+order: 2
+tint: "iris"
+glance:
+  - src: "/projects/mentor-matching-console/v2-ranked.webp"
+    alt: "Ranked mentor results under a line reading 49 candidates, 36 passed filters, 10 ranked."
+    label: "Ranked results"
+  - src: "/projects/mentor-matching-console/v2-why.webp"
+    alt: "The first result opened to show a sentence of reasoning and a score for each axis."
+    label: "Why this match"
+    focus: [0.72, 0.47, 1.9]
+  - src: "/projects/mentor-matching-console/v2-lookalike.webp"
+    alt: "The Lumen Atelier card, ranked tenth, with a caution that the words it shares describe method, not market."
+    label: "A look-alike, ranked last"
+    focus: [0.68, 0.6, 1.7]
+  - src: "/projects/mentor-matching-console/v2-home-dark.webp"
+    alt: "The Home screen in dark mode."
+    label: "Dark mode"
+  - src: "/projects/mentor-matching-console/v2-criteria.webp"
+    alt: "The five matching criteria, each a switch: Industry, Solution, Problem, Target customer, Experience."
+    label: "Five criteria"
+    focus: [0.66, 0.13, 2.2]
+summary: "Ranked mentor matching that shows the reasoning behind every score."
+hook: "Keyword matching gave confident scores to companies in unrelated markets."
+cover: "/projects/mentor-matching-console/v2-home.webp"
+coverAlt: "The Mentor Matching Console home screen: five counts across the top, a to-do list naming each stalled introduction, upcoming meetings and registrations by division."
+brief:
+  problem: "Matching by keyword overlap gave confident, high scores to companies in unrelated markets that happened to use the same words."
+  did: "Judged industry from a taxonomy instead of shared vocabulary, and kept the reasoning behind every score on screen."
+  result: "In the public demo, the look-alike company from another market is kept in the last slot of the top ten on purpose whenever Industry is on, at its corrected score, so it is never silently dropped. Without Industry it climbs as high as third."
+tagline: "Mentor matching by industry,"
+taglineAccent: "not by shared keywords."
+coverDark: "/projects/mentor-matching-console/v2-home-dark.webp"
+live: "https://spark-labs-internship-demo-mentor-maching-console.vercel.app/"
+repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
+stack:
+  - "React 18"
+  - "Vite 5"
+  - "JavaScript and TypeScript"
+  - "SheetJS"
+  - "LocalStorage"
+---
+
+<Section
+  eyebrow="The problem"
+  title="Matching by spreadsheet stopped scaling."
+  lead="Mentor matching ran on spreadsheets and manual review. That works while the batch is small."
+>
+
+As the number of participating companies grew, three things degraded at once:
+finding a relevant mentor took longer, the reasoning behind a match
+lived only in the head of whoever made it, and introductions, scheduling and
+follow-ups drifted out of anyone's view.
+
+I built the console to bring those into one system, as the sole developer on
+the platform during my software engineering internship at SparkLabs.
+
+<Spec
+  rows={[
+    ["Directory", "Search and review companies and mentors; manage applicants and cohorts"],
+    ["Matching", "Ranked mentor recommendations, each with scores and a 'Why this match' explanation"],
+    ["Eligibility", "Six filters, each a toggle: write-off teams, exited teams, same-industry competitors, unverified profiles, no investment record, and mentors at the capacity they set themselves"],
+    ["Requests", "Match requests, reviewed and managed in one place"],
+    ["Meetings", "Scheduling, confirmation, notes and follow-up"],
+    ["Records", "Spreadsheet import and export, CSV export, an activity history"],
+  ]}
+/>
+
+<Note>
+Everything shown is the public demo: a fictional company, Northwind Labs,
+synthetic records and deterministic local scoring. It needs no login.
+</Note>
+
+</Section>
+
+<Section
+  eyebrow="The core problem"
+  title="Keyword overlap ranked the wrong mentors first."
+  lead="The first matching approach scored candidates largely on keyword overlap between the applicant's and the mentor's descriptions. The top results scored high and were often in an unrelated market."
+>
+
+Two companies can both describe themselves with "AI", "automation" and "design"
+and serve completely unrelated markets. Keyword overlap cannot tell them apart,
+and the words they share are exactly the words every company in the batch was
+using.
+
+The demo keeps one such pair on purpose. Kestrel Studio makes marketing video
+for consumer brands. Lumen Atelier automates jewelry design. Their descriptions
+read alike. Switch the Industry criterion off and see what the ranking does.
+
+<RankingToggle />
+
+</Section>
+
+<Section
+  eyebrow="What I changed"
+  paper
+  title="Industry is judged from a taxonomy."
+  lead="I separated technology keywords from industry relevance and gave them different jobs."
+>
+
+<Cards
+  items={[
+    [
+      "Industry is judged from a taxonomy, never from shared words.",
+      "Both records are resolved to an industry classification and a business vertical, and the relationship between them is classified as same, near, cross or unknown. Shared vocabulary does not enter this decision.",
+    ],
+    [
+      "A generic-token list (46 terms) is excluded from industry judgement entirely.",
+      "When those terms are 35% or more of the words two records share, there are at least two of them, and the pair is in different markets or cannot be classified, the overlap is penalised instead of ignored: the Solution and Problem scores are cut by up to 35% and the overall score is multiplied by 0.92.",
+    ],
+    [
+      "Same-market pairs get a boost; unrelated-market pairs get a penalty.",
+      "A missing industry is not treated as a mismatch. At full Industry weight, a pair the engine cannot classify keeps 70% of its score and is flagged for a person to verify, and a pair confirmed to be in different markets keeps half.",
+    ],
+  ]}
+/>
+
+<Table
+  rows={[
+    ["Relation", "Score factor", "Bonus"],
+    ["Same industry", "× 1.00", "+12"],
+    ["Nearby industry", "× 1.00", "+5"],
+    ["Unknown", "× 0.70", "0"],
+    ["Cross-industry", "× 0.50", "0"],
+  ]}
+/>
+
+"Nearby" means the top-level categories differ but the two share a specific
+market tag, or the categories agree but one side's was only inferred from free
+tags. Method words such as "AI", "SaaS" and "automation" are removed before the
+tags are compared.
+
+The strength of the adjustment scales with the Industry weight. If the user
+turns Industry off there is no boost and no penalty, which is what the widget
+above shows.
+
+<Figure
+  size="aside"
+  src="/projects/mentor-matching-console/v2-lookalike.webp"
+  alt="The Lumen Atelier result card, ranked tenth with a score of 17, opened to show reasoning by axis and a caution about method words."
+  caption="The look-alike is not hidden. It is ranked last, and the card says why: it 'reads like a match', the words the two share describe method, not market."
+/>
+
+### The judgement call I found hardest
+
+The obvious way to apply the misleading-overlap penalty is to subtract it from
+the industry axis. I deliberately did not.
+
+For cross-industry candidates the industry axis is already near its floor, so
+subtracting there flattens every one of them to the same number and destroys
+the ordering among them. That ordering is the useful part: it is what tells a
+reviewer which of the long shots is worth a second look. So the penalty lands on
+the overall score as a multiplier instead, with a discount on the Solution and
+Problem axes. The goal is to cancel the inflation
+the shared vocabulary produced, not to rank the candidate below companies with
+no connection to the applicant at all.
+
+The same concern set the industry axis's starting scores: 62 for the same
+industry, 44 for a nearby one, 26 for unknown and 12 for cross. An earlier
+tuning started same-industry candidates at 78, and every one of them saturated
+at the display cap, which made the ranking unreadable exactly where a reviewer
+needs it most. Starting lower leaves room for sub-category and vertical
+agreement to separate candidates within the same industry.
+
+</Section>
+
+<Section
+  eyebrow="One match, start to finish"
+  title="The reasoning stays on screen."
+  lead="Four screens, from choosing the criteria to a result that says why it ranked where it did."
+>
+
+<Demo
+  src="/projects/mentor-matching-console/film-match.mp4"
+  poster="/projects/mentor-matching-console/film-match-poster.webp"
+  alt="A film of the demo: a batch and the applicant Kestrel Studio are chosen, matching is run, and the first result is opened to the reasoning behind its score."
+/>
+
+<Walkthrough
+  steps={[
+    {
+      src: "/projects/mentor-matching-console/v2-criteria.webp",
+      alt: "The matching criteria panel with all five criteria switched on, beside the candidate scope and exclusion conditions.",
+      title: "Choose what to match on",
+      focus: [0.68, 0.14, 1.75],
+      body: "Five criteria: Industry, Solution, Problem, Target customer and Experience. Each switches on or off, at least one always stays on, and the ones that are on are weighted equally. With Industry alone, same-industry candidates come first regardless of score.",
+    },
+    {
+      src: "/projects/mentor-matching-console/v2-ranked.webp",
+      alt: "Ranked results under a line reading 49 candidates, 36 passed filters, 10 ranked.",
+      title: "See the funnel as well as the ten",
+      focus: [0.68, 0.2, 1.7],
+      body: "49 candidates, 36 passed the filters, 10 ranked, with the reason the rest were dropped. The reason for each match sits at the top of its card.",
+    },
+    {
+      src: "/projects/mentor-matching-console/v2-why.webp",
+      alt: "The first result opened in place, showing a sentence of reasoning per axis next to a score per axis.",
+      title: "Open the reasoning in place",
+      focus: [0.68, 0.46, 1.75],
+      body: "'Why this match' opens the full breakdown inside the card: a sentence per axis beside its score. The copy states only what the engine measured.",
+    },
+    {
+      src: "/projects/mentor-matching-console/v2-stale.webp",
+      alt: "A notice under the criteria panel reading 'Matching criteria changed. The results below still use the previous criteria', with a Run again button.",
+      title: "Never mistake old results for new",
+      focus: [0.68, 0.94, 1.75],
+      body: "Change the criteria after a run and the screen says the results still use the previous criteria, with a Run again button beside it.",
+    },
+  ]}
+/>
+
+</Section>
+
+<Section
+  eyebrow="Going public"
+  paper
+  title="Making a public demo."
+  lead="The original ran inside the company. To show it, everything that touched a real person or a real system had to go."
+>
+
+The interface and the main workflows stayed as close to the original as
+reasonably possible.
+
+<Table
+  rows={[
+    ["Removed", "Replaced with"],
+    ["Google login and company-domain auth", "Nothing; there is no login"],
+    ["Production database and storage", "Browser LocalStorage"],
+    ["Real company, founder, mentor and applicant data", "Synthetic data for a fictional company"],
+    ["Live language-model calls", "Deterministic matching logic"],
+    ["Email, calendar, video and messaging integrations", "A simulated outbox and example.test meeting links"],
+    ["Scheduled jobs, background sync, internal tools", "A Reset Demo button"],
+  ]}
+/>
+
+<Note>
+The original internal platform used taxonomy scoring followed by language-model
+reranking. The public demo replaces that with deterministic local logic: the
+same input always gives the same ranking and the same explanation, and it needs
+no external model or API.
+</Note>
+
+</Section>
+
+<Section
+  eyebrow="Quality passes"
+  title="Five reviews and one change, each written up."
+  lead="After the conversion I put the demo through a series of reviews, each written up in the repository. Layout shift was measured as well, and is reported below."
+>
+
+<Compare
+  before="/projects/mentor-matching-console/review-cards-before.webp"
+  after="/projects/mentor-matching-console/review-cards-now.webp"
+  alt="The ranked result cards for Kestrel Studio, before the reviews and as they are in the live demo now."
+/>
+
+- **Design review.** The reason for a match moved to the top of the card. A
+  claim about "comparable stage", which the engine never compared, was removed.
+  One accent colour had been carrying every kind of emphasis in 122 places; its
+  roles were split up. Labels were sorted into signal, attribute and status,
+  and a status never looks like a button.
+- **Accessibility.** Keyboard access for team rows and Home cards, text
+  contrast at 4.5:1 or better, dialogs with a role, Escape, a focus trap and
+  focus return, a skip link, a live region and reduced-motion handling.
+- **Breaking it on purpose.** Very long names and emails, one-letter company
+  names, missing fields, a 1,200-character problem statement, CJK and
+  Vietnamese text, and empty, single-item and 1,000-row states. Every break was
+  fixed.
+- **Interactions.** Tooltips wait 350ms the first time and are instant after
+  that. Dialogs enter in 200ms. The score bars no longer animate; the progress bar
+  animates its scale, not its width.
+- **Design pass.** One light and one dark token set, self-hosted fonts, a strip
+  of five counts on Home, and a single chart with a hidden table for screen
+  readers.
+- **Onboarding change.** The tour and guides no longer open by themselves; they wait
+  in a Tutorials menu.
+
+<Figure
+  size="bleed"
+  src="/projects/mentor-matching-console/v2-home-dark.webp"
+  alt="The Home screen in dark mode."
+  caption="Dark mode was there from the first design review. The design pass brought its tokens down to one light set and one dark set."
+/>
+
+### Layout shift, measured
+
+Measured on Slow 4G with the cache off, at 390px and 1440px wide.
+
+<Table
+  rows={[
+    ["Page", "Mobile CLS", "Desktop CLS"],
+    ["Home", "0.077 → 0", "0.120 → 0"],
+    ["Worst-case data", "0.082 → 0", "0.120 → 0"],
+    ["Returning visit", "0.077 → 0", "0.058 → 0"],
+  ]}
+/>
+
+The cause was a first render that used empty data. The fix was to read the
+store synchronously on that first render.
+
+</Section>
+
+<Section
+  eyebrow="What I learned"
+  title="A wrong match should not look confident."
+  lead="Keyword overlap gave a wrong match the same confident score as a right one."
+>
+
+<Statement>
+Every fix that worked involved making the system show its basis.
+</Statement>
+
+Taxonomy over vocabulary, the funnel over the final ten, a named weak axis over
+a single number, a stale result marked as stale.
+
+### How I used AI
+
+I built the original internal platform during the internship. Later I used
+Claude Code to help convert it into a safe public demo: codebase review,
+repetitive refactoring, translation, synthetic data generation and testing
+support. I defined the requirements, reviewed the changes, tested locally and
+made the final decisions.
+
+</Section>

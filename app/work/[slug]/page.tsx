@@ -1,0 +1,193 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { mdxComponents } from "@/components/case/mdx";
+import { Brief } from "@/components/case/Brief";
+import { CaseCapsule, Words, out } from "@/components/case/CaseIntro";
+import { Glance } from "@/components/case/Glance";
+import { Ground } from "@/components/case/Ground";
+import { NextCapsule } from "@/components/case/NextCapsule";
+import { markPending } from "@/lib/case";
+import { getProject, getProjects } from "@/lib/projects";
+import { TINT_INK } from "@/lib/tints";
+
+type Props = { params: Promise<{ slug: string }> };
+
+// Every part of this page is the project named in the URL, so there is no
+// shell that could be shared between case studies. Each one is prerendered
+// whole instead (generateStaticParams, below).
+export const instant = false;
+
+export function generateStaticParams() {
+  // StudySignal has its own page (app/work/study-signal), which wins over
+  // this segment, so it is not prerendered here as well.
+  return getProjects()
+    .filter(({ slug }) => slug !== "study-signal")
+    .map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getProject((await params).slug);
+  if (!project) return {};
+  return { title: project.title, description: project.summary };
+}
+
+export default async function CaseStudy({ params }: Props) {
+  const { slug } = await params;
+  const projects = getProjects();
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index === -1) notFound();
+
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+
+  const facts: [string, string][] = [
+    ["Role", project.role],
+    ["Where", project.org],
+    ["Year", project.year],
+  ];
+  if (project.stack.length) facts.push(["Built with", project.stack.join(", ")]);
+
+  const sectioned = project.body.includes("<Section");
+
+  // Order in which the header's pieces leave the capsule.
+  const titleWords = project.title.split(" ").length;
+  const taglineWords = (project.tagline ?? "").split(" ").filter(Boolean).length;
+  const after = titleWords + taglineWords + project.summary.split(" ").length + 5;
+
+  return (
+    <article
+      className="pb-28 pt-16 md:pb-40 md:pt-24"
+      data-ground={project.tint}
+      style={{ "--ss-accent": TINT_INK[project.tint] } as React.CSSProperties}
+    >
+      <header className="mx-auto max-w-[64rem] px-6">
+        <CaseCapsule tint={project.tint} />
+        <h1 className="display mt-8 max-w-[18ch] text-[clamp(2.5rem,7vw,5rem)]">
+          <Words text={project.title} from={1} />
+        </h1>
+        {project.tagline && (
+          <p className="mt-4 max-w-[22ch] text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist">
+            <Words text={project.tagline} from={titleWords + 1} />
+            {project.taglineAccent && (
+              <span className="ss-accent inline-block">
+                <Words text={project.taglineAccent} from={titleWords + 1 + taglineWords} />
+              </span>
+            )}
+          </p>
+        )}
+        <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim">
+          <Words text={project.summary} from={titleWords + taglineWords + 4} />
+        </p>
+
+        {(project.live || project.repo) && (
+          <div className="case-out mt-8 flex flex-wrap gap-3" style={out(after)}>
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noreferrer" className="pill">
+                Open the live demo
+              </a>
+            )}
+            {project.repo && (
+              <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
+                View the code
+              </a>
+            )}
+          </div>
+        )}
+
+        {project.draft && (
+          <p className="case-out mt-8 inline-block rounded-full bg-void-lift px-4 py-2 text-[0.9375rem] text-mist-dim" style={out(after)}>
+            This case study is not written yet. The sections below are its outline.
+          </p>
+        )}
+
+        {project.cover && (
+          <div
+            style={out(after + 3)}
+            className="case-out relative mt-12 overflow-hidden rounded-xl ring-1 ring-white/10 md:mt-16 md:rounded-2xl"
+          >
+            <Image
+              src={project.cover}
+              alt={project.coverAlt ?? ""}
+              width={1920}
+              height={1200}
+              sizes="(max-width: 1072px) 100vw, 1024px"
+              preload
+              className="h-auto w-full"
+            />
+            {/* The screen arrives in dark mode and switches itself on. */}
+            {project.coverDark && (
+              <Image
+                src={project.coverDark}
+                alt=""
+                width={1920}
+                height={1200}
+                sizes="(max-width: 1072px) 100vw, 1024px"
+                preload
+                style={out(after + 3)}
+                className="case-cover-dark absolute inset-0 h-full w-full"
+              />
+            )}
+          </div>
+        )}
+
+        <dl style={out(after + 6)} className="case-out mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-[1.4fr_1fr_0.6fr_1.6fr]">
+          {facts.map(([term, detail]) => (
+            <div key={term}>
+              <dt className="meta">{term}</dt>
+              <dd className="m-0 mt-1 text-[0.9375rem] leading-[1.45] text-mist">
+                {detail}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {project.brief && (
+          <Brief brief={project.brief} tint={project.tint} style={out(after + 7)} className="case-out mt-12 md:mt-16" />
+        )}
+
+        {project.glance && <Glance items={project.glance} className="mt-12 md:mt-16" />}
+      </header>
+
+      {/* A case study written in <Section>s lays itself out; one written
+          as plain prose gets the single reading column. */}
+      <div
+        className={sectioned ? "case-fade" : "case case-fade mt-16 px-6 md:mt-24"}
+        style={out(after + 8)}
+      >
+        <MDXRemote
+          source={markPending(project.body)}
+          components={mdxComponents}
+          // The source is this repository's own content. Expressions are
+          // needed for props such as <Spec rows={[...]} />.
+          options={{ blockJS: false, blockDangerousJS: true }}
+        />
+      </div>
+
+      {project.live && (
+        <div className="ss-rise mx-auto mt-20 max-w-[64rem] px-6 md:mt-28">
+          <p className="display text-[clamp(1.5rem,3vw,2.25rem)]">
+            Try it yourself.
+          </p>
+          <p className="mt-3 text-mist-dim">
+            The demo runs in your browser on synthetic records.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={project.live} target="_blank" rel="noreferrer" className="pill">
+              Open the live demo
+            </a>
+            {project.repo && (
+              <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
+                View the code
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      {next.slug !== project.slug && <NextCapsule next={next} />}
+      <Ground tint={project.tint} />
+    </article>
+  );
+}

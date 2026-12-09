@@ -1,0 +1,311 @@
+---
+title: "AI Usage Portal"
+org: "SparkLabs"
+year: "2026"
+role: "Software engineering intern, sole developer"
+order: 1
+tint: "plum"
+summary: "AI and SaaS spend, API-key governance and monthly reconciliation in one place."
+hook: "A monthly report overstated spend by 56% and still looked plausible."
+tagline: "A spending portal that shows"
+taglineAccent: "when a total is incomplete."
+brief:
+  problem: "The information needed to answer one question about AI spending lived in three or four places, and a monthly report overstated spend by 56% while still looking plausible."
+  did: "Built the portal as the sole developer. Then rebuilt the public demo's design system on tokens, and wrote scripts that check colour, contrast, responsive layout, worst-case data and layout shift."
+  result: "A public demo on synthetic records. Across all 127 .tsx files in src/: no hard-coded colours, no overflow or console errors in 40 page loads, layout shift 0.00559 at most. Loading speed and bundle size were not measured."
+glance:
+  - src: "/projects/ai-usage-portal/v2-divisions.webp"
+    alt: "The division overview: a table of divisions with their payments, and below it each project's spend split by model in four colours."
+    label: "Division overview"
+  - src: "/projects/ai-usage-portal/v2-dashboard.webp"
+    alt: "The spend chart on the dashboard: spend so far as a solid line, and a dashed forecast to the end of the month."
+    label: "Spend and forecast"
+    focus: [0.6, 0.38, 1.6]
+  - src: "/projects/ai-usage-portal/v2-approvals.webp"
+    alt: "The approvals queue, with an emergency issue at the top awaiting review."
+    label: "Pending approvals"
+    focus: [0.5, 0.3, 1.5]
+  - src: "/projects/ai-usage-portal/v2-dashboard-dark.webp"
+    alt: "The dashboard in dark mode."
+    label: "Dark mode"
+  - src: "/projects/ai-usage-portal/v2-reports.webp"
+    alt: "The latest generated report, with the monthly reconciliation step below it."
+    label: "Report and reconciliation"
+    focus: [0.55, 0.45, 1.5]
+cover: "/projects/ai-usage-portal/v2-dashboard.webp"
+coverDark: "/projects/ai-usage-portal/v2-dashboard-dark.webp"
+coverAlt: "The AI Usage Portal dashboard: API spend so far this month with a forecast to month end, and a notice that some totals are understated."
+live: "https://spark-labs-internship-demo-ai-usage-portal-z9lr.vercel.app/"
+repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
+stack:
+  - "Next.js 16 (App Router)"
+  - "React 19"
+  - "TypeScript 5"
+  - "Tailwind CSS 4"
+  - "Server Actions"
+---
+
+<Section
+  eyebrow="The problem"
+  title="A one-minute question took an afternoon."
+  lead="Before the portal, the information needed to answer a single question about AI spending lived in three or four different places."
+>
+
+Each provider's own billing console, a spreadsheet of corporate-card
+subscriptions, and a separate approval process running over chat and email. The
+numbers were not unavailable. Assembling them took long enough that nobody did
+it routinely.
+
+- Which team is responsible for this service, and which project should the cost land on?
+- Is this subscription still being used, or is it renewing into an empty seat?
+- Which key requests are waiting on an approval, and how long have they been waiting?
+- Does the monthly report actually match the underlying records?
+
+The last one mattered most. I built the portal as the sole
+developer during my software engineering internship at SparkLabs.
+
+<Spec
+  rows={[
+    ["Spend", "Token-based API spend and subscription spend by provider, division and project, with an end-of-month forecast"],
+    ["Keys", "Request, approval, issuance, revocation and copy history for provider and proxy keys"],
+    ["Adoption", "Seat utilisation and per-member usage for subscription tools, uploaded from vendor CSV exports"],
+    ["Reporting", "Generated monthly reports plus a reconciliation step that checks the report against source records"],
+    ["Hygiene", "Stale-key detection, unregistered-scope detection, and an administrative activity log"],
+  ]}
+/>
+
+<Note>
+Everything shown is the public demo: a fictional company, Northwind Labs,
+synthetic records and no production data.
+</Note>
+
+</Section>
+
+<Section
+  eyebrow="The core problem"
+  title="A monthly total was 56% too high."
+  lead="A monthly spending figure was reported that did not match what the team believed it had spent."
+>
+
+Tracing the report back to its query, the filter that scoped payments to the
+selected month was not doing so. The query was summing historical payments as
+well as the current period's. For the month in question this inflated the
+reported total by 56%.
+
+The number had been wrong for a while and had still looked plausible. A total
+that is 56% too high is not obviously absurd for a category of spending that was
+growing. That shaped how the portal presents figures now: every
+headline number states its own basis, and the dashboard distinguishes a real
+total from an understated one rather than rendering both the same way.
+
+### A provider total wrong by two orders of magnitude
+
+A separate discrepancy in one provider's total traced to a units problem in the
+billing data: amounts arriving in cents were being handled as though they were
+dollars. Finding it required working backwards from an aggregate to the
+individual records that composed it, which is the reason the portal now keeps
+the drill-down path from a total to its source rows intact.
+
+<Demo
+  src="/projects/ai-usage-portal/film-reports.mp4"
+  poster="/projects/ai-usage-portal/film-reports-poster.webp"
+  alt="A film of the demo: the dashboard is scrolled from the month's spend down through its charts, then the Reports screen is opened and scrolled to the reconciliation step, which compares the portal's subscription total with the actual statement total."
+/>
+
+</Section>
+
+<Section
+  paper
+  eyebrow="The design system"
+  title="The design system, rebuilt on tokens."
+  lead="Every feature was there, but the screens read like a template. Colour was applied differently on each one, most labels were uppercase with wide tracking, and hierarchy built from weight ended up emphasising nothing."
+>
+
+Fixing individual screens would have been a stopgap. The same problems came from
+the structure: a component could use a colour directly, and hierarchy was made
+with weight. Without changing that, the next screen would repeat them.
+
+So the goal was not to fix it but to make it not break again. Three rules:
+
+- Fix colour and type as tokens, and stop components from using a colour directly.
+- Turn repeated patterns into shared components, so a call site has no room to do it differently.
+- Do not judge by eye. Check colour, contrast, responsive layout, extreme data and layout shift with scripts.
+
+<Table
+  rows={[
+    ["Axis", "What changed"],
+    ["Tokens", "33 tokens, declared across a light and a dark set"],
+    ["Type", "Geist for headings, Inter for body, Geist Mono for numbers and meta, self-hosted, with font-display: swap and preload"],
+    ["Density", "Card grid to a strip of figures divided by hairlines. Sidebar 248px to 224px"],
+    ["Charts", "Each redrawn in a form that fits its data, a validated categorical palette, and a hidden table for every chart that plots a series. The main dashboard chart is described by a text label instead"],
+    ["Labels", "Three fixed kinds: signal, attribute and status. Status is a dot and a word"],
+    ["Motion", "One easing token, under 300ms, animating only transform and opacity"],
+    ["Accessibility", "Dialog focus trap and return, a skip link, a live region, alternative tables for charts"],
+    ["Onboarding", "The popup that opened by itself is gone. It opens only from the menu"],
+  ]}
+/>
+
+<Compare
+  before="/projects/ai-usage-portal/dashboard.webp"
+  after="/projects/ai-usage-portal/v2-dashboard.webp"
+  alt="The dashboard before and after the rebuild."
+/>
+
+</Section>
+
+<Section
+  eyebrow="Three decisions"
+  title="The chart colours were checked by a script."
+  lead="I first tried a neutral grey ramp as the categorical palette. The validation script rejected it."
+>
+
+<Cards
+  items={[
+    [
+      "Grey fails at telling categories apart.",
+      "All four slots were under the chroma floor of 0.1. Colour difference was ΔE 11.8 against a hard floor of 15, and two slots had less than 3:1 against the background. It was replaced with a fixed-order palette led by the accent, passing in light and dark.",
+    ],
+    [
+      "Contrast was computed on every surface.",
+      "The faintest text sits on the page, inside cards and over shaded areas. Recomputed against the worst surface, two tokens failed, and each was darkened by 1% until everything passed.",
+    ],
+    [
+      "Dark mode is handled on the server.",
+      "Detecting the mode on the client makes the first render wrong once before it is corrected. Emitting colours with CSS light-dark() lets a server component render the right colour once, without knowing the mode.",
+    ],
+  ]}
+/>
+
+<Figure
+  size="bleed"
+  src="/projects/ai-usage-portal/v2-divisions.webp"
+  alt="The division overview. Under the table, each project's spend is one bar split by model in the first four colours of the palette, with every value also printed as text."
+/>
+
+<Table
+  rows={[
+    ["Token", "First value", "Worst contrast", "Final value", "Worst contrast"],
+    ["--text-faint", "#6A707F", "4.22, fails", "#656A79", "4.54"],
+    ["--alarm", "#D6403A", "4.17, fails", "#C13A34", "4.52"],
+  ]}
+/>
+
+</Section>
+
+<Section
+  paper
+  eyebrow="Verification"
+  title="Three scripts and no dependencies."
+  lead="They drive headless Chrome over the DevTools protocol directly: one takes before and after screenshots, one collects horizontal overflow and console errors per page, one measures layout shift on a slow connection with the cache off."
+>
+
+Ten pages, at 1440px and 390px, in light and dark: 40 loads with no
+horizontal overflow and no console errors.
+
+### Worst-case data
+
+A development-only dataset switch sends extreme values through the real
+screens. With no value set it returns the seed data, so the demo runs without
+configuration.
+
+<Table
+  rows={[
+    ["Dataset", "What is in it", "Overflow", "Errors"],
+    ["worst", "A 69-character division name, a 79-character email, a 1-character name, empty descriptions, 9,876,543,210, 0 and 1", "0", "0"],
+    ["empty", "No divisions, projects or usage at all", "0", "0"],
+    ["one", "One division, one project", "0", "0"],
+    ["huge", "1,000 division rows in a table with no pagination", "0", "0"],
+  ]}
+/>
+
+### Counted, before and after
+
+Grep counts across all 127 `.tsx` files in `src/`.
+
+<Table
+  rows={[
+    ["Measure", "Before", "After"],
+    ["Distinct hard-coded hex colours", "7", "0"],
+    ["Uses of font-semibold or font-bold", "115", "0"],
+    ["Uppercase labels with wide tracking", "68", "0"],
+    ["Emoji or glyphs used as icons", "6", "0"],
+    ["Charts with an alternative table", "0", "6 files"],
+    ["Figure strips", "0", "13 files"],
+  ]}
+/>
+
+### Layout shift
+
+Slow 4G at 400ms round trip and 400kbps, cache disabled, measured with
+`PerformanceObserver`.
+
+<Table
+  rows={[
+    ["Width", "Largest CLS", "Threshold"],
+    ["1440px", "0.00070", "Good is 0.1 or less"],
+    ["390px", "0.00559", "Good is 0.1 or less"],
+  ]}
+/>
+
+</Section>
+
+<Section
+  eyebrow="What verification caught"
+  title="The accessibility fix broke the mobile layout."
+  lead="Adding a hidden table for screen readers to the charts that plot a series made four mobile pages overflow sideways."
+>
+
+The cause was how `sr-only` behaves. It sets a width of 1px and hides overflow,
+but a table box treats width as a minimum and ignores overflow. So the table
+opened to its content width, 565px, and pushed the document out. Wrapping the
+table in a block element fixed it.
+
+An accessibility improvement and the layout can collide, and because the element
+is hidden the collision cannot be seen. Only automated checking catches it.
+
+<Cards
+  items={[
+    [
+      "The narrower sidebar ran past the viewport.",
+      "At 224px a long menu name wrapped to two lines and the bottom of the menu was cut off. The scrolling child had no min-h-0, so it could not actually shrink.",
+    ],
+    [
+      "A long team name pushed the amount aside.",
+      "The team name in a project row could not shrink, so a long one overlapped the figure next to it.",
+    ],
+    [
+      "An empty chart looked like a failed load.",
+      "With no data the chart card kept its full height and stayed blank. It now says what is missing.",
+    ],
+  ]}
+/>
+
+The last two were not found by the overflow detector. They came from looking at
+the screenshots. Automated checking and looking catch different things.
+
+</Section>
+
+<Section
+  eyebrow="What I learned"
+  title="A dashboard has to make a wrong number visible."
+  lead="Both bugs were invisible because the interface rendered a correct total and an incorrect one identically."
+>
+
+<Statement>
+State the basis, keep the path back to the source rows, and never let "we don't
+know" render as a value.
+</Statement>
+
+### What is still open
+
+- The division overview table has nine columns and still scrolls sideways on a
+  phone. It is intended, but the action buttons are a swipe away.
+- The palette validator warns about the contrast of mid-tone fills in light
+  mode. Every value is also printed as text, and the charts that plot a series have a
+  hidden table, which meets
+  the standard, but the fill itself is still mid-tone.
+- The overflow script covers ten representative pages, not every route.
+- Performance was measured as layout shift only. Loading speed and bundle size
+  were not measured.
+
+</Section>

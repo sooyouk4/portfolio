@@ -1,0 +1,103 @@
+{
+  "_": "Prompt pack for the machine's layered renders. Kept in the repo so any direction can be re-rolled reproducibly, and so the camera and lighting language is written ONCE and pasted into every prompt — layer agreement depends entirely on those two paragraphs never drifting.",
+  "model": {
+    "_": "Chosen against the Ultra plan's 7-day unlimited list (Nano Banana Pro, Seedream 5.0 Pro, GPT Image 2.6) rather than against what is best on paper — an unlimited model lets us re-roll a direction twenty times, which matters far more here than a marginally better single shot.",
+    "masters": {
+      "model": "nano_banana_pro",
+      "why": "Unlimited on this plan, photorealistic, 4K, and takes up to 14 reference images. Used for the three style directions and for the chosen master render.",
+      "params": {
+        "resolution": "4k",
+        "aspect_ratio": "4:5"
+      }
+    },
+    "layers": {
+      "model": "gpt_image_2_6",
+      "why": "Unlimited on this plan AND the only unlimited one that documents `background: transparent` with PNG output at 4K, plus up to 16 reference images. That combination is what removes the cutout step entirely: each part comes back already keyed, referenced against the chosen master so the parts agree.",
+      "params": {
+        "quality": "max",
+        "resolution": "4k",
+        "output_format": "png",
+        "background": "transparent",
+        "batch_size": 2
+      }
+    },
+    "fallback": {
+      "model": "seedream_5_5",
+      "why": "Also transparent PNG, 10 references. Use if GPT Image 2.6 drifts on perspective between parts."
+    }
+  },
+  "shared": {
+    "camera": "Straight-on product photograph, camera at the object's vertical midpoint, perfectly level, no tilt, no perspective distortion, 85mm lens look, slight telephoto compression. The object is centred and fully in frame with generous margin. Subject fills about 70 percent of the frame height.",
+    "lighting": "One large soft studio softbox high and to the camera's left, about 45 degrees up and 30 degrees left. One dim cool bounce card at the lower right. Deep soft falloff into shadow on the right side. No rim light, no coloured gels, no lens flare. Shadows are soft and directional, consistent across every part.",
+    "finish": "Photoreal product photography, physically accurate materials, shot for a premium appliance catalogue. Restrained, precise, industrial-design-grade. Absolutely no text, no logos, no labels, no watermarks, no branding of any kind.",
+    "negative": "no cartoon, no illustration, no 3D render look, no plastic toy, no bright primary colours, no gold, no chrome mirror, no rainbow reflections, no confetti, no sparkles, no text, no people, no hands, no background scene, no floor, no table, no gradient backdrop"
+  },
+  "directions": [
+    {
+      "id": "A-rational",
+      "name": "Braun rational",
+      "prompt": "A vertical capsule-vending machine designed as a premium household appliance in the Dieter Rams tradition. Matte off-white moulded body, a perfectly clear glass dome on top holding pale muted capsules, a brushed-aluminium rotary dial low on the left of the face, a dark charcoal recessed channel running down the centre of the face into a charcoal collection tray, and a charcoal plinth base. Strict symmetry in the dome, deliberate asymmetry on the face. No visible fasteners. Every edge softly radiused. Surfaces completely matte except the glass and the dial."
+    },
+    {
+      "id": "B-instrument",
+      "name": "Teenage Engineering instrument",
+      "prompt": "A vertical capsule-vending machine designed as a precision instrument. Matte off-white anodised aluminium body with visible machined panel seams and four small recessed hex fasteners at the corners of the face. A thick clear glass dome on top holding pale muted capsules. A large knurled brushed-aluminium rotary dial, oversized relative to the body, low on the left of the face. A dark charcoal channel down the centre into a charcoal tray. A small recessed rectangular window on the right of the face, empty and unlit. Charcoal machined plinth with a visible chamfer. Mechanical, exact, engineered."
+    },
+    {
+      "id": "C-monolith",
+      "name": "Soft monolith",
+      "prompt": "A vertical capsule-vending machine as a single soft monolithic form. Matte off-white body with no visible seams or fasteners, the body and the dome collar flowing into one another as one continuous moulded shape. An unusually large clear glass dome, taller than a hemisphere, holding pale muted capsules. A small flush brushed-aluminium dial set almost level with the face. A narrow dark charcoal slot down the centre into a shallow charcoal tray. A low wide charcoal plinth. Generous radii everywhere, no hard edges, quiet and monumental."
+    }
+  ],
+  "layers": {
+    "_": "Generated ONLY after a direction is chosen. Every one of these takes the chosen master render as an image reference, and repeats the shared camera and lighting text verbatim. The phrase 'isolated on a fully transparent background, nothing else in frame' is what makes the cutout usable.",
+    "suffix": "Match the reference image exactly in perspective, scale, proportion, material and lighting direction. Isolated on a fully transparent background, nothing else in frame, no shadow cast onto any surface.",
+    "parts": [
+      {
+        "file": "body.png",
+        "prompt": "Only the matte off-white body of the machine from the reference, including its collar, the dark central channel and the collection tray, WITHOUT the glass dome, WITHOUT the dial, and WITHOUT any capsules."
+      },
+      {
+        "file": "dome-glass.png",
+        "prompt": "Only the clear glass dome from the reference, empty, with its specular highlights, rim thickness and faint reflections intact. Transparent glass with nothing inside it."
+      },
+      {
+        "file": "dome-interior.png",
+        "prompt": "Only the inner back wall of the glass dome from the reference: the soft shaded interior surface seen through the glass, with no highlights and no capsules."
+      },
+      {
+        "file": "dial.png",
+        "prompt": "Only the brushed-aluminium rotary dial from the reference, seen face-on, perfectly circular, with its knurled rim and machined centre. No bezel, no surrounding body."
+      },
+      {
+        "file": "tray-lip.png",
+        "prompt": "Only the front lip of the charcoal collection tray from the reference, the part that would sit in front of a capsule resting in the tray."
+      },
+      {
+        "file": "capsule-top-{tint}.png",
+        "prompt": "Only the upper half of a capsule from the reference: a frosted translucent hemisphere with a faint {tint} cast, one soft specular highlight at the upper left, seen face-on.",
+        "tints": {
+          "dust": "cool pale blue-grey",
+          "clay": "warm muted terracotta-grey",
+          "sage": "muted grey-green",
+          "ash": "pale grey-violet"
+        }
+      },
+      {
+        "file": "capsule-bottom-{tint}.png",
+        "prompt": "Only the lower half of a capsule from the reference: a solid soft {tint} hemisphere, matte, with a faint bounce highlight along its lower edge, seen face-on.",
+        "tints": "same as capsule-top"
+      }
+    ]
+  },
+  "backdrop": {
+    "_": "The room the machine stands in, from the NOWB reference: dark, soft, continuous. One large still, used as a fixed background behind the pinned hero.",
+    "file": "backdrop.png",
+    "params": {
+      "resolution": "4k",
+      "background": "opaque",
+      "aspect_ratio": "16:9"
+    },
+    "prompt": "An empty dark studio backdrop. Near-black charcoal, around #111113, with one very soft wide light falloff entering from the upper left and fading to black at the lower right. Faint smooth fabric-like undulations, like a vast sheet of dark silk lit from a great distance. Extremely low contrast, no visible seam, no horizon, no floor line, no object, no text. Clean, cinematic, quiet."
+  }
+}
