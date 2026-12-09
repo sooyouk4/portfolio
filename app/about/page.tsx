@@ -78,13 +78,17 @@ export default function About() {
 
       <div className="mt-16 md:mt-24">
         <Row label="Education">
-          <p className="text-[1.1875rem] leading-[1.35] text-mist md:text-[1.3125rem]">
-            University of California, Berkeley
-          </p>
-          <p className="mt-1.5 text-mist-dim">
-            B.A. in Art Practice, intended second major in Data Science. Expected June 2028. Transferred
-            from UC Irvine.
-          </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <p className="text-[1.1875rem] leading-[1.35] text-mist md:text-[1.3125rem]">
+              University of California, Berkeley
+            </p>
+            <p className="meta">Expected June 2028</p>
+          </div>
+          <ul className="mt-2 space-y-1 leading-[1.5] text-mist-dim">
+            <li>B.A. in Art Practice</li>
+            <li>Intended second major in Data Science</li>
+            <li>Transferred from UC Irvine</li>
+          </ul>
           <p className="mt-4 max-w-[38rem] text-[0.9375rem] leading-[1.5] text-mist-faint">
             Coursework includes Introduction to Data Science, Computational
             Structures in Data Science, Innovation and Design Thinking in
