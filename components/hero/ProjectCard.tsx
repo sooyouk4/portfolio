@@ -18,8 +18,8 @@ import type { CapsuleProject } from "@/lib/projects";
  * cover rather than cross-fading into it.
  */
 /**
- * Opening a tile. The tile's own shape grows until it is the whole screen
- * and turns from the home page's black to the case study's white, the page
+ * Opening a tile. The tile's own shape grows until it is the whole screen,
+ * in the case study's white (which the tile already is under a pointer), the page
  * changes underneath it, and it fades away over a page that is already
  * white. So the change of room is one movement that starts at the thing that
  * was pressed.
@@ -44,10 +44,13 @@ function openWith(
   document.body.append(veil);
   router.prefetch(href);
 
+  // Under a pointer the tile is already white; a touch starts from the dark tile.
+  const face = event.currentTarget.querySelector(".card-face");
+  const start = face ? getComputedStyle(face).backgroundColor : "#19191b";
   const from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 28px)`;
   const grow = veil.animate(
     [
-      { clipPath: from, backgroundColor: "#19191b" },
+      { clipPath: from, backgroundColor: start },
       { clipPath: "inset(0px 0px 0px 0px round 0px)", backgroundColor: "#ffffff" },
     ],
     { duration: 620, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
@@ -118,7 +121,7 @@ export function ProjectCard({
             a little dimmed until the tile is hovered. */}
         <div
           data-card-part
-          className="relative mx-4 mt-auto aspect-[16/11] overflow-hidden rounded-t-[0.625rem] bg-[#1c1c1e] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_-18px_48px_-18px_rgba(0,0,0,0.9)] md:mx-7 md:rounded-t-[0.875rem]"
+          className="card-screen relative mx-4 mt-auto aspect-[16/11] overflow-hidden rounded-t-[0.625rem] bg-[#1c1c1e] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_-18px_48px_-18px_rgba(0,0,0,0.9)] md:mx-7 md:rounded-t-[0.875rem]"
         >
           {project.cover ? (
             <Image

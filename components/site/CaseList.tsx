@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TINT_HEX } from "@/lib/tints";
+import { CapsuleMark } from "@/components/machine/CapsuleMark";
 import type { CapsuleProject } from "@/lib/projects";
 
 /**
@@ -26,11 +26,8 @@ export function CaseList({ projects, className = "" }: { projects: CapsuleProjec
             >
               <div>
                 <h3 className="flex items-center gap-3 text-[1.5rem] tracking-[-0.022em] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 motion-reduce:transition-none md:text-[1.75rem]">
-                  <span
-                    aria-hidden="true"
-                    className="h-[0.42em] w-[0.42em] shrink-0 rounded-full transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-150 motion-reduce:transition-none"
-                    style={{ background: TINT_HEX[project.tint] }}
-                  />
+                  {/* The project's own capsule, which opens under a pointer. */}
+                  <CapsuleMark tint={project.tint} opens className="h-[1.15em] w-[1.15em]" />
                   {project.title}
                 </h3>
                 <p className="meta mt-1">

@@ -588,13 +588,16 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
       </div>
 
       {/* The opening line, in the empty glass above the capsules. */}
-      <div className="opening-line pointer-events-none absolute inset-x-0 top-[19vh] z-30 flex justify-center px-6">
-        <p
-          data-opening-line
-          className="display text-center text-[clamp(1.5rem,3vw,2.5rem)] text-mist"
-        >
-          Scroll, or drag the handle
-        </p>
+      <div className="opening-line pointer-events-none absolute inset-x-0 top-[9vh] md:top-[15vh] z-30 flex justify-center px-6">
+        <div data-opening-line className="text-center">
+          {/* Who this is, for a visitor who goes no further than this screen. */}
+          <p className="mb-2 text-[clamp(0.9375rem,1.3vw,1.125rem)] text-mist-dim">
+            Design engineer. I design and build interfaces in code.
+          </p>
+          <p className="display text-[clamp(1.5rem,3vw,2.5rem)] text-mist">
+            Scroll to open a project
+          </p>
+        </div>
       </div>
 
       {/* Destinations. These are real layout, measured by the timeline — which

@@ -1006,6 +1006,38 @@ html {
   .card:focus-visible img {
     filter: none;
   }
+
+  /* And the tile itself turns white: the one being looked at is already the
+     colour of the page it opens. Pressing it grows that white sheet to the
+     whole screen (ProjectCard, openWith). Only the tokens change. */
+  .card:hover,
+  .card:focus-visible {
+    --mist: #1d1d1f;
+    --mist-dim: #515154;
+    --mist-faint: #6e6e73;
+    color: var(--mist);
+  }
+  .card .card-face,
+  .card .card-more {
+    transition:
+      background-color 350ms ease,
+      opacity 300ms ease;
+  }
+  .card:hover .card-face,
+  .card:focus-visible .card-face,
+  .card:hover .card-more,
+  .card:focus-visible .card-more {
+    background-color: #fff;
+  }
+  .card:hover .card-more dl,
+  .card:focus-visible .card-more dl {
+    border-top-color: rgb(0 0 0 / 0.1);
+  }
+  .card:hover .card-screen,
+  .card:focus-visible .card-screen {
+    background-color: #f5f5f7;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 -14px 40px -22px rgb(0 0 0 / 0.3);
+  }
 }
 
 /* The sheet a tile grows into when it is opened (ProjectCard, openWith). */
