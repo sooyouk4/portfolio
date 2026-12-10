@@ -4,6 +4,7 @@ import { Compare } from "./Compare";
 import { Demo } from "./Demo";
 import { RankingToggle } from "./RankingToggle";
 import { Section } from "./Section";
+import { Palette, TypeScale } from "./System";
 import { Walkthrough } from "./Walkthrough";
 
 /**
@@ -195,6 +196,8 @@ export const mdxComponents = {
   Section,
   Statement,
   Walkthrough,
+  TypeScale,
+  Palette,
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
       className="display mt-[4.5rem] text-[clamp(1.75rem,3.4vw,2.5rem)] first:mt-0"
