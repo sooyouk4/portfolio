@@ -189,7 +189,7 @@ export const mdxComponents = {
     <p className="text-mist-dim" {...props} />
   ),
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
-    <ul className="grid list-disc gap-3 pl-5 text-mist-dim marker:text-mist-faint" {...props} />
+    <ul className="case-list grid list-disc gap-3 pl-5 text-mist-dim marker:text-mist-faint" {...props} />
   ),
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
     <ol className="grid list-decimal gap-3 pl-5 text-mist-dim marker:text-mist-faint" {...props} />

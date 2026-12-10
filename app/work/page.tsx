@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * The work on one page, as a list: hairlines and type, each row marked with
- * its capsule's colour. The tiles belong to the machine and only appear where
- * the capsules open, on the home page.
+ * The work on one page, one project to a row: the problem, what was built,
+ * one outcome and two pictures. The tiles belong to the machine and only
+ * appear where the capsules open, on the home page.
  */
 export default function Work() {
   const projects = getCapsuleProjects();

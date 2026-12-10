@@ -26,6 +26,12 @@ const Frontmatter = z.object({
   /** The problem in one line, for the home page's tiles and list. Taken from
       the case study's own words; the summary says what was built instead. */
   hook: z.string().max(90).optional(),
+  /** One outcome for the work list's pill. A status, or a number that is
+      already measured in the case study: nothing new is claimed here. */
+  outcome: z.string().max(44).optional(),
+  /** A second picture for the work list, beside the cover. Falls back to the
+      first picture of `glance`. */
+  also: z.string().startsWith("/").optional(),
   cover: z.string().startsWith("/").optional(),
   coverAlt: z.string().min(1).optional(),
   stack: z.array(z.string()).default([]),
@@ -107,12 +113,14 @@ export function getProject(slug: string): Project | undefined {
 /** What the machine needs: no MDX body, so it can cross to a client component. */
 export type CapsuleProject = Pick<
   Project,
-  "slug" | "title" | "org" | "year" | "summary" | "hook" | "role" | "stack" | "tint" | "cover" | "coverAlt"
+  "slug" | "title" | "org" | "year" | "summary" | "hook" | "role" | "stack" | "tint" | "cover" | "coverAlt" | "outcome" | "also"
 >;
 
 export function getCapsuleProjects(): CapsuleProject[] {
   return getProjects().map(
-    ({ slug, title, org, year, summary, hook, role, stack, tint, cover, coverAlt }) => ({
+    ({ slug, title, org, year, summary, hook, role, stack, tint, cover, coverAlt, outcome, also, glance }) => ({
+      outcome,
+      also: also ?? glance?.find((g) => !g.src.endsWith(".mp4"))?.src,
       slug,
       title,
       org,
