@@ -58,79 +58,90 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <article
-      className="pb-28 pt-16 md:pb-40 md:pt-24"
+      className="overflow-x-clip pb-28 pt-16 md:pb-40 md:pt-24"
       data-ground={project.tint}
       style={{ "--ss-accent": TINT_INK[project.tint] } as React.CSSProperties}
     >
       <header className="mx-auto max-w-[64rem] px-6">
-        <CaseCapsule tint={project.tint} />
-        <h1 className="display mt-8 max-w-[18ch] text-[clamp(2.5rem,7vw,5rem)]">
-          <Words text={project.title} from={1} />
-        </h1>
-        {project.tagline && (
-          <p className="mt-4 max-w-[22ch] text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist">
-            <Words text={project.tagline} from={titleWords + 1} />
-            {project.taglineAccent && (
-              <span className="ss-accent inline-block">
-                <Words text={project.taglineAccent} from={titleWords + 1 + taglineWords} />
-              </span>
+        {/* From 64rem the words keep a column on the left and the screen
+            starts beside them, running off the right edge of the window.
+            Below that they stack, words first. */}
+        <div className="lg:grid lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-12">
+          <div>
+            <CaseCapsule tint={project.tint} />
+            <h1
+              className={`display mt-8 max-w-[18ch] text-[clamp(2.5rem,7vw,5rem)] ${
+                project.title.length > 12 ? "lg:text-[3.5rem]" : "lg:text-[4.5rem]"
+              }`}
+            >
+              <Words text={project.title} from={1} />
+            </h1>
+            {project.tagline && (
+              <p className="mt-4 max-w-[22ch] text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist lg:max-w-none lg:text-[1.75rem]">
+                <Words text={project.tagline} from={titleWords + 1} />
+                {project.taglineAccent && (
+                  <span className="ss-accent inline-block">
+                    <Words text={project.taglineAccent} from={titleWords + 1 + taglineWords} />
+                  </span>
+                )}
+              </p>
             )}
-          </p>
-        )}
-        <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim">
-          <Words text={project.summary} from={titleWords + taglineWords + 4} />
-        </p>
+            <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim lg:text-[1.1875rem]">
+              <Words text={project.summary} from={titleWords + taglineWords + 4} />
+            </p>
 
-        {(project.live || project.repo) && (
-          <div className="case-out mt-8 flex flex-wrap gap-3" style={out(after)}>
-            {project.live && (
-              <a href={project.live} target="_blank" rel="noreferrer" className="pill">
-                Open the live demo
-              </a>
+            {(project.live || project.repo) && (
+              <div className="case-out mt-8 flex flex-wrap gap-3" style={out(after)}>
+                {project.live && (
+                  <a href={project.live} target="_blank" rel="noreferrer" className="pill">
+                    Open the live demo
+                  </a>
+                )}
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
+                    View the code
+                  </a>
+                )}
+              </div>
             )}
-            {project.repo && (
-              <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
-                View the code
-              </a>
+
+            {project.draft && (
+              <p className="case-out mt-8 inline-block rounded-full bg-void-lift px-4 py-2 text-[0.9375rem] text-mist-dim" style={out(after)}>
+                This case study is not written yet. The sections below are its outline.
+              </p>
             )}
           </div>
-        )}
 
-        {project.draft && (
-          <p className="case-out mt-8 inline-block rounded-full bg-void-lift px-4 py-2 text-[0.9375rem] text-mist-dim" style={out(after)}>
-            This case study is not written yet. The sections below are its outline.
-          </p>
-        )}
-
-        {project.cover && (
-          <div
-            style={out(after + 3)}
-            className="case-out relative mt-12 overflow-hidden rounded-xl ring-1 ring-white/10 md:mt-16 md:rounded-2xl"
-          >
-            <Image
-              src={project.cover}
-              alt={project.coverAlt ?? ""}
-              width={1920}
-              height={1200}
-              sizes="(max-width: 1072px) 100vw, 1024px"
-              preload
-              className="h-auto w-full"
-            />
-            {/* The screen arrives in dark mode and switches itself on. */}
-            {project.coverDark && (
+          {project.cover && (
+            <div
+              style={out(after + 3)}
+              className="case-out relative mt-12 overflow-hidden rounded-xl ring-1 ring-black/10 md:mt-16 md:rounded-2xl lg:mt-2 lg:w-[60rem] lg:shadow-[0_24px_64px_rgba(0,0,0,0.14)]"
+            >
               <Image
-                src={project.coverDark}
-                alt=""
+                src={project.cover}
+                alt={project.coverAlt ?? ""}
                 width={1920}
                 height={1200}
-                sizes="(max-width: 1072px) 100vw, 1024px"
+                sizes="(max-width: 1023px) 100vw, 960px"
                 preload
-                style={out(after + 3)}
-                className="case-cover-dark absolute inset-0 h-full w-full"
+                className="h-auto w-full"
               />
-            )}
-          </div>
-        )}
+              {/* The screen arrives in dark mode and switches itself on. */}
+              {project.coverDark && (
+                <Image
+                  src={project.coverDark}
+                  alt=""
+                  width={1920}
+                  height={1200}
+                  sizes="(max-width: 1023px) 100vw, 960px"
+                  preload
+                  style={out(after + 3)}
+                  className="case-cover-dark absolute inset-0 h-full w-full"
+                />
+              )}
+            </div>
+          )}
+        </div>
 
         <dl style={out(after + 6)} className="case-out mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-[1.4fr_1fr_0.6fr_1.6fr]">
           {facts.map(([term, detail]) => (

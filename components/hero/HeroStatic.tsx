@@ -1,6 +1,7 @@
 import { Machine } from "@/components/machine/Machine";
 import { Intro } from "./Intro";
 import { ProjectCard } from "./ProjectCard";
+import { cardPlace } from "@/lib/cards";
 import type { CapsuleProject } from "@/lib/projects";
 
 /**
@@ -25,9 +26,9 @@ export function HeroStatic({ projects }: { projects: CapsuleProject[] }) {
         <Intro />
       </div>
 
-      <ul className={`cards mt-16 grid auto-rows-fr grid-cols-2 gap-x-4 gap-y-6 md:mt-24 md:gap-x-6 ${projects.length > 4 ? "md:grid-cols-3 lg:grid-cols-5" : "md:grid-cols-4"}`}>
+      <ul className={`cards mt-16 grid auto-rows-fr grid-cols-2 gap-x-4 gap-y-6 md:mt-24 md:gap-x-6 ${projects.length > 4 ? "md:grid-cols-3 lg:grid-cols-6 lg:auto-rows-[21.5rem]" : "md:grid-cols-4"}`}>
         {projects.map((project, i) => (
-          <li key={project.slug}>
+          <li key={project.slug} {...cardPlace(i, projects.length)}>
             <ProjectCard project={project} index={i} />
           </li>
         ))}

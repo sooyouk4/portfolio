@@ -881,19 +881,26 @@ html {
    tile is laid over the row, so no tile changes size and nothing reflows.
 
    Widths are in the row's own unit: each <li> is a container, so 100cqw is
-   one tile. The first tiles open to the right, the last two to the left.
+   one tile. Tiles open to the right, and the ones at a right-hand edge
+   (data-left) to the left.
    Only for a real pointer on a wide screen; a touch goes straight through to
    the case study, and keyboard focus gets the same as hover.
    --------------------------------------------------------------------------- */
 .card-more {
   display: none;
 }
+/* The two wide tiles at the top carry a larger title. */
+@media (min-width: 64rem) {
+  .cards > li[data-wide] h3 {
+    font-size: 2rem;
+  }
+}
 @media (hover: hover) and (pointer: fine) and (min-width: 64rem) {
   .cards > li {
     container-type: inline-size;
   }
   .card {
-    --more: 135cqw;
+    --more: 21rem;
     display: flex;
     width: 100cqw;
     overflow: hidden;
@@ -905,7 +912,7 @@ html {
       opacity 400ms ease,
       box-shadow 400ms ease;
   }
-  .cards > li:nth-last-child(-n + 2) .card {
+  .cards > li[data-left] .card {
     flex-direction: row-reverse;
   }
   /* The link is the tile's outline here; the face inside it is square, so
@@ -932,7 +939,7 @@ html {
     letter-spacing: -0.01em;
     color: var(--mist-dim);
   }
-  .cards > li:nth-last-child(-n + 2) .card-more > div {
+  .cards > li[data-left] .card-more > div {
     padding: 1.75rem 0.5rem 1.75rem 1.75rem;
   }
   .card-more p {
@@ -968,8 +975,8 @@ html {
     width: calc(100cqw + var(--more));
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 30px 70px -20px rgb(0 0 0 / 0.95);
   }
-  .cards > li:nth-last-child(-n + 2) .card:hover,
-  .cards > li:nth-last-child(-n + 2) .card:focus-visible {
+  .cards > li[data-left] .card:hover,
+  .cards > li[data-left] .card:focus-visible {
     margin-left: calc(-1 * var(--more));
   }
   .card:hover .card-face,

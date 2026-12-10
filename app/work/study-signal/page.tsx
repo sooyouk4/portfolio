@@ -82,31 +82,37 @@ export default function StudySignal() {
       {/* Hero */}
       {/* Same order as every case study: capsule, title, then the product. */}
       <header data-accent="focus" className="pt-16 md:pt-24">
-        <div className="relative z-10 mx-auto max-w-[64rem] px-6">
-          <CaseCapsule tint={project.tint} />
-          <h1 className="display mt-8 text-[clamp(2.5rem,7vw,5rem)]">
-            <Words text="StudySignal" from={1} />
-          </h1>
-          <p className="mt-4 max-w-[22ch] text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist">
-            <Words text="Studying together shouldn’t mean" from={2} />
-            <span className="ss-accent">
-              <Words text="doing less." from={6} />
-            </span>
-          </p>
-          <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim">
-            <Words text={project.summary} from={9} />
-          </p>
-        </div>
+        {/* The same first screen as the other case studies: words on the
+            left, the product beside them. The film is cropped to a square
+            around the device instead of running off the edge, because the
+            device sits in the middle of it. */}
+        <div className="relative z-10 mx-auto max-w-[64rem] px-6 lg:grid lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-12">
+          <div>
+            <CaseCapsule tint={project.tint} />
+            <h1 className="display mt-8 text-[clamp(2.5rem,7vw,5rem)] lg:text-[4.5rem]">
+              <Words text="StudySignal" from={1} />
+            </h1>
+            <p className="mt-4 max-w-[22ch] text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist lg:max-w-none lg:text-[1.75rem]">
+              <Words text="Studying together shouldn’t mean" from={2} />
+              <span className="ss-accent">
+                <Words text="doing less." from={6} />
+              </span>
+            </p>
+            <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim lg:text-[1.1875rem]">
+              <Words text={project.summary} from={9} />
+            </p>
+          </div>
 
-        <Film
-          src={`${ASSETS}/reveal.mp4`}
-          poster={`${ASSETS}/reveal-poster.webp`}
-          still={`${ASSETS}/dark-green.webp`}
-          alt="The device sits dark on a black ground, then its ring lights up green and the screen shows Focus, 25:00."
-          frame="aspect-video"
-          className="case-fade mx-auto mt-10 max-w-[min(64rem,calc(100%-3rem))] md:mt-14"
-          style={out(summaryWords + 12)}
-        />
+          <Film
+            src={`${ASSETS}/reveal.mp4`}
+            poster={`${ASSETS}/reveal-poster.webp`}
+            still={`${ASSETS}/dark-green.webp`}
+            alt="The device sits dark on a black ground, then its ring lights up green and the screen shows Focus, 25:00."
+            frame="aspect-[4/3] md:aspect-video lg:aspect-square"
+            className="case-fade mt-10 md:mt-14 lg:mt-2"
+            style={out(summaryWords + 12)}
+          />
+        </div>
 
         <p
           style={out(summaryWords + 16)}
@@ -117,7 +123,7 @@ export default function StudySignal() {
           design has not been tested with users.
         </p>
 
-        <dl style={out(summaryWords + 18)} className="case-fade mx-auto mt-16 grid max-w-[64rem] gap-x-8 gap-y-6 px-6 sm:grid-cols-2 md:mt-24 lg:grid-cols-[1.4fr_1fr_0.6fr_1.6fr]">
+        <dl style={out(summaryWords + 18)} className="case-fade mx-auto mt-12 grid max-w-[64rem] gap-x-8 gap-y-6 px-6 sm:grid-cols-2 md:mt-16 lg:mt-12 lg:grid-cols-[1.4fr_1fr_0.6fr_1.6fr]">
           {facts.map(([term, detail]) => (
             <div key={term} className="border-t border-rule pt-4">
               <dt className="meta">{term}</dt>

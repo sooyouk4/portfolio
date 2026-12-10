@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { loadFilm } from "@/lib/anim/film";
 import { Machine } from "@/components/machine/Machine";
 import { ProjectCard } from "./ProjectCard";
+import { cardPlace } from "@/lib/cards";
 import { HeroStatic } from "./HeroStatic";
 import { useIsNarrow, useReducedMotion } from "@/lib/scroll/useReducedMotion";
 import { useLenis } from "@/lib/scroll/LenisProvider";
@@ -615,14 +616,14 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             capsule is gone. Nothing is left floating above the tiles. */}
         <ul
           className={`cards absolute inset-x-0 top-1/2 mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${
-            // Five tiles need a wider row than four to keep their width.
+            // Five tiles are two wide ones above three (cardPlace, below).
             projects.length > 4
-              ? "max-w-[92rem] md:grid-cols-3 lg:grid-cols-5"
+              ? "max-w-[76rem] md:grid-cols-3 lg:grid-cols-6 lg:auto-rows-[min(21.5rem,calc((100svh-8.5rem)/2))]"
               : "max-w-[76rem] md:grid-cols-4"
           }`}
         >
           {projects.map((project, i) => (
-            <li key={project.slug} className="relative">
+            <li key={project.slug} {...cardPlace(i, projects.length)}>
               <div
                 data-anchor
                 aria-hidden="true"

@@ -121,7 +121,7 @@ export function ProjectCard({
             a little dimmed until the tile is hovered. */}
         <div
           data-card-part
-          className="card-screen relative mx-4 mt-auto aspect-[16/11] overflow-hidden rounded-t-[0.625rem] bg-[#1c1c1e] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_-18px_48px_-18px_rgba(0,0,0,0.9)] md:mx-7 md:rounded-t-[0.875rem]"
+          className="card-screen relative mx-4 mt-auto aspect-[16/11] lg:aspect-auto lg:min-h-0 lg:flex-1 overflow-hidden rounded-t-[0.625rem] bg-[#1c1c1e] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_-18px_48px_-18px_rgba(0,0,0,0.9)] md:mx-7 md:rounded-t-[0.875rem]"
         >
           {project.cover ? (
             <Image
@@ -129,7 +129,7 @@ export function ProjectCard({
               alt={project.coverAlt ?? ""}
               width={1920}
               height={1200}
-              sizes="(max-width: 767px) 46vw, 24vw"
+              sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 40vw"
               preload={index === 0}
               className="h-full w-full object-cover object-left-top brightness-[0.86] transition-[filter,scale] duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03] group-hover:brightness-100 motion-reduce:transition-none"
               style={
