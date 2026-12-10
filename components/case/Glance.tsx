@@ -23,8 +23,10 @@ const RATIO = 1.6;
 
 /**
  * The case study in pictures, straight under its three-line brief, for the
- * visitor who will not read: one large view, two details beside it, and two
- * more below at different sizes. No explanation, only a label each.
+ * visitor who will not read: one large view and two smaller ones beside it,
+ * and, where a project gives five, two more below at different sizes. No
+ * explanation, only a label each. The written case studies give three, and
+ * none of them repeats the cover or a picture from the body.
  *
  * The pictures are simply there: nothing flies in. Each answers the pointer
  * with a slight lift and that is all the motion it has.
