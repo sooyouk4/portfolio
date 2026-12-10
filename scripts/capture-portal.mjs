@@ -7,7 +7,8 @@ export default {
   url: URL,
   out: "public/projects/ai-usage-portal",
   steps: async (p) => {
-    await p.sleep(2000);
+    // The dashboard shows placeholders until its figures arrive.
+    await p.sleep(7000);
     await p.shot("v2-dashboard");
     await p.scheme("dark");
     await p.shot("v2-dashboard-dark");
@@ -28,7 +29,7 @@ export default {
       ["v2-activity", "/admin/activity-log"],
     ]) {
       await p.goto(URL + path);
-      await p.sleep(800);
+      await p.sleep(3500);
       await p.shot(name);
     }
     p.dump("v2-links", await p.run("[...new Set([...document.querySelectorAll('a')].map(a => a.getAttribute('href')))]"));

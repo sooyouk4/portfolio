@@ -4,8 +4,8 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 1
-outcome: "Layout shift 0.00070 at 1440px"
-also: "/projects/ai-usage-portal/v2-reports.webp"
+outcome: "Layout shift 0.00101 at 1440px"
+also: "/projects/ai-usage-portal/v2-sources.webp"
 tint: "plum"
 layout: "bleed"
 summary: "AI and SaaS spend, API-key governance and monthly reconciliation in one place."
@@ -15,25 +15,25 @@ taglineAccent: "when a total is incomplete."
 results:
   - value: "40"
     label: "page loads with no sideways overflow and no console errors"
-  - value: "0.00070"
-    label: "largest layout shift at 1440px, on Slow 4G"
-  - value: "0.01013"
-    label: "largest layout shift at 390px, on Slow 4G"
-  - value: "7 → 0"
-    label: "hard-coded hex colours in the components"
+  - value: "0.00101"
+    label: "layout shift at 1440px, on Slow 4G"
+  - value: "0.00147"
+    label: "layout shift at 390px, on Slow 4G"
+  - value: "140KB"
+    label: "off what the app serves, from two font files nothing referenced"
 brief:
   problem: "The information needed to answer one question about AI spending lived in three or four places, and a monthly report overstated spend by 56% while still looking plausible."
-  did: "Built the portal as the sole developer. Then rebuilt the public demo's design system on tokens, and wrote scripts that check colour, contrast, responsive layout, worst-case data and layout shift."
-  result: "A public demo on synthetic records. A total that is missing data now says so, and staff can follow any total down to the rows behind it. The checks I ran are under Verification; loading speed and bundle size were not measured."
+  did: "Built the portal as the sole developer. Then took the public demo through a design pass: made the dashboard's spend figures name their sources, chose a visual direction by building the same dashboard twice, and checked contrast, motion, worst-case data and layout shift."
+  result: "A public demo on synthetic records, held in memory with no database. Where two totals disagree, the dashboard now says which source each one counts and how large the gap is. It explains the gap; it does not yet offer the action that closes it."
 cover: "/projects/ai-usage-portal/v2-dashboard.webp"
 coverDark: "/projects/ai-usage-portal/v2-dashboard-dark.webp"
 coverAlt: "The AI Usage Portal dashboard: API spend so far this month with a forecast to month end, and a notice that some totals are understated."
 live: "https://spark-labs-internship-demo-ai-usage-portal-z9lr.vercel.app/"
 repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
 stack:
-  - "Next.js 16 (App Router)"
-  - "React 19"
-  - "TypeScript 5"
+  - "Next.js 16.2 (App Router)"
+  - "React 19.2"
+  - "TypeScript"
   - "Tailwind CSS 4"
   - "Server Actions"
 ---
@@ -115,85 +115,192 @@ the drill-down path from a total to its source rows intact.
 
 <Section
   paper
-  eyebrow="The design system"
-  title="The design system, rebuilt on tokens."
-  lead="Every feature was there, but the screens read like a template. Colour was applied differently on each one, most labels were uppercase with wide tracking, and hierarchy built from weight ended up emphasising nothing."
+  eyebrow="The screen's own problem"
+  title="Three figures, one month, no agreement."
+  lead="The dashboard showed three figures that all claimed to be this month's API spend, and all three disagreed."
 >
-
-Fixing individual screens would have been a stopgap. The same problems came from
-the structure: a component could use a colour directly, and hierarchy was made
-with weight. Without changing that, the next screen would repeat them.
-
-So the goal was not to fix it but to make it not break again. Three rules:
-
-- Fix colour and type as tokens, and stop components from using a colour directly.
-- Turn repeated patterns into shared components, so a call site has no room to do it differently.
-- Do not judge by eye. Check colour, contrast, responsive layout, extreme data and layout shift with scripts.
 
 <Table
   rows={[
-    ["Axis", "What changed"],
-    ["Tokens", "33 tokens, declared across a light and a dark set"],
-    ["Type", "Geist for headings, Inter for body, Geist Mono for numbers and meta, self-hosted, with font-display: swap and preload"],
-    ["Density", "Card grid to a strip of figures divided by hairlines. Sidebar 248px to 224px"],
-    ["Charts", "Each redrawn in a form that fits its data, a validated categorical palette, and a hidden table for every chart that plots a series. The main dashboard chart is described by a text label instead"],
-    ["Labels", "Three fixed kinds: signal, attribute and status. Status is a dot and a word"],
-    ["Motion", "One easing token, under 300ms, animating only transform and opacity"],
-    ["Accessibility", "Dialog focus trap and return, a skip link, a live region, alternative tables for charts"],
-    ["Onboarding", "The popup that opened by itself is gone. It opens only from the menu"],
+    ["Where", "Figure", "What it actually counted"],
+    ["Hero", "$830.42", "The portal's own usage_logs"],
+    ["API spend by platform", "$1,165.02", "The provider consoles"],
+    ["Top 5 divisions", "$1,078.59", "The provider consoles, top five only"],
   ]}
 />
 
-<Compare
-  before="/projects/ai-usage-portal/dashboard.webp"
-  after="/projects/ai-usage-portal/v2-dashboard.webp"
-  alt="The dashboard before and after the rebuild."
+Reading the code showed one real discrepancy, not two. Divisions and platform
+read the same provider sources and differ only by whether a key has a division
+recorded on it; the six divisions summed to exactly the provider total. The
+third number was the top-five slice of the second.
+
+So the gap was the portal's own records falling behind what the providers had
+already billed, and nothing on the screen said so. I did not hide it. Each card
+now names its source and states how it relates to the other.
+
+<Figure
+  src="/projects/ai-usage-portal/v2-sources.webp"
+  alt="The lower half of the dashboard. Under the spend-by-platform bars a line reads: Provider consoles $1,301.43, portal records $925.44, $376.00 billed by a provider but not yet recorded here, so spend by division is understated."
+  caption="The line under the platform card: both sources, the difference, and what the difference means for the card beside it."
 />
+
+The division card carries the matching line: "Top 5 of 6 divisions · $1,301.43
+in API spend across all of them".
+
+Two related finds in the same pass:
+
+- A tooltip claimed the OpenRouter figures covered "the last 30 days". The code
+  reads `Math.max(1, now.getUTCDate())`, which is month to date. Corrected.
+- Spend on keys with no division recorded was billed to the company but landed
+  on nobody. It now has its own line, with a link to the screen that fixes it.
+
+<Panel
+  title="The AI assistant that was not one."
+  src="/projects/ai-usage-portal/v2-quick-answers.webp"
+  alt="The Quick answers panel open over the dashboard. Its empty state says answers are looked up in the portal's own price list, credit balances and guide pages, that no model is called and that nothing typed leaves the portal."
+  note="The panel's empty state now says what it does."
+>
+
+A panel labelled AI assistant answered questions about pricing and credits.
+Reading `app/api/assistant/route.ts`, it is four regular expressions over the
+portal's own price list. No model is called and no request leaves the process.
+
+I renamed it Quick answers and put the behaviour in the empty state. An
+orphaned provider-key kind, "Key for the AI assistant", went with it, along
+with the seed account behind it. It configured a model that was never called.
+
+</Panel>
 
 </Section>
 
 <Section
-  eyebrow="Three decisions"
-  title="The chart colours were checked by a script."
-  lead="I first tried a neutral grey ramp as the categorical palette. The validation script rejected it."
+  eyebrow="Visual direction"
+  title="I built the same dashboard twice."
+  lead="From a library of 134 design-system documents extracted from real products, I shortlisted four that fit a data-dense internal spend tool: Ramp, Mercury, Linear and Vercel."
 >
+
+Then I built two of them out instead of arguing about it: the same content, the
+same figures and the same copy in both.
 
 <Cards
   items={[
     [
-      "Grey fails at telling categories apart.",
-      "All four slots were under the chroma floor of 0.1. Colour difference was ΔE 11.8 against a hard floor of 15, and two slots had less than 3:1 against the background. It was replaced with a fixed-order palette led by the accent, passing in light and dark.",
+      "A, ledger (after Ramp).",
+      "White canvas, stone panels, no shadows, one typeface at one weight, and colour rationed to a single action.",
     ],
     [
-      "Contrast was computed on every surface.",
-      "The faintest text sits on the page, inside cards and over shaded areas. Recomputed against the worst surface, two tokens failed, and each was darkened by 1% until everything passed.",
-    ],
-    [
-      "Dark mode is handled on the server.",
-      "Detecting the mode on the client makes the first render wrong once before it is corrected. Emitting colours with CSS light-dark() lets a server component render the right colour once, without knowing the mode.",
+      "B, instrument (after Linear).",
+      "Dark canvas, a four-step surface ladder, hairlines, mono figures and dense rows. It rendered 13% shorter.",
     ],
   ]}
 />
+
+I recommended A. Dark reads as a developer tool: monitoring consoles,
+terminals, observability. The software people reconcile money in is light:
+bank statements, spreadsheets, accounting systems. This product's hardest
+content is reconciliation, and Ramp's two-tone split is built to carry exactly
+that.
+
+<Compare
+  before="/projects/ai-usage-portal/v2-dashboard-prior.webp"
+  after="/projects/ai-usage-portal/v2-dashboard.webp"
+  alt="The dashboard before and after the direction was applied: the earlier version with a blue chart line and blue figures, and the ledger version drawn in ink."
+/>
+
+### What the direction cost
+
+<Table
+  rows={[
+    ["Decision", "How it is held"],
+    ["One weight", "Headings, figures and labels all sit at 400. font-medium is written at 255 call sites, so the Tailwind scale maps --font-weight-medium to 400 instead. Emphasis stops being a weight in one place and can be reverted in one place"],
+    ["Hierarchy by ink", "A line that states a fact and then qualifies it splits into two tones. PageHeader does this for every page by splitting a subtitle at its first turn, and leaves single-statement lines in one tone. No wording changes"],
+    ["No panel shadows", "All four panel shadow tokens are none; depth is a surface step and a 1px hairline. One shadow survives, for the seven things that float: dialog, tooltip, command palette, chart tips"],
+    ["Colour rationed", "Single-series chart data is drawn in ink: division bars, platform bars, subscription bars, the spend line. Blue is left for the primary action, selection and links, at 148 call sites, none of them data"],
+    ["Two radii", "6px for every control and 12px for every panel, mapped onto the rounded-lg and rounded-2xl classes the app already wrote"],
+  ]}
+/>
+
+<Statement>
+A projection drawn louder than a measurement is an interface arguing against
+its own data.
+</Statement>
+
+The forecast used to outshout the fact. Now $925.44 spent reads at full
+strength, and the $2,868.85 forecast is a step down with a dashed chart line.
+
+### Contrast was computed
+
+The token file promises that the faintest text clears 4.5:1 on every surface it
+can land on. Candidates were measured against both the white canvas and the
+stone panel before one was chosen.
+
+<Table
+  rows={[
+    ["Ink", "On #ffffff", "On #f4f2f0"],
+    ["#5f5e5c", "6.48", "5.80"],
+    ["#6d6c6b, used", "5.24", "4.69"],
+    ["#767571", "4.61", "4.13, fails"],
+  ]}
+/>
+
+Ramp's own muted ink, #6d6c6b, passes on both. The step above it does not, so
+it was not used.
+
+</Section>
+
+<Section
+  paper
+  eyebrow="Motion"
+  title="Four things were wrong and one was already right."
+  lead="I reviewed the motion against a design-engineering checklist."
+>
+
+<Table
+  rows={[
+    ["Before", "After", "Why"],
+    ["Dialog closed with return null", "u-dialog-out, unmounted after 150ms", "A panel that fades in and then vanishes in one frame reads as broken, not closed"],
+    ["Tooltip used @keyframes", "transition with @starting-style", "Sweeping a row of chart markers restarted the keyframe at every point; a transition retargets from where it is"],
+    ["Tooltip scaled from its centre", "transform-origin: var(--tip-origin)", "The position code already knew which side it opened on, so it grows out of the thing it describes"],
+    [".u-row:hover ungated", "@media (hover: hover) and (pointer: fine)", "On touch, a tap leaves hover stuck on the row, which then reads as the current one"],
+  ]}
+/>
+
+Exit is faster than entry: 200ms in, 150ms out. By the time something closes,
+the reader has already decided.
+
+The ⌘K command palette has no open animation, and I left it alone. It is a
+keyboard action used many times a day, and animating those makes an interface
+feel slow.
+
+The lint rule `react-hooks/set-state-in-effect` caught my first version of the
+dialog exit. Reworking `leaving` into a derived value instead of stored state
+also made close-then-open cancel cleanly without a second render.
+
+</Section>
+
+<Section
+  eyebrow="Worst-case data"
+  title="Breaking it on purpose."
+  lead="A development-only DEMO_DATASET switch feeds the interface its worst case. It returns null in production."
+>
+
+The worst case is a 69-character division name, a 79-character email, a
+one-character name, an empty description, 9,876,543,210 tokens, $12,480.50,
+and the boundaries at 0, 1 and 1,000 rows.
+
+That pass found a bug I had introduced myself. The visually hidden tables
+behind each chart laid out at 565px of content width: `display: table` treats
+`width: 1px` as a minimum and ignores `overflow: hidden`, so four pages
+scrolled sideways on a phone. Wrapping each table in a block element fixed it.
+
+It also found a sidebar that overflowed its own viewport. Narrowing it from
+248px to 224px wrapped a nav item onto two lines, and the scroll region could
+not shrink because a `flex-1 overflow-y-auto` child had no `min-h-0`.
 
 <Demo
   src="/projects/ai-usage-portal/clip-divisions.mp4"
   poster="/projects/ai-usage-portal/clip-divisions-poster.webp"
-  alt="A film of the division overview: the table is sorted by two of its columns, then the page is scrolled through each project's spend, one bar per project split by model in the first four colours of the palette, with every value also printed as text."
-/>
-
-<Table
-  rows={[
-    ["Token", "First value", "Worst contrast", "Final value", "Worst contrast"],
-    ["--text-faint", "#6A707F", "4.22, fails", "#656A79", "4.54"],
-    ["--alarm", "#D6403A", "4.17, fails", "#C13A34", "4.52"],
-  ]}
-/>
-
-<Figure
-  size="aside"
-  src="/projects/ai-usage-portal/v2-usage.webp"
-  alt="Usage through the OpenRouter proxy keys over the last 30 days: spend and tokens, then the share of spend by model and by division."
-  caption="Usage by model. The share charts are where the categorical palette has to tell its slots apart."
+  alt="A film of the division overview: the table is sorted by two of its columns, then the page is scrolled through each project's spend by model, with every value also printed as text."
 />
 
 </Section>
@@ -201,117 +308,50 @@ So the goal was not to fix it but to make it not break again. Three rules:
 <Section
   paper
   eyebrow="Verification"
-  title="Three scripts and no dependencies."
-  lead="They drive headless Chrome over the DevTools protocol directly: one takes before and after screenshots, one collects horizontal overflow and console errors per page, one measures layout shift on a slow connection with the cache off."
+  title="Ten pages, four combinations, every run."
+  lead="Headless Chrome over the DevTools Protocol, with no dependencies."
 >
 
-Ten pages, at 1440px and 390px, in light and dark: 40 loads with no
-horizontal overflow and no console errors.
-
-### Worst-case data
-
-A development-only dataset switch sends extreme values through the real
-screens. With no value set it returns the seed data, so the demo runs without
-configuration.
-
 <Table
   rows={[
-    ["Dataset", "What is in it", "Overflow", "Errors"],
-    ["worst", "A 69-character division name, a 79-character email, a 1-character name, empty descriptions, 9,876,543,210, 0 and 1", "0", "0"],
-    ["empty", "No divisions, projects or usage at all", "0", "0"],
-    ["one", "One division, one project", "0", "0"],
-    ["huge", "1,000 division rows in a table with no pagination", "0", "0"],
+    ["Check", "Result"],
+    ["Light and dark at 1440px", "10 pages, 0 overflow, 0 console errors"],
+    ["Light and dark at 390px", "10 pages, 0 overflow, 0 console errors"],
+    ["CLS at 1440px, Slow 4G, cache disabled", "0.00101"],
+    ["CLS at 390px, Slow 4G, cache disabled", "0.00147"],
+    ["TypeScript, ESLint, build", "0 errors, clean, passes"],
   ]}
 />
 
-### Counted, before and after
+Standing checks that hold at zero: `transition: all`, entries from `scale(0)`,
+`ease-in` on interface motion, transitions over 300ms outside dialogs,
+hard-coded hex in components, uppercase tracked labels, and any weight other
+than 400.
 
-Grep counts across all 127 `.tsx` files in `src/`.
-
-<Table
-  rows={[
-    ["Measure", "Before", "After"],
-    ["Distinct hard-coded hex colours", "7", "0"],
-    ["Uses of font-semibold or font-bold", "115", "0"],
-    ["Uppercase labels with wide tracking", "68", "0"],
-    ["Emoji or glyphs used as icons", "6", "0"],
-    ["Charts with an alternative table", "0", "6 files"],
-    ["Figure strips", "0", "13 files"],
-  ]}
-/>
-
-### Layout shift
-
-Slow 4G at 400ms round trip and 400kbps, cache disabled, measured with
-`PerformanceObserver`.
-
-<Table
-  rows={[
-    ["Width", "Largest CLS", "Threshold"],
-    ["1440px", "0.00070", "Good is 0.1 or less"],
-    ["390px", "0.01013", "Good is 0.1 or less"],
-  ]}
-/>
-
-</Section>
-
-<Section
-  eyebrow="What verification caught"
-  title="The accessibility fix broke the mobile layout."
-  lead="Adding a hidden table for screen readers to the charts that plot a series made four mobile pages overflow sideways."
->
-
-The cause was how `sr-only` behaves. It sets a width of 1px and hides overflow,
-but a table box treats width as a minimum and ignores overflow. So the table
-opened to its content width, 565px, and pushed the document out. Wrapping the
-table in a block element fixed it.
-
-An accessibility improvement and the layout can collide, and because the element
-is hidden the collision cannot be seen. Only automated checking catches it.
-
-<Cards
-  items={[
-    [
-      "The narrower sidebar ran past the viewport.",
-      "At 224px a long menu name wrapped to two lines and the bottom of the menu was cut off. The scrolling child had no min-h-0, so it could not actually shrink.",
-    ],
-    [
-      "A long team name pushed the amount aside.",
-      "The team name in a project row could not shrink, so a long one overlapped the figure next to it.",
-    ],
-    [
-      "An empty chart looked like a failed load.",
-      "With no data the chart card kept its full height and stayed blank. It now says what is missing.",
-    ],
-  ]}
-/>
-
-The last two were not found by the overflow detector. They came from looking at
-the screenshots. Automated checking and looking catch different things.
+Deleting two font files nothing referenced took 140KB off what the app serves.
 
 </Section>
 
 <Section
   eyebrow="What I learned"
   title="A dashboard has to make a wrong number visible."
-  lead="Both bugs were invisible because the interface rendered a correct total and an incorrect one identically."
+  lead="The 56% report and the three disagreeing figures were the same failure: the interface rendered numbers from different bases as if they were one."
 >
 
 <Statement>
-State the basis, keep the path back to the source rows, and never let "we don't
-know" render as a value.
+A reader who subtracts two numbers and wonders which one is broken is being
+failed by the interface, not by the data.
 </Statement>
 
-### What is still open
+### What I would do next
 
-- The division overview table has nine columns and still scrolls sideways on a
-  phone. It is intended, but the action buttons are a swipe away.
-- The palette validator warns about the contrast of mid-tone fills in light
-  mode. Every value is also printed as text, and the charts that plot a series have a
-  hidden table, which meets
-  the standard, but the fill itself is still mid-tone.
-- The overflow script covers ten representative pages, not every route.
-- Performance was measured as layout shift only. Loading speed and bundle size
-  were not measured.
+- The two-tone split is mechanical where a subtitle has a clear turn. Lines
+  without one stay in a single tone, and a few of those would read better
+  rewritten than left alone.
+- Multi-currency is this product's most distinctive problem. Every division
+  row carries dollars, won and an estimated conversion, and it is still
+  presented as ordinary meta text, not as the conversion it is.
+- The reconciliation lines explain the gap. They do not yet offer the one
+  action that closes it.
 
 </Section>

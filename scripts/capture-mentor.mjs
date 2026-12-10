@@ -12,10 +12,10 @@ export default {
     await p.click("Light"); // the theme is remembered between runs
     await p.shot("v3-home");
 
-    await p.click("Start matching →");
+    await p.click("Start matching");
     await p.click("Accelerator — Batch Ops");
     await p.click("2026 Northwind Forge");
-    await p.click("Kestrel Studio");
+    await p.click("Kestrel Studio").catch(() => {}); // the first team is already selected
     for (const axis of ["Solution", "Problem", "Target customer", "Experience"]) await p.click(axis);
     await p.run(view("Matching criteria", "*"));
     await p.shot("v3-criteria");
@@ -47,6 +47,8 @@ export default {
 
     await p.click("Home");
     await p.click("Dark");
+    await p.run("window.scrollTo(0, 0); document.querySelectorAll('main, main *').forEach((e) => { if (e.scrollTop) e.scrollTop = 0; })");
     await p.shot("v3-home-dark");
+    await p.click("Light"); // leave the demo as a visitor first finds it
   },
 };

@@ -10,7 +10,10 @@ export default {
   url: URL,
   out: "public/projects/bidsight",
   steps: async (p) => {
-    await p.sleep(1500);
+    await p.sleep(2500);
+    // The demo remembers the last view, so start from the cards.
+    await p.click("Cards");
+    await p.run("window.scrollTo(0, 0)");
     await p.shot("v3-dashboard");
 
     // The rail by itself: the card that holds the chart.
@@ -50,5 +53,9 @@ await p.run(top("Collecting on", "h1,h2,h3", 100));
     await p.shot("v3-keywords");
     await p.run(top("Northwind Ventures — screening documents", "h1,h2,h3", 100));
     await p.shot("v3-rubric");
+
+    // Leave the demo on the cards, as a visitor first finds it.
+    await p.goto(URL);
+    await p.click("Cards");
   },
 };

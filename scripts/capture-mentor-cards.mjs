@@ -5,10 +5,10 @@ export default {
   out: "public/projects/mentor-matching-console",
   steps: async (p) => {
     await p.click("Light"); // the theme is remembered between runs
-    await p.click("Start matching →");
+    await p.click("Start matching");
     await p.click("Accelerator — Batch Ops");
     await p.click("2026 Northwind Forge");
-    await p.click("Kestrel Studio");
+    await p.click("Kestrel Studio").catch(() => {}); // the first team is already selected
     await p.click("Run matching");
     await p.sleep(3500);
     // Same framing as the review's "before": first result card at the top.

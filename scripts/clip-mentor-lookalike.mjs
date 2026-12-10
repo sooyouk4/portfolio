@@ -9,10 +9,10 @@ export default {
   steps: async (p) => {
     await p.run(`(${p.text("Light")})?.click()`);
     await p.sleep(600);
-    await p.click(p.text("Start matching →"), { pause: 900 });
+    await p.click(p.text("Start matching"), { pause: 900 });
     await p.click(p.text("Accelerator — Batch Ops"), { pause: 700 });
     await p.click(p.text("2026 Northwind Forge"), { pause: 700 });
-    await p.click(p.text("Kestrel Studio"), { pause: 900 });
+    await p.click(p.text("Kestrel Studio"), { pause: 900 }).catch(() => p.sleep(600)); // the first team is already selected
     // All five criteria, as the case study's figures and numbers use.
     for (const axis of ["Solution", "Problem", "Target customer", "Experience"]) await p.click(p.text(axis), { pause: 300 });
     await p.click(p.text("Run matching"), { pause: 3600 });

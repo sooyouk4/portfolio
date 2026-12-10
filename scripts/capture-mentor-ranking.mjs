@@ -18,10 +18,10 @@ export default {
   url: "https://spark-labs-internship-demo-mentor-maching-console.vercel.app/",
   out: "content/data",
   steps: async (p) => {
-    await p.click("Start matching →");
+    await p.click("Start matching");
     await p.click("Accelerator — Batch Ops");
     await p.click("2026 Northwind Forge");
-    await p.click("Kestrel Studio");
+    await p.click("Kestrel Studio").catch(() => {}); // the first team is already selected
     // The candidate scope is a <select>; set it the way React will notice.
     const scoped = await p.run(`(() => { const opt = [...document.querySelectorAll('option')].find(o => o.textContent.trim() === 'Portfolio companies only');
       if (!opt) return false; const sel = opt.closest('select');
