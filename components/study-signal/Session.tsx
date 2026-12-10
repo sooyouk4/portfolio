@@ -102,7 +102,7 @@ export function Session() {
           <div
             key={step.key}
             aria-hidden={i !== index}
-            className="absolute inset-0 transition-opacity duration-500 ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
+            className="absolute inset-0 transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
             style={{ opacity: i === index ? 1 : 0 }}
           >
             {step.film ? (
@@ -152,8 +152,8 @@ export function Session() {
             return (
               <li
                 key={step.key}
-                className={`overflow-hidden bg-white/[0.14] backdrop-blur-md transition-[border-radius,background-color] duration-300 ${
-                  open ? "w-full rounded-[1.25rem] !bg-[#e9e4d8] !backdrop-blur-none" : "rounded-[1.375rem] hover:bg-white/[0.22]"
+                className={`overflow-hidden bg-white/[0.14] backdrop-blur-md transition-[border-radius,background-color] duration-[var(--dur-base)] ${
+                  open ? "w-full rounded-2xl !bg-[#e9e4d8] !backdrop-blur-none" : "rounded-[1.375rem] hover:bg-white/[0.22]"
                 }`}
               >
                 <button
@@ -161,7 +161,7 @@ export function Session() {
                   aria-expanded={open}
                   aria-controls={`ss-step-${step.key}`}
                   onClick={() => setIndex(i)}
-                  className={`flex min-h-11 cursor-pointer items-center gap-2.5 py-2 pl-3 pr-5 text-left text-[0.9375rem] font-medium tracking-[-0.01em] ${open ? "sr-only" : ""}`}
+                  className={`flex min-h-11 cursor-pointer items-center gap-2.5 py-2 pl-3 pr-5 text-left text-[0.9375rem] font-medium ${open ? "sr-only" : ""}`}
                 >
                   <span aria-hidden="true" className="relative block h-5 w-5 rounded-full ring-1 ring-white/60">
                     <span className="absolute left-1/2 top-1/2 h-px w-2.5 -translate-x-1/2 bg-white" />
@@ -171,11 +171,11 @@ export function Session() {
                 </button>
                 <div
                   id={`ss-step-${step.key}`}
-                  className="grid transition-[grid-template-rows] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none"
+                  className="grid transition-[grid-template-rows] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none"
                   style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
                 >
                   <div className="min-h-0 overflow-hidden" inert={!open}>
-                    <p className="m-0 px-4 py-3.5 text-[0.9375rem] leading-[1.4] tracking-[-0.01em] text-[#1d1d1f]/75">
+                    <p className="m-0 px-4 py-3.5 text-[0.9375rem] leading-[1.4] text-[#1d1d1f]/75">
                       <span className="font-medium text-[#1d1d1f]">{step.lead}</span> {step.body}
                     </p>
                   </div>

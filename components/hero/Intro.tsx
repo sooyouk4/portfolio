@@ -13,21 +13,21 @@ export function Intro({ center = false }: { center?: boolean }) {
     <div className={center ? "mx-auto max-w-[30rem] text-center text-balance" : "max-w-[32rem]"}>
       <h2
         data-intro-part
-        className="display text-[clamp(2.25rem,4.6vw,3.5rem)]"
+        className="display text-[clamp(2rem,4.4vw,3rem)]"
       >
         Sooyoung Kim
       </h2>
 
       <p
         data-intro-part
-        className="mt-2 text-[clamp(1.125rem,1.7vw,1.5rem)] font-medium tracking-[-0.02em] text-mist-faint"
+        className="mt-2 text-[clamp(1.125rem,1.8vw,1.3125rem)] font-medium tracking-[-0.02em] text-mist-faint"
       >
         Design engineer, Oakland
       </p>
 
       <p
         data-intro-part
-        className="mt-7 text-[clamp(1rem,1.3vw,1.1875rem)] leading-[1.42] text-mist-dim"
+        className="mt-7 text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.42] text-mist-dim"
       >
         I design and build interfaces in code. I study Art Practice at UC
         Berkeley, and in summer 2026 I built three internal tools as a software
@@ -39,7 +39,7 @@ export function Intro({ center = false }: { center?: boolean }) {
       {!center && (
         <p
           data-intro-part
-          className="mt-4 text-[clamp(1rem,1.3vw,1.1875rem)] leading-[1.42] text-mist-dim"
+          className="mt-4 text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.42] text-mist-dim"
         >
           At SparkLabs, I kept coming back to the same question. If someone saw
           a mentor match or a spending total that looked off, how could they

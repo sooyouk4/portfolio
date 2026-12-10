@@ -32,7 +32,7 @@ export function Closing() {
         <ClosingFilm />
       </div>
       <h2 className="display mx-auto max-w-[14ch] text-[clamp(2.5rem,7vw,5rem)]">
-        That’s the last capsule.
+        That’s the last capsule
       </h2>
       <p className="mx-auto mt-6 max-w-[30rem] text-[1.1875rem] leading-[1.4] text-mist-dim md:text-[1.3125rem]">
         If one of these is close to something you are building, I would like to

@@ -9,9 +9,9 @@ also: "/projects/bidsight/v3-rationale.webp"
 tint: "clay"
 layout: "bleed"
 summary: "Bidsight helps staff decide which public tenders to pursue. Each score links back to the passage that supports it."
-hook: "Public tender portals publish far more than any one firm can read."
+hook: "Public tender portals publish far more than any one firm can read"
 tagline: "Screening for public tenders,"
-taglineAccent: "with the passage behind every score."
+taglineAccent: "with the passage behind every score"
 results:
   - value: "4.85:1"
     label: "worst text contrast in light mode. WCAG needs 4.5"
@@ -40,7 +40,7 @@ stack:
 
 <Section
   eyebrow="The problem"
-  title="Most tenders have to be discarded quickly."
+  title="Most tenders have to be discarded quickly"
   lead="Public tender portals publish far more than any one firm can read. The work is discarding the great majority that is irrelevant fast enough to leave time for the rest."
 >
 
@@ -73,7 +73,7 @@ an in-memory store of fixtures, with no database and no network calls.
 
 <Section
   eyebrow="The core decision"
-  title="A missing attachment is not scored as zero."
+  title="A missing attachment is not scored as zero"
   lead="On-site obligations, KPIs and staff-cost ratios only ever appear in the attachments, and attachments are not always readable."
 >
 
@@ -99,12 +99,12 @@ confidence that the score alone cannot.
 <Section
   paper
   eyebrow="Two more decisions"
-  title="Staff decide what gets reviewed and what a score means."
+  title="Staff decide what gets reviewed and what a score means"
   lead="Each of these keeps a setting from doing two incompatible jobs, or keeps a number from claiming more than it knows."
 >
 
 <Panel
-  title="Two tiers of keyword."
+  title="Two tiers of keyword"
   src="/projects/bidsight/v3-keywords.webp"
   alt="The keyword settings: core keywords with their spelling variants and a count of the open tenders each one catches, and the broad tier below."
   note="A live count shows how many open tenders each keyword is currently catching, so the cost of a keyword is visible before it is added."
@@ -118,7 +118,7 @@ without the review list becoming noise.
 
 <Panel
   flip
-  title="The rubric is a document, not code."
+  title="The rubric is a document, not code"
   src="/projects/bidsight/clip-rubric.mp4"
   poster="/projects/bidsight/clip-rubric-poster.webp"
   alt="A film of the scoring rubric in Settings: its sections are opened one after another, from the exclusions to the tables for dedicated headcount and on-site requirement."
@@ -155,7 +155,7 @@ That line is recorded in the interface itself, as the reason for the two tiers.
 
 <Section
   eyebrow="The design pass"
-  title="There was no bright element anywhere on the screen."
+  title="There was no bright element anywhere on the screen"
   lead="An earlier pass had already removed the emoji labels and gradients. What was left had no emphasis at all."
 >
 
@@ -214,26 +214,26 @@ shaded region, not a colour on every mark inside it.
 
 <Section
   eyebrow="Four decisions"
-  title="Colour has one job, and so does red."
+  title="Colour has one job, and so does red"
   lead="Each of these removed a thing that looked like it meant something and did not."
 >
 
 <Cards
   items={[
     [
-      "The font comment that was not in the way.",
+      "The font comment that was not in the way",
       "A comment said the project deliberately used no web font. The real reason was narrower: next/font/google downloads at build time. Self-hosting does not, so the fonts went in and the comment was rewritten to record the actual constraint.",
     ],
     [
-      "Red stopped meaning a low score.",
+      "Red stopped meaning a low score",
       "Red now means errors and deletion, nothing else. The bottom of the score ramp moved to burnt orange, and 24 call sites were re-routed by hand, each classified as error, deletion, outcome or status.",
     ],
     [
-      "Status stopped looking clickable.",
+      "Status stopped looking clickable",
       "Labels became three kinds with one look each: signal, attribute and status. Status lost its border and tint, because a status that looks like a button invites a click that does nothing.",
     ],
     [
-      "Eleven boxes to say here is a list.",
+      "Eleven boxes to say here is a list",
       "Each tender was a bordered card with a gap, and the gaps added more height than the content did. Lists are now rows on one surface with hairlines between them.",
     ],
   ]}
@@ -244,7 +244,7 @@ shaded region, not a colour on every mark inside it.
 <Section
   paper
   eyebrow="Verification"
-  title="Seven defects, none visible in a normal state."
+  title="Seven defects, none visible in a normal state"
   lead="Each was found by a sweep or a worst-case run, not by looking at the screen. Two of them were introduced by this pass."
 >
 
@@ -294,7 +294,7 @@ wrong before the measurement.
 
 <Section
   eyebrow="What I learned"
-  title="Missing evidence is shown as missing."
+  title="Missing evidence is shown as missing"
   lead="The variable denominator, the two keyword tiers, the refusal to calibrate on six results and the basis stated beside every score are four versions of one idea."
 >
 

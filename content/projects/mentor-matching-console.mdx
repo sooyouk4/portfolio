@@ -9,7 +9,7 @@ also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
 layout: "bleed"
 summary: "A console for finding mentors for programme companies and keeping track of meetings and follow-ups."
-hook: "Keyword matching gave confident scores to companies in unrelated markets."
+hook: "Keyword matching gave confident scores to companies in unrelated markets"
 cover: "/projects/mentor-matching-console/v3-home.webp"
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
 results:
@@ -26,7 +26,7 @@ brief:
   did: "Judged industry from a taxonomy instead of shared vocabulary, rebuilt the rerank step as a deterministic local engine for the public demo, and redesigned Home and the result card so the reason for a match is the first thing read."
   result: "In the public demo, the look-alike company from another market is kept in the last slot of the top ten on purpose whenever Industry is on, at its corrected score, so it is never silently dropped. Without Industry it climbs as high as third."
 tagline: "Mentor matching by industry,"
-taglineAccent: "not by shared keywords."
+taglineAccent: "not by shared keywords"
 coverDark: "/projects/mentor-matching-console/v3-home-dark.webp"
 live: "https://spark-labs-internship-demo-mentor-maching-console.vercel.app/"
 repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
@@ -40,7 +40,7 @@ stack:
 
 <Section
   eyebrow="The problem"
-  title="Matching by spreadsheet stopped scaling."
+  title="Matching by spreadsheet stopped scaling"
   lead="Mentor matching ran on spreadsheets and manual review. That works while the batch is small."
 >
 
@@ -72,7 +72,7 @@ synthetic records and deterministic local scoring. It needs no login.
 
 <Section
   eyebrow="The core problem"
-  title="Keyword overlap ranked the wrong mentors first."
+  title="Keyword overlap ranked the wrong mentors first"
   lead="The first matching approach scored candidates largely on keyword overlap between the applicant's and the mentor's descriptions. The top results scored high and were often in an unrelated market."
 >
 
@@ -92,22 +92,22 @@ read alike. Switch the Industry criterion off and see what the ranking does.
 <Section
   eyebrow="What I changed"
   paper
-  title="Shared words like “AI” no longer make two companies a match."
+  title="Shared words like “AI” no longer make two companies a match"
   lead="I separated technology keywords from industry relevance and gave them different jobs."
 >
 
 <Cards
   items={[
     [
-      "Industry is judged from a taxonomy, never from shared words.",
+      "Industry is judged from a taxonomy, never from shared words",
       "Both records are resolved to an industry classification and a business vertical, and the relationship between them is classified as same, near, cross or unknown. Shared vocabulary does not enter this decision.",
     ],
     [
-      "A generic-token list (46 terms) is excluded from industry judgement entirely.",
+      "A generic-token list (46 terms) is excluded from industry judgement entirely",
       "When those terms are 35% or more of the words two records share, there are at least two of them, and the pair is in different markets or cannot be classified, the overlap is penalised instead of ignored: the Solution and Problem scores are cut by up to 35% and the overall score is multiplied by 0.92.",
     ],
     [
-      "Same-market pairs get a boost; unrelated-market pairs get a penalty.",
+      "Same-market pairs get a boost; unrelated-market pairs get a penalty",
       "A missing industry is not treated as a mismatch. At full Industry weight, a pair the engine cannot classify keeps 70% of its score and is flagged for a person to verify, and a pair confirmed to be in different markets keeps half.",
     ],
   ]}
@@ -189,7 +189,7 @@ agreement to separate candidates within the same industry.
 
 <Section
   eyebrow="One match, start to finish"
-  title="The reasoning stays on screen."
+  title="The reasoning stays on screen"
   lead="Four screens, from choosing the criteria to a result that says why it ranked where it did."
 >
 
@@ -237,7 +237,7 @@ agreement to separate candidates within the same industry.
 <Section
   eyebrow="Going public"
   paper
-  title="Making a public demo."
+  title="Making a public demo"
   lead="The original ran inside the company. To show it, everything that touched a real person or a real system had to go."
 >
 
@@ -287,7 +287,7 @@ carried a cross-industry penalty. There is now one implementation in
 
 <Section
   eyebrow="The redesign"
-  title="The first attempt changed nothing."
+  title="The first attempt changed nothing"
   lead="The first redesign touched tokens only: colours, radii, type, shadows. I showed it, and the response was that nothing had changed."
 >
 
@@ -333,7 +333,7 @@ tracking stands in for display type.
 <Section
   eyebrow="The decisions"
   paper
-  title="Black for actions, indigo for meaning."
+  title="Black for actions, indigo for meaning"
   lead="Cal.com's primary button is near-black. Adopting it meant giving up the project's indigo as the brand colour, and that was a real cost."
 >
 
@@ -418,7 +418,7 @@ screenshot is not the same as serving the content.
 
 <Section
   eyebrow="Verification"
-  title="The reference system's grey fails on its own grey."
+  title="The reference system's grey fails on its own grey"
   lead="None of these were visible on the normal desktop screen. Each was found by measuring."
 >
 
@@ -460,7 +460,7 @@ stylesheet still defines one easing curve.
 
 <Section
   eyebrow="What I learned"
-  title="A wrong match should not look confident."
+  title="A wrong match should not look confident"
   lead="Keyword overlap gave a wrong match the same confident score as a right one."
 >
 

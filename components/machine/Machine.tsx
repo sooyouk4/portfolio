@@ -69,7 +69,7 @@ export const Machine = forwardRef(function Machine(
           ref={crankRef}
           data-crank
           aria-hidden="true"
-          className="absolute rounded-full bg-cover transition-opacity duration-300"
+          className="absolute rounded-full bg-cover transition-opacity duration-[var(--dur-base)]"
           style={{
             opacity: loaded ? 1 : 0,
             left: pct.x(CRANK.cx - CRANK.r),

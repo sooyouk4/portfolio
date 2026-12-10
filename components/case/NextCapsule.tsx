@@ -133,7 +133,7 @@ export function NextCapsule({ next }: { next: Project }) {
         </span>
         <span className="next-capsule-text">
           <span className="meta block">Next capsule</span>
-          <span className="display mt-2 block text-[clamp(1.75rem,4.5vw,3.25rem)]">
+          <span className="display mt-2 block text-[clamp(2rem,4.4vw,3rem)]">
             {next.title}
           </span>
           <span className="next-capsule-hint meta mt-5 block">Keep scrolling</span>

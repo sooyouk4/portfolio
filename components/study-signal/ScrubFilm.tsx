@@ -151,7 +151,7 @@ export function ScrubFilm({
                 </div>
               )}
               <div>
-                <h3 className="ss-accent text-[clamp(1.5rem,3vw,2.125rem)] tracking-[-0.03em]">
+                <h3 className="ss-accent text-[clamp(1.375rem,3vw,2rem)] tracking-[-0.03em]">
                   {b.title}
                 </h3>
                 <p className="mt-2 max-w-[28rem] text-mist-dim">{b.body}</p>
@@ -186,7 +186,7 @@ export function ScrubFilm({
         <ol className="mt-10 grid gap-8 px-6">
           {beats.map((b) => (
             <li key={b.title} style={{ "--ss-accent": b.accent } as React.CSSProperties}>
-              <h3 className="ss-accent text-[1.5rem] tracking-[-0.026em]">{b.title}</h3>
+              <h3 className="ss-accent text-[1.5rem] tracking-[-0.02em]">{b.title}</h3>
               <p className="mt-1 text-mist-dim">{b.body}</p>
             </li>
           ))}
@@ -227,13 +227,13 @@ export function ScrubFilm({
             <div
               key={b.title}
               aria-hidden={i !== beat}
-              className="absolute inset-x-6 top-0 transition-[opacity,transform] duration-500 ease-[var(--ease-out-soft)]"
+              className="absolute inset-x-6 top-0 transition-[opacity,transform] duration-[var(--dur-slow)] ease-[var(--ease-out-soft)]"
               style={{
                 opacity: i === beat ? 1 : 0,
                 transform: `translateY(${i === beat ? 0 : i < beat ? -10 : 10}px)`,
               }}
             >
-              <h3 className="ss-accent text-[clamp(1.5rem,3vw,2.125rem)] tracking-[-0.03em]">
+              <h3 className="ss-accent text-[clamp(1.375rem,3vw,2rem)] tracking-[-0.03em]">
                 {b.title}
               </h3>
               <p className="mt-2 max-w-[32rem] text-mist-dim">{b.body}</p>

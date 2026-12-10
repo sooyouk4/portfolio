@@ -35,17 +35,17 @@ export function CaseList({ projects, className = "" }: { projects: CapsuleProjec
               </p>
 
               <div>
-                <h2 className="flex items-center gap-2 text-[0.9375rem] font-medium tracking-[-0.012em] text-mist-dim">
+                <h2 className="flex items-center gap-2 text-[0.9375rem] font-medium text-mist-dim">
                   {/* The project's own capsule, which opens under a pointer. */}
                   <CapsuleMark tint={project.tint} opens className="h-[1.3em] w-[1.3em]" />
                   {project.title}
                 </h2>
                 {/* The problem is the line you read; what was built follows. */}
-                <p className="mt-3 max-w-[24ch] text-[1.5rem] font-medium leading-[1.14] tracking-[-0.028em] text-mist md:text-[1.75rem]">
+                <p className="mt-3 max-w-[24ch] text-[1.5rem] font-medium leading-[1.14] tracking-[-0.03em] text-mist md:text-[1.75rem]">
                   {project.hook ?? project.summary}
                 </p>
                 {project.hook && (
-                  <p className="mt-3 max-w-[32rem] text-[0.9375rem] leading-[1.45] text-mist-dim md:text-[1rem]">
+                  <p className="mt-3 max-w-[32rem] text-[0.9375rem] leading-[1.45] text-mist-dim md:text-[1.0625rem]">
                     {project.summary}
                   </p>
                 )}
@@ -64,14 +64,14 @@ export function CaseList({ projects, className = "" }: { projects: CapsuleProjec
                   {[project.cover, project.also].map(
                     (src, i) =>
                       src && (
-                        <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-xl bg-void-lift only:aspect-[16/9] [&:nth-child(2)]:aspect-auto">
+                        <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-void-lift only:aspect-[16/9] [&:nth-child(2)]:aspect-auto">
                           <Image
                             src={src}
                             alt={i === 0 ? (project.coverAlt ?? "") : ""}
                             fill
                             sizes={i === 0 ? "(max-width: 1023px) 60vw, 17rem" : "(max-width: 1023px) 40vw, 11rem"}
                             priority={index === 0}
-                            className="object-cover object-left-top transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.025] motion-reduce:transition-none"
+                            className="object-cover object-left-top transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out-soft)] motion-reduce:transition-none"
                           />
                         </div>
                       ),

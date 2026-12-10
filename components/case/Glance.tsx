@@ -124,7 +124,7 @@ export function Glance({ items, className = "" }: { items: GlanceItem[]; classNa
               className="group flex h-11 items-center px-1.5"
             >
               <span
-                className={`block h-2 rounded-full transition-[width,background-color] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
+                className={`block h-2 rounded-full transition-[width,background-color] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
                   i === active ? "w-8 bg-mist" : "w-2 bg-mist-dim/50 group-hover:bg-mist-dim"
                 }`}
               />
@@ -156,11 +156,11 @@ export function Glance({ items, className = "" }: { items: GlanceItem[]; classNa
 function Tile({ item, className, sizes }: { item: GlanceItem; className: string; sizes: string }) {
   const film = item.src.endsWith(".mp4");
   const label = (
-    <figcaption className="absolute bottom-2.5 left-2.5 rounded-full bg-black/70 px-3 py-1 text-[0.75rem] tracking-[-0.01em] text-white backdrop-blur">
+    <figcaption className="absolute bottom-2.5 left-2.5 rounded-full bg-black/70 px-3 py-1 text-[0.75rem] text-white backdrop-blur">
       {item.label}
     </figcaption>
   );
-  const frame = `relative m-0 transition-[scale] duration-300 ease-[var(--ease-out-soft)] hover:scale-[1.015] motion-reduce:transition-none min-h-0 overflow-hidden rounded-2xl bg-void-lift ring-1 ring-white/10 ${className}`;
+  const frame = `relative m-0 transition-[scale] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none min-h-0 overflow-hidden rounded-2xl bg-void-lift ring-1 ring-white/10 ${className}`;
 
   if (item.focus) {
     // A detail: the picture laid out larger than the tile and slid so its

@@ -54,11 +54,11 @@ export function Product() {
         poster={`${ASSETS}/orbit-poster.webp`}
         alt="The camera moves around the device on a black ground. Its ring glows green."
         eyebrow="The product"
-        title="One signal, in the middle of the table."
+        title="One signal, in the middle of the table"
         screens={3}
         beats={[
           {
-            title: "It belongs to the table, not to a person.",
+            title: "It belongs to the table, not to a person",
             body: "Across all three prototype interviews, a physical, shared device was the part people valued. So it is one object the whole group looks at.",
             accent: "var(--ss-focus)",
             still: {
@@ -67,12 +67,12 @@ export function Product() {
             },
           },
           {
-            title: "A screen tilted up at everyone.",
+            title: "A screen tilted up at everyone",
             body: "Black glass, leaning back so it reads from any seat. Mode, time left, and one button.",
             accent: "var(--ss-focus)",
           },
           {
-            title: "And a ring of light around it.",
+            title: "And a ring of light around it",
             body: "The ring says what the screen says, to people who are not looking at the screen.",
             accent: "var(--ss-focus)",
           },
@@ -120,7 +120,7 @@ export function Product() {
       <Section
         accent="focus"
         eyebrow="Three modes"
-        title="Talking is not the problem."
+        title="Talking is not the problem"
         lead="Three ways of working together, each with its own colour and its own length of time."
       >
         <From>
@@ -144,7 +144,7 @@ export function Product() {
       <Section
         accent="break"
         eyebrow="A session"
-        title="Why it is called Signal."
+        title="Why it is called Signal"
         lead="Four moments, from sitting down to a break that has run long. Press one."
       >
         <Session />

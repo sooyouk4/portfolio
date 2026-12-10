@@ -17,6 +17,7 @@ export function BleedHero({
   tagline,
   live,
   repo,
+  screen = false,
   children,
 }: {
   tint: Tint;
@@ -24,6 +25,8 @@ export function BleedHero({
   tagline?: string;
   live?: string;
   repo?: string;
+  /** The picture is a product screen: set it under the words, not behind them. */
+  screen?: boolean;
   children: ReactNode;
 }) {
   const titleWords = title.split(" ").length;
@@ -31,7 +34,7 @@ export function BleedHero({
   return (
     <header className="bleed-hero">
       <HeroDark />
-      <div className="bleed-hero-ui case-fade" style={out(2)}>
+      <div className={`bleed-hero-ui case-fade${screen ? " bleed-hero-ui-screen" : ""}`} style={out(2)}>
         {children}
       </div>
       <div aria-hidden="true" className="bleed-hero-veil" />

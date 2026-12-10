@@ -9,9 +9,9 @@ also: "/projects/ai-usage-portal/v2-sources.webp"
 tint: "plum"
 layout: "bleed"
 summary: "AI and SaaS spend, API-key governance and monthly reconciliation in one place."
-hook: "A monthly report overstated spend by 56% and still looked plausible."
+hook: "A monthly report overstated spend by 56% and still looked plausible"
 tagline: "A spending portal that shows"
-taglineAccent: "when a total is incomplete."
+taglineAccent: "when a total is incomplete"
 results:
   - value: "40"
     label: "page loads with no sideways overflow and no console errors"
@@ -40,7 +40,7 @@ stack:
 
 <Section
   eyebrow="The problem"
-  title="A one-minute question took an afternoon."
+  title="A one-minute question took an afternoon"
   lead="Before the portal, the information needed to answer a single question about AI spending lived in three or four different places."
 >
 
@@ -82,7 +82,7 @@ synthetic records and no production data.
 
 <Section
   eyebrow="The core problem"
-  title="A monthly total was 56% too high."
+  title="A monthly total was 56% too high"
   lead="A monthly spending figure was reported that did not match what the team believed it had spent."
 >
 
@@ -116,7 +116,7 @@ the drill-down path from a total to its source rows intact.
 <Section
   paper
   eyebrow="The screen's own problem"
-  title="Three figures, one month, no agreement."
+  title="Three figures, one month, no agreement"
   lead="The dashboard showed three figures that all claimed to be this month's API spend, and all three disagreed."
 >
 
@@ -155,7 +155,7 @@ Two related finds in the same pass:
   on nobody. It now has its own line, with a link to the screen that fixes it.
 
 <Panel
-  title="The AI assistant that was not one."
+  title="The AI assistant that was not one"
   src="/projects/ai-usage-portal/v2-quick-answers.webp"
   alt="The Quick answers panel open over the dashboard. Its empty state says answers are looked up in the portal's own price list, credit balances and guide pages, that no model is called and that nothing typed leaves the portal."
   note="The panel's empty state now says what it does."
@@ -175,7 +175,7 @@ with the seed account behind it. It configured a model that was never called.
 
 <Section
   eyebrow="Visual direction"
-  title="I built the same dashboard twice."
+  title="I built the same dashboard twice"
   lead="From a library of 134 design-system documents extracted from real products, I shortlisted four that fit a data-dense internal spend tool: Ramp, Mercury, Linear and Vercel."
 >
 
@@ -185,11 +185,11 @@ same figures and the same copy in both.
 <Cards
   items={[
     [
-      "A, ledger (after Ramp).",
+      "A, ledger (after Ramp)",
       "White canvas, stone panels, no shadows, one typeface at one weight, and colour rationed to a single action.",
     ],
     [
-      "B, instrument (after Linear).",
+      "B, instrument (after Linear)",
       "Dark canvas, a four-step surface ladder, hairlines, mono figures and dense rows. It rendered 13% shorter.",
     ],
   ]}
@@ -251,7 +251,7 @@ it was not used.
 <Section
   paper
   eyebrow="Motion"
-  title="Four things were wrong and one was already right."
+  title="Four things were wrong and one was already right"
   lead="I reviewed the motion against a design-engineering checklist."
 >
 
@@ -280,7 +280,7 @@ also made close-then-open cancel cleanly without a second render.
 
 <Section
   eyebrow="Worst-case data"
-  title="Breaking it on purpose."
+  title="Breaking it on purpose"
   lead="A development-only DEMO_DATASET switch feeds the interface its worst case. It returns null in production."
 >
 
@@ -308,7 +308,7 @@ not shrink because a `flex-1 overflow-y-auto` child had no `min-h-0`.
 <Section
   paper
   eyebrow="Verification"
-  title="Ten pages, four combinations, every run."
+  title="Ten pages, four combinations, every run"
   lead="Headless Chrome over the DevTools Protocol, with no dependencies."
 >
 
@@ -334,7 +334,7 @@ Deleting two font files nothing referenced took 140KB off what the app serves.
 
 <Section
   eyebrow="What I learned"
-  title="A dashboard has to make a wrong number visible."
+  title="A dashboard has to make a wrong number visible"
   lead="The 56% report and the three disagreeing figures were the same failure: the interface rendered numbers from different bases as if they were one."
 >
 

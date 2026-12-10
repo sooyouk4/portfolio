@@ -110,7 +110,7 @@ export function Research() {
       <Section
         id="research"
         eyebrow="Where it started"
-        title="A wider question than the one we ended up answering."
+        title="A wider question than the one we ended up answering"
         lead="The brief was student life. We began with focus in general, and went to the library to watch it happen before asking anyone about it."
       >
         <div className="mt-16 md:mt-24">
@@ -136,7 +136,7 @@ export function Research() {
       <Section
         paper
         eyebrow="Interviews"
-        title="Seven students, seven study spaces."
+        title="Seven students, seven study spaces"
         lead="Each of us wrote up what we heard as a short story with a moral. Three of the seven: one line from each student, and the moral as written."
       >
         <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
@@ -149,9 +149,9 @@ export function Research() {
             >
               <p className="meta">{story.who}</p>
               <blockquote
-                className={`m-0 mt-4 font-medium leading-[1.16] tracking-[-0.028em] text-mist ${
+                className={`m-0 mt-4 font-medium leading-[1.16] tracking-[-0.03em] text-mist ${
                   i === 0
-                    ? "text-[clamp(1.5rem,2.6vw,2rem)]"
+                    ? "text-[clamp(1.375rem,3vw,2rem)]"
                     : "text-[1.3125rem]"
                 }`}
               >
@@ -185,20 +185,20 @@ export function Research() {
       {/* 3. Synthesis */}
       <Section
         eyebrow="Synthesis"
-        title="Seven clusters. One of them cut both ways."
+        title="Seven clusters. One of them cut both ways"
         lead="We put every note on the wall and grouped them. Friends turned up on both sides: they keep people on track, and they pull them off it."
       >
         <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5">
           {key.map((cluster) => (
             <li key={cluster.theme} className="ss-tile ss-rise p-6 md:p-8">
-              <h3 className="ss-accent text-[1.3125rem] leading-[1.18] tracking-[-0.022em]">
+              <h3 className="ss-accent text-[1.3125rem] leading-[1.18] tracking-[-0.02em]">
                 {cluster.theme}
               </h3>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {cluster.notes.map((note) => (
                   <li
                     key={note}
-                    className="rounded-md bg-mist/[0.07] px-2.5 py-1.5 text-[0.8125rem] leading-[1.25] tracking-[-0.006em] text-mist-dim"
+                    className="rounded-lg bg-mist/[0.07] px-2.5 py-1.5 text-[0.8125rem] leading-[1.25] text-mist-dim"
                   >
                     {note}
                   </li>
@@ -220,7 +220,7 @@ export function Research() {
         </ul>
 
         <p className="ss-rise mt-12 max-w-[40rem] text-mist-dim md:mt-16">
-          <strong className="font-semibold text-mist">
+          <strong className="font-medium text-mist">
             One of my own insights from this step:
           </strong>{" "}
           phone distractions are not always caused by notifications. Students
@@ -234,7 +234,7 @@ export function Research() {
       <Section
         paper
         eyebrow="First concept"
-        title="A device that listens for talking."
+        title="A device that listens for talking"
         lead="Each insight became a question. We took forward the one about studying with friends, and idea number one was a small round device in the middle of the table, with a ring of light that changed with the noise in the room."
       >
         <div className="mt-16 md:mt-24">
@@ -272,7 +272,7 @@ export function Research() {
       {/* 5. What the pitch and the prototype did to it */}
       <Section
         eyebrow="Pitch and prototype"
-        title="The class liked the problem and doubted the device."
+        title="The class liked the problem and doubted the device"
         lead="We pitched it and collected the room’s notes. Then a low-fidelity paper prototype: a shared timer, a focus button, noise-based coloured lights. Three students used it."
       >
         <figure className="ss-rise m-0 mt-14 md:mt-20">
@@ -293,7 +293,7 @@ export function Research() {
               key={row.who}
               className="ss-tile ss-rise grid gap-x-8 gap-y-5 p-6 md:grid-cols-[6rem_repeat(3,minmax(0,1fr))] md:p-8"
             >
-              <h3 className="text-[1.5rem] tracking-[-0.024em]">{row.who}</h3>
+              <h3 className="text-[1.5rem] tracking-[-0.02em]">{row.who}</h3>
               <div>
                 <p className="meta">Feedback</p>
                 <p className="mt-1 text-[0.9375rem] leading-[1.45] text-mist-dim">
@@ -317,7 +317,7 @@ export function Research() {
         </div>
 
         <p className="ss-rise mt-10 max-w-[40rem] text-mist-dim">
-          <strong className="font-semibold text-mist">What stayed the same:</strong>{" "}
+          <strong className="font-medium text-mist">What stayed the same:</strong>{" "}
           a physical, shared device was seen as valuable across all three
           interviews.
         </p>
@@ -326,19 +326,19 @@ export function Research() {
       {/* 6. The assumption that flipped, and the problem it left */}
       <Section
         eyebrow="What changed our mind"
-        title="Context matters more than volume."
+        title="Context matters more than volume"
         lead="Our first concept treated conversation noise as the main sign of distraction. Carly challenged that, and Maanya found studying with friends could help her study more productively."
       >
         <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5">
           <div className="ss-tile ss-rise p-6 md:p-9">
             <p className="meta">Our initial assumption</p>
-            <p className="mt-3 text-[clamp(1.75rem,3.6vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.034em] text-mist-faint line-through decoration-1">
+            <p className="mt-3 text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-mist-faint line-through decoration-1">
               More talking = less focus
             </p>
           </div>
           <div className="ss-tile ss-rise p-6 md:p-9">
             <p className="meta">What we learned</p>
-            <p className="ss-accent mt-3 text-[clamp(1.75rem,3.6vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.034em]">
+            <p className="ss-accent mt-3 text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em]">
               Productivity isn’t just silent studying.
             </p>
           </div>
@@ -355,7 +355,7 @@ export function Research() {
               20
               <span className="text-mist-faint">/60</span>
             </span>
-            <span className="text-[clamp(1.125rem,2vw,1.5rem)] text-mist-dim">
+            <span className="text-[clamp(1.125rem,1.8vw,1.3125rem)] text-mist-dim">
               minutes
             </span>
           </p>
@@ -368,7 +368,7 @@ export function Research() {
             {Array.from({ length: 12 }, (_, i) => (
               <span
                 key={i}
-                className="h-9 rounded-md md:h-14 md:rounded-lg"
+                className="h-9 rounded-lg md:h-14 md:rounded-lg"
                 style={{
                   background: i < 8 ? "color-mix(in srgb, var(--mist) 12%, transparent)" : "var(--ss-accent)",
                 }}

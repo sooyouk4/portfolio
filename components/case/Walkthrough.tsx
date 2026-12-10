@@ -90,7 +90,7 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
             key={step.src}
             ref={(el) => { items.current[i] = el; }}
             data-step={i}
-            className={`py-8 transition-opacity duration-300 lg:flex lg:min-h-[70vh] lg:flex-col lg:justify-center lg:py-0 ${i === active ? "lg:opacity-100" : "lg:opacity-35"}`}
+            className={`py-8 transition-opacity duration-[var(--dur-base)] lg:flex lg:min-h-[70vh] lg:flex-col lg:justify-center lg:py-0 ${i === active ? "lg:opacity-100" : "lg:opacity-35"}`}
           >
             {/* The wrapper carries lg:hidden: the page's own img reset sets
                 display and would win over a utility on the image itself. */}
@@ -101,7 +101,7 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
                 width={1920}
                 height={1200}
                 sizes="100vw"
-                className="h-auto w-full rounded-xl ring-1 ring-white/10"
+                className="h-auto w-full rounded-2xl ring-1 ring-white/10"
               />
             </div>
             <p className="meta">
@@ -121,7 +121,7 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
             <div
               key={step.src}
               ref={(el) => { shots.current[i] = el; }}
-              className={`absolute inset-0 origin-top-left transition-opacity duration-500 will-change-transform motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 origin-top-left transition-opacity duration-[var(--dur-slow)] will-change-transform motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-0"}`}
             >
               <Image
                 src={step.src}

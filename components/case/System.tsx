@@ -15,13 +15,13 @@ const TYPE: { name: string; spec: string; sample: string; className: string }[] 
     name: "Title",
     spec: "Medium, 40 to 72px, line height 1.05, tracking −0.035em",
     sample: "Capsule",
-    className: "text-[clamp(2.5rem,7vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.035em] text-mist",
+    className: "text-[clamp(2.5rem,7vw,5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-mist",
   },
   {
     name: "Heading",
     spec: "Medium, 32 to 48px, line height 1.06, tracking −0.034em",
     sample: "One object on the home page",
-    className: "text-[clamp(2rem,4.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.034em] text-mist",
+    className: "text-[clamp(2rem,4.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-mist",
   },
   {
     name: "Tagline",
@@ -33,13 +33,13 @@ const TYPE: { name: string; spec: string; sample: string; className: string }[] 
     name: "Lead",
     spec: "Regular, 18 to 22px, line height 1.4, tracking −0.02em",
     sample: "Scroll turns the handle, and each project comes out as a capsule.",
-    className: "text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.4] tracking-[-0.02em] text-mist-dim",
+    className: "text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.4] tracking-[-0.02em] text-mist-dim",
   },
   {
     name: "Body",
     spec: "Regular, 17px, line height 1.47, tracking −0.022em",
     sample: "A case study is a white page of text and screenshots.",
-    className: "text-[1.0625rem] leading-[1.47] tracking-[-0.022em] text-mist-dim",
+    className: "text-[1.0625rem] leading-[1.47] text-mist-dim",
   },
   {
     name: "Note",
@@ -95,7 +95,7 @@ function Swatches({ items, edge }: { items: [string, string][]; edge: string }) 
             className="h-9 w-9 shrink-0 rounded-lg"
             style={{ background: hex, boxShadow: `inset 0 0 0 1px ${edge}` }}
           />
-          <span className="text-[0.875rem] leading-[1.3]">
+          <span className="text-[0.9375rem] leading-[1.3]">
             <span className="block">{role}</span>
             <span className="block tabular-nums opacity-60">{hex}</span>
           </span>
@@ -132,7 +132,7 @@ export function Palette() {
               className="h-9 w-9 shrink-0 rounded-full"
               style={{ background: TINT_HEX[tint] }}
             />
-            <span className="text-[0.875rem] leading-[1.3]">
+            <span className="text-[0.9375rem] leading-[1.3]">
               <span className="block font-medium" style={{ color: TINT_INK[tint] }}>
                 {title}
               </span>

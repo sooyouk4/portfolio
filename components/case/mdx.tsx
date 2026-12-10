@@ -19,7 +19,7 @@ import { Walkthrough } from "./Walkthrough";
 /** The one-paragraph statement of the project, set large under the title. */
 export function Deck({ children }: { children: ReactNode }) {
   return (
-    <div className="case-deck text-[clamp(1.25rem,2.2vw,1.625rem)] leading-[1.32] tracking-[-0.02em] text-mist [&>p]:m-0">
+    <div className="case-deck text-[clamp(1.375rem,3vw,2rem)] leading-[1.32] tracking-[-0.02em] text-mist [&>p]:m-0">
       {children}
     </div>
   );
@@ -65,7 +65,7 @@ export function Figure({
         width={1920}
         height={height}
         sizes={size === "bleed" ? "(max-width: 1072px) 100vw, 1400px" : "(max-width: 1072px) 100vw, 1024px"}
-        className="h-auto w-full rounded-xl ring-1 ring-white/10 md:rounded-2xl"
+        className="h-auto w-full rounded-2xl ring-1 ring-white/10 md:rounded-2xl"
       />
       {caption && (
         <figcaption className="meta mt-4 max-w-[42rem] leading-[1.45]">
@@ -135,7 +135,7 @@ function Cards({ items }: { items: [title: string, body: string][] }) {
     >
       {items.map(([title, body]) => (
         <li key={title} className="ss-tile m-0 p-6 md:p-7">
-          <h3 className="ss-accent m-0 text-[1.3125rem] leading-[1.18] tracking-[-0.022em]">
+          <h3 className="ss-accent m-0 text-[1.3125rem] leading-[1.18] tracking-[-0.02em]">
             {title}
           </h3>
           <p className="m-0 mt-3 text-[0.9375rem] leading-[1.45] text-mist-dim">{body}</p>
@@ -224,7 +224,7 @@ export const mdxComponents = {
   Palette,
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
-      className="display mt-[4.5rem] text-[clamp(1.75rem,3.4vw,2.5rem)] first:mt-0"
+      className="display mt-[4.5rem] text-[clamp(1.5rem,3.4vw,2.5rem)] first:mt-0"
       {...props}
     />
   ),
@@ -244,7 +244,7 @@ export const mdxComponents = {
     <ol className="grid list-decimal gap-3 pl-5 text-mist-dim marker:text-mist-faint" {...props} />
   ),
   strong: (props: ComponentPropsWithoutRef<"strong">) => (
-    <strong className="font-semibold text-mist" {...props} />
+    <strong className="font-medium text-mist" {...props} />
   ),
   // Emphasis by tone, not slant: the site sets nothing in italics.
   em: (props: ComponentPropsWithoutRef<"em">) => (
@@ -252,7 +252,7 @@ export const mdxComponents = {
   ),
   code: (props: ComponentPropsWithoutRef<"code">) => (
     <code
-      className="rounded-md bg-void-lift px-1.5 py-0.5 font-mono text-[0.875em] tracking-normal text-mist"
+      className="rounded-lg bg-void-lift px-1.5 py-0.5 font-mono text-[0.875em] tracking-normal text-mist"
       {...props}
     />
   ),

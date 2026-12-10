@@ -66,7 +66,7 @@ export function Opening() {
       if (left) return;
       left = true;
       played = true;
-      el.style.transition = `opacity ${ms}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+      el.style.transition = `opacity ${ms}ms var(--ease-out-soft)`;
       el.style.opacity = "0";
       el.style.pointerEvents = "none";
       timer = window.setTimeout(() => {
@@ -141,7 +141,7 @@ export function Opening() {
       />
       <button
         type="button"
-        className="absolute bottom-6 right-6 rounded-full bg-white/10 px-4 py-2 text-[0.875rem] text-white/70 backdrop-blur transition-colors hover:bg-white/20 hover:text-white"
+        className="absolute bottom-6 right-6 rounded-full bg-white/10 px-4 py-2 text-[0.9375rem] text-white/70 backdrop-blur transition-colors hover:bg-white/20 hover:text-white"
       >
         Skip
       </button>

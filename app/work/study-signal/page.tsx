@@ -45,7 +45,7 @@ export default function StudySignal() {
     <article data-ground="mint" data-layout="bleed" className="ss overflow-x-clip">
       {/* Hero: the film of the device across the whole window, the capsule,
           the title and one line over its head. */}
-      <BleedHero tint={project.tint} title="StudySignal" tagline="Studying together shouldn’t mean doing less.">
+      <BleedHero tint={project.tint} title="StudySignal" tagline="Studying together shouldn’t mean doing less">
         <Film
           src={`${ASSETS}/reveal.mp4`}
           poster={`${ASSETS}/reveal-poster.webp`}
@@ -69,7 +69,7 @@ export default function StudySignal() {
       <Section
         paper
         eyebrow="What we still don’t know"
-        title="Three interviews and a paper prototype."
+        title="Three interviews and a paper prototype"
         lead="That is the evidence behind this design, and it is not much. Real-world use has not been tested. These are the questions we would take into the next round."
       >
         <ol className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-5">

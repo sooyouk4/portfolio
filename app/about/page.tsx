@@ -59,7 +59,7 @@ export default function About() {
   return (
     <div className="mx-auto max-w-[64rem] px-6 pb-24 pt-16 md:pb-36 md:pt-24">
       <h1 className="display text-[clamp(2.5rem,7vw,5rem)]">Sooyoung Kim</h1>
-      <p className="mt-3 text-[clamp(1.25rem,2.4vw,1.75rem)] font-medium tracking-[-0.02em] text-mist-faint">
+      <p className="mt-3 text-[clamp(1.375rem,3vw,2rem)] font-medium tracking-[-0.02em] text-mist-faint">
         Design engineer, Oakland
       </p>
 

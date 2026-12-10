@@ -623,7 +623,7 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
       {/* The opening line, in the empty glass above the capsules. */}
       <div className="opening-line pointer-events-none absolute inset-x-0 top-[9vh] md:top-[15vh] z-30 flex justify-center px-6">
         <div data-opening-line className="text-center">
-          <p className="display text-[clamp(1.5rem,3vw,2.5rem)] text-mist">
+          <p className="display text-[clamp(1.5rem,3.4vw,2.5rem)] text-mist">
             Scroll to turn the handle
           </p>
         </div>
@@ -659,7 +659,7 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
               <div
                 data-anchor
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 h-[clamp(3.25rem,7vw,5.5rem)] w-[clamp(3.25rem,7vw,5.5rem)] -translate-x-1/2 -translate-y-1/2"
+                className="absolute left-1/2 top-1/2 h-[clamp(2.5rem,7vw,5rem)] w-[clamp(2.5rem,7vw,5rem)] -translate-x-1/2 -translate-y-1/2"
               />
               <div data-card-slot className="invisible h-full w-full opacity-0">
                 <ProjectCard project={project} index={i} />

@@ -79,6 +79,7 @@ export default async function CaseStudy({ params }: Props) {
             tagline={`${project.tagline ?? ""} ${project.taglineAccent ?? ""}`.trim() || undefined}
             live={project.live}
             repo={project.repo}
+            screen={!project.hero && Boolean(project.coverDark)}
           >
             <Image
               src={project.hero ?? project.coverDark ?? project.cover ?? ""}
@@ -126,7 +127,7 @@ export default async function CaseStudy({ params }: Props) {
           {project.cover && (
             <div
               style={out(after + 3)}
-              className="case-out relative mt-7 w-[180%] overflow-hidden rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.14)] ring-1 ring-black/10 md:mt-12 md:w-full md:rounded-2xl md:shadow-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2 lg:w-[60rem] lg:self-start lg:shadow-[0_24px_64px_rgba(0,0,0,0.14)]"
+              className="case-out relative mt-7 w-[180%] overflow-hidden rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.14)] ring-1 ring-black/10 md:mt-12 md:w-full md:rounded-2xl md:shadow-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2 lg:w-[60rem] lg:self-start lg:shadow-[0_24px_64px_rgba(0,0,0,0.14)]"
             >
               <Image
                 src={project.cover}
@@ -220,8 +221,8 @@ export default async function CaseStudy({ params }: Props) {
         <div className="ss-rise mx-auto mt-20 max-w-[64rem] px-6 md:mt-28">
           <div className={monitor ? (bleed ? "try-bleed" : "grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:gap-12") : undefined}>
             <div>
-              <p className="display text-[clamp(1.5rem,3vw,2.25rem)]">
-                Try it yourself.
+              <p className="display text-[clamp(1.5rem,3.4vw,2.5rem)]">
+                Try it yourself
               </p>
               <p className="mt-3 text-mist-dim">
                 The demo runs in your browser on synthetic records.

@@ -22,7 +22,7 @@ export default function NotFound() {
         className="pointer-events-none absolute bottom-0 right-0 w-[max(100%,56rem)] max-w-none translate-x-[12%] select-none"
       />
       <div className="relative">
-        <h1 className="display max-w-[12ch] text-[clamp(2.5rem,7vw,5rem)]">This capsule rolled away.</h1>
+        <h1 className="display max-w-[12ch] text-[clamp(2.5rem,7vw,5rem)]">This capsule rolled away</h1>
         <p className="mt-5 max-w-[26rem] text-[1.1875rem] leading-[1.4] text-mist-dim">
           There is no page at this address. The rest are still in the machine.
         </p>

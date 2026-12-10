@@ -53,7 +53,7 @@ export function Demo({
 
   return (
     <figure className={`case-wide case-figure-${size}`}>
-      <div className="relative overflow-hidden rounded-xl ring-1 ring-white/10 md:rounded-2xl">
+      <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 md:rounded-2xl">
         <video
           ref={video}
           src={src}
@@ -70,7 +70,7 @@ export function Demo({
         <button
           type="button"
           onClick={toggle}
-          className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/70 py-1.5 pl-3 pr-3.5 text-[0.8125rem] tracking-[-0.01em] text-white backdrop-blur transition-[background-color,scale] duration-150 hover:bg-black/85 active:scale-[0.97]"
+          className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/70 py-1.5 pl-3 pr-3.5 text-[0.8125rem] text-white backdrop-blur transition-[background-color,scale] duration-150 hover:bg-black/85 active:scale-[0.97]"
         >
           <span aria-hidden="true" className="relative block h-2.5 w-2.5">
             {playing ? (

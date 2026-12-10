@@ -68,7 +68,7 @@ export function Modes() {
           />
         ))}
       </div>
-      <p className="ss-accent tabular mt-3 text-right text-[0.9375rem] tracking-[-0.01em] transition-colors duration-300">
+      <p className="ss-accent tabular mt-3 text-right text-[0.9375rem] transition-colors duration-[var(--dur-base)]">
         {mode.time}
       </p>
 
@@ -94,14 +94,14 @@ export function Modes() {
             aria-controls="ss-mode-panel"
             tabIndex={i === index ? 0 : -1}
             onClick={() => setIndex(i)}
-            className={`relative -mb-px cursor-pointer px-4 pb-3 pt-2 text-[1.0625rem] tracking-[-0.016em] transition-colors duration-300 md:px-6 md:text-[1.1875rem] ${
+            className={`relative -mb-px cursor-pointer px-4 pb-3 pt-2 text-[1.0625rem] transition-colors duration-[var(--dur-base)] md:px-6 md:text-[1.1875rem] ${
               i === index ? "text-mist" : "text-mist-dim hover:text-mist"
             }`}
           >
             {m.name}
             <span
               aria-hidden="true"
-              className={`absolute inset-x-0 bottom-0 h-0.5 origin-center bg-[var(--ss-accent)] transition-[scale,opacity] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
+              className={`absolute inset-x-0 bottom-0 h-0.5 origin-center bg-[var(--ss-accent)] transition-[scale,opacity] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
                 i === index ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
               }`}
             />
@@ -112,7 +112,7 @@ export function Modes() {
       <p
         key={mode.key}
         aria-live="polite"
-        className="ss-mode-text mx-auto mt-8 max-w-[44rem] text-center text-[clamp(1.125rem,2vw,1.4375rem)] leading-[1.35] tracking-[-0.02em] text-mist-dim md:mt-10"
+        className="ss-mode-text mx-auto mt-8 max-w-[44rem] text-center text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.35] tracking-[-0.02em] text-mist-dim md:mt-10"
       >
         <span className="text-mist">{mode.line}</span> {mode.body}
       </p>

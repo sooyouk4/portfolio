@@ -24,7 +24,7 @@ export function Compare({
 
   return (
     <figure className="case-wide">
-      <div className="relative overflow-hidden rounded-xl ring-1 ring-white/10 md:rounded-2xl">
+      <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 md:rounded-2xl">
         <Image src={after} alt={alt} width={1920} height={1200} sizes="(max-width: 1072px) 100vw, 1024px" className="block h-auto w-full" />
         <Image
           src={before}
@@ -53,7 +53,7 @@ export function Compare({
           aria-label="Reveal the earlier version"
           className="peer absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
-        <span className="pointer-events-none absolute inset-0 rounded-xl peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-signal md:rounded-2xl" />
+        <span className="pointer-events-none absolute inset-0 rounded-2xl peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-signal md:rounded-2xl" />
       </div>
       {caption && (
         <figcaption className="meta mx-auto mt-4 max-w-[42rem] leading-[1.45]">{caption}</figcaption>

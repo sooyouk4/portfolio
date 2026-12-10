@@ -46,10 +46,10 @@ export function RankingToggle() {
 
   return (
     <figure className="case-wide">
-      <div className="mx-auto max-w-[46rem] rounded-[1.25rem] bg-void-lift p-5 ring-1 ring-inset ring-white/[0.07] md:rounded-[1.75rem] md:p-8">
+      <div className="mx-auto max-w-[46rem] rounded-2xl bg-void-lift p-5 ring-1 ring-inset ring-white/[0.07] md:rounded-3xl md:p-8">
         <div className="flex items-center justify-between gap-6">
           <div>
-            <p className="text-[1.0625rem] font-semibold text-mist">
+            <p className="text-[1.0625rem] font-medium text-mist">
               Mentors ranked for Kestrel Studio
             </p>
             <p className="meta mt-1">Marketing video generation, Enterprise Software</p>
@@ -119,19 +119,19 @@ export function RankingToggle() {
             return (
               <li
                 key={name}
-                className="absolute inset-x-0 top-0 flex items-center gap-3 border-t border-white/[0.07] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:gap-4"
+                className="absolute inset-x-0 top-0 flex items-center gap-3 border-t border-white/[0.07] transition-[transform,opacity] duration-[var(--dur-slow)] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:gap-4"
                 style={{
                   height: `${ROW}rem`,
                   transform: `translateY(${(shown ? index : 10) * ROW}rem)`,
                   opacity: shown ? 1 : 0,
                 }}
               >
-                <span className="w-5 text-right text-[0.875rem] tabular-nums text-mist-faint">
+                <span className="w-5 text-right text-[0.9375rem] tabular-nums text-mist-faint">
                   {shown ? index + 1 : ""}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`block truncate text-[0.9375rem] ${lookalike ? "font-semibold text-[#a04a00]" : "text-mist"}`}
+                    className={`block truncate text-[0.9375rem] ${lookalike ? "font-medium text-[#a04a00]" : "text-mist"}`}
                   >
                     {name}
                   </span>
@@ -144,7 +144,7 @@ export function RankingToggle() {
                 </span>
                 <span className="hidden h-1 w-28 overflow-hidden rounded-full bg-mist/[0.1] sm:block md:w-40">
                   <span
-                    className={`block h-full origin-left rounded-full transition-transform duration-500 motion-reduce:transition-none ${lookalike ? "bg-[#a04a00]" : "bg-mist-dim"}`}
+                    className={`block h-full origin-left rounded-full transition-transform duration-[var(--dur-slow)] motion-reduce:transition-none ${lookalike ? "bg-[#a04a00]" : "bg-mist-dim"}`}
                     style={{ transform: `scaleX(${score / 100})` }}
                   />
                 </span>

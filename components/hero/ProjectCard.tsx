@@ -53,7 +53,7 @@ function openWith(
       { clipPath: from, backgroundColor: start },
       { clipPath: "inset(0px 0px 0px 0px round 0px)", backgroundColor: "#ffffff" },
     ],
-    { duration: 620, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
+    { duration: 620, easing: "var(--ease-out-soft)", fill: "forwards" },
   );
 
   const leave = () => {
@@ -94,7 +94,7 @@ export function ProjectCard({
       {/* A tile: a surface a shade above the ground, a hairline of light
           along its edge instead of a border, and the screen set into it like
           a display, running off the bottom. */}
-      <article className="card-face flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-[#141415] ring-1 ring-inset ring-white/[0.07] transition-[background-color,transform] duration-300 ease-[var(--ease-out-soft)] group-hover:bg-[#19191b] md:rounded-[1.75rem] md:group-hover:-translate-y-1">
+      <article className="card-face flex h-full flex-col overflow-hidden rounded-2xl bg-[#141415] ring-1 ring-inset ring-white/[0.07] transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] group-hover:bg-[#19191b] md:rounded-3xl md:group-hover:-translate-y-1">
         {/* The whole tile is the link, so there is no "Case study" label to
             repeat four times. The bottom padding is the least air the text
             keeps above the screen, whichever tile has the most lines. */}
@@ -106,7 +106,7 @@ export function ProjectCard({
             {project.org.split(", ").at(-1)}, {project.year}
           </p>
 
-          <h3 className="mt-1.5 text-[1.125rem] leading-[1.1] tracking-[-0.028em] md:mt-2 md:text-[1.625rem]">
+          <h3 className="mt-1.5 text-[1.1875rem] leading-[1.1] tracking-[-0.03em] md:mt-2 md:text-[1.75rem]">
             {project.title}
           </h3>
 
@@ -131,7 +131,7 @@ export function ProjectCard({
               height={1200}
               sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 40vw"
               preload={index === 0}
-              className="h-full w-full object-cover object-left-top brightness-[0.86] transition-[filter,scale] duration-300 ease-[var(--ease-out-soft)] group-hover:scale-[1.03] group-hover:brightness-100 motion-reduce:transition-none"
+              className="h-full w-full object-cover object-left-top brightness-[0.86] transition-[filter,scale] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] group-hover:brightness-100 motion-reduce:transition-none"
               style={
                 {
                   viewTransitionName: `cover-${project.slug}`,
