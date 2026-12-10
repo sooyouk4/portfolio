@@ -120,15 +120,15 @@ export function NextCapsule({ next }: { next: Project }) {
   return (
     <nav ref={root} aria-label="Next case study" className="next-capsule mt-24 md:mt-36">
       <Link href={href} className="next-capsule-stage">
-        <span aria-hidden="true" className="next-capsule-shell" style={{ filter: tintFilter(next.tint) }}>
+        <span aria-hidden="true" className="next-capsule-shell">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/machine/capsule-closed.webp" alt="" className="next-capsule-still h-full w-full max-w-none" />
+          <img src="/machine/capsule-closed.webp" alt="" className="next-capsule-still h-full w-full max-w-none" style={{ filter: tintFilter(next.tint) }} />
           <canvas
             ref={film}
             width={SPIN.size}
             height={SPIN.size}
             className="next-capsule-film"
-            style={{ width: `${100 / SPIN.capsule}%`, height: `${100 / SPIN.capsule}%` }}
+            style={{ width: `${100 / SPIN.capsule}%`, height: `${100 / SPIN.capsule}%`, filter: tintFilter(next.tint) }}
           />
         </span>
         <span className="next-capsule-text">

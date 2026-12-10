@@ -6,21 +6,21 @@ role: "Software engineering intern, sole developer"
 order: 2
 tint: "iris"
 glance:
-  - src: "/projects/mentor-matching-console/v2-why.webp"
+  - src: "/projects/mentor-matching-console/v3-why.webp"
     alt: "The first result opened to show a sentence of reasoning and a score for each axis."
     label: "Why this match"
     focus: [0.7, 0.3, 1.64]
-  - src: "/projects/mentor-matching-console/v2-ranked.webp"
+  - src: "/projects/mentor-matching-console/v3-ranked.webp"
     alt: "Ranked mentor results under a line reading 49 candidates, 36 passed filters, 10 ranked."
     label: "Ranked results"
     focus: [0.6, 0.4, 1.205]
-  - src: "/projects/mentor-matching-console/v2-criteria.webp"
+  - src: "/projects/mentor-matching-console/v3-criteria.webp"
     alt: "The five matching criteria, each a switch: Industry, Solution, Problem, Target customer, Experience."
     label: "Five criteria"
     focus: [0.6, 0.435, 1.205]
 summary: "A console for finding mentors for programme companies and keeping track of meetings and follow-ups."
 hook: "Keyword matching gave confident scores to companies in unrelated markets."
-cover: "/projects/mentor-matching-console/v2-home.webp"
+cover: "/projects/mentor-matching-console/v3-home.webp"
 coverAlt: "The Mentor Matching Console home screen: five counts across the top, a to-do list naming each stalled introduction, upcoming meetings and registrations by division."
 brief:
   problem: "Matching by keyword overlap gave confident, high scores to companies in unrelated markets that happened to use the same words."
@@ -28,7 +28,7 @@ brief:
   result: "In the public demo, the look-alike company from another market is kept in the last slot of the top ten on purpose whenever Industry is on, at its corrected score, so it is never silently dropped. Without Industry it climbs as high as third."
 tagline: "Mentor matching by industry,"
 taglineAccent: "not by shared keywords."
-coverDark: "/projects/mentor-matching-console/v2-home-dark.webp"
+coverDark: "/projects/mentor-matching-console/v3-home-dark.webp"
 live: "https://spark-labs-internship-demo-mentor-maching-console.vercel.app/"
 repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
 stack:
@@ -135,7 +135,7 @@ above shows.
 
 <Figure
   size="aside"
-  src="/projects/mentor-matching-console/v2-lookalike.webp"
+  src="/projects/mentor-matching-console/v3-lookalike.webp"
   alt="The Lumen Atelier result card, ranked tenth with a score of 17, opened to show reasoning by axis and a caution about method words."
   caption="The look-alike is not hidden. It is ranked last, and the card says why: it 'reads like a match', the words the two share describe method, not market."
 />
@@ -178,28 +178,28 @@ agreement to separate candidates within the same industry.
 <Walkthrough
   steps={[
     {
-      src: "/projects/mentor-matching-console/v2-criteria.webp",
+      src: "/projects/mentor-matching-console/v3-criteria.webp",
       alt: "The matching criteria panel with all five criteria switched on, beside the candidate scope and exclusion conditions.",
       title: "Choose what to match on",
       focus: [0.68, 0.14, 1.75],
       body: "Five criteria: Industry, Solution, Problem, Target customer and Experience. Each switches on or off, at least one always stays on, and the ones that are on are weighted equally. With Industry alone, same-industry candidates come first regardless of score.",
     },
     {
-      src: "/projects/mentor-matching-console/v2-ranked.webp",
+      src: "/projects/mentor-matching-console/v3-ranked.webp",
       alt: "Ranked results under a line reading 49 candidates, 36 passed filters, 10 ranked.",
       title: "See the funnel as well as the ten",
       focus: [0.68, 0.2, 1.7],
       body: "49 candidates, 36 passed the filters, 10 ranked, with the reason the rest were dropped. The reason for each match sits at the top of its card.",
     },
     {
-      src: "/projects/mentor-matching-console/v2-why.webp",
+      src: "/projects/mentor-matching-console/v3-why.webp",
       alt: "The first result opened in place, showing a sentence of reasoning per axis next to a score per axis.",
       title: "Open the reasoning in place",
       focus: [0.68, 0.46, 1.75],
       body: "'Why this match' opens the full breakdown inside the card: a sentence per axis beside its score. The copy states only what the engine measured.",
     },
     {
-      src: "/projects/mentor-matching-console/v2-stale.webp",
+      src: "/projects/mentor-matching-console/v3-stale.webp",
       alt: "A notice under the criteria panel reading 'Matching criteria changed. The results below still use the previous criteria', with a Run again button.",
       title: "Never mistake old results for new",
       focus: [0.68, 0.94, 1.75],
@@ -276,7 +276,7 @@ no external model or API.
 
 <Figure
   size="bleed"
-  src="/projects/mentor-matching-console/v2-home-dark.webp"
+  src="/projects/mentor-matching-console/v3-home-dark.webp"
   alt="The Home screen in dark mode."
   caption="Dark mode was there from the first design review. The design pass brought its tokens down to one light set and one dark set."
 />

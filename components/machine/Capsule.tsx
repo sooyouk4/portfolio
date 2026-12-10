@@ -75,8 +75,10 @@ export function Capsule({ index, tint }: { index: number; tint?: Tint }) {
         />
 
         {/* The shells, closed and open, in the project's colour. The bloom
-            above stays outside this: light from inside is not dyed. */}
-        <div className="absolute inset-0" style={{ filter: tintFilter(tint) }}>
+            above stays outside this: light from inside is not dyed. The
+            colour is on each picture and not on this box, because Safari
+            clips a filtered box and leaves a moving part inside it undyed. */}
+        <div className="absolute inset-0">
         <div data-capsule-open className="absolute inset-0 opacity-0">
           <canvas
             data-capsule-film
@@ -88,6 +90,7 @@ export function Capsule({ index, tint }: { index: number; tint?: Tint }) {
               height: pc(1 / FILM.capsule.width),
               left: pc(-FILM.capsule.left / FILM.capsule.width),
               top: pc(-FILM.capsule.top / FILM.capsule.width),
+              filter: tintFilter(tint),
             }}
           />
           <div data-capsule-still className="absolute inset-0">
@@ -97,7 +100,7 @@ export function Capsule({ index, tint }: { index: number; tint?: Tint }) {
               alt=""
               draggable={false}
               className="absolute bottom-0 left-1/2 max-w-none -translate-x-1/2"
-              style={{ width: pc(layout.base.w), height: pc(layout.base.h) }}
+              style={{ width: pc(layout.base.w), height: pc(layout.base.h), filter: tintFilter(tint) }}
             />
             <div
               data-capsule-lid
@@ -117,6 +120,7 @@ export function Capsule({ index, tint }: { index: number; tint?: Tint }) {
                 alt=""
                 draggable={false}
                 className="h-full w-full max-w-none"
+                style={{ filter: tintFilter(tint) }}
               />
             </div>
           </div>
@@ -129,6 +133,7 @@ export function Capsule({ index, tint }: { index: number; tint?: Tint }) {
           alt=""
           draggable={false}
           className="absolute inset-0 h-full w-full max-w-none"
+          style={{ filter: tintFilter(tint) }}
         />
         </div>
       </div>

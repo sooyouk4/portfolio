@@ -14,18 +14,18 @@ brief:
   did: "Built the pipeline as the sole developer: collect, parse, score, route to review. Then put the public demo through a design pass that gave colour one place to live."
   result: "A public demo on fictional data, scored by deterministic rules. Worst text contrast 4.85:1, no horizontal overflow at 390px or 1440px, layout shift 0.0001 at most. Its state is held in memory."
 glance:
-  - src: "/projects/bidsight/v2-rationale.webp"
-    alt: "A tender opened to its screening rationale: a score for each criterion with its basis beside it, quoted from the document where there is one."
+  - src: "/projects/bidsight/v3-rationale.webp"
+    alt: "A tender opened in place with its criteria listed: a score for each criterion with its basis beside it, quoted from the document where there is one."
     label: "Evidence per criterion"
-    focus: [0.294, 0.404, 1.7]
-  - src: "/projects/bidsight/v2-table.webp"
+    focus: [0.46, 0.42, 1.5]
+  - src: "/projects/bidsight/v3-table.webp"
     alt: "The same tenders as a table, with a column for each criterion."
     label: "Table view"
-  - src: "/projects/bidsight/v2-calibration.webp"
+  - src: "/projects/bidsight/v3-calibration.webp"
     alt: "Past tenders listed with their result and who they were awarded to, under the heading What the past results say about the rubric."
     label: "Calibration"
-cover: "/projects/bidsight/v2-dashboard.webp"
-coverDark: "/projects/bidsight/v2-dashboard-dark.webp"
+cover: "/projects/bidsight/v3-dashboard.webp"
+coverDark: "/projects/bidsight/v3-dashboard-dark.webp"
 coverAlt: "The Bidsight dashboard: a chart of score against closing date above the list of screened tenders."
 live: "https://spark-labs-internship-demo-bidsight-s5za.vercel.app/"
 repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
@@ -90,7 +90,7 @@ confidence that the score alone cannot.
   size="bleed"
   src="/projects/bidsight/film-rationale.mp4"
   poster="/projects/bidsight/film-rationale-poster.webp"
-  alt="A film of the demo: a tender is opened to its screening rationale, a score for each criterion with its basis beside it, quoted from the document where there is one, and a note that a criterion with no evidence is left unscored. Then the list is switched to its table view."
+  alt="A film of the demo: a tender is opened in place to where it scores lowest, then its criteria are opened: a score for each with its basis beside it, quoted from the document where there is one, and a note that a criterion with no evidence is left unscored. Then the list is switched to its table view."
   caption="The screen the whole product exists for. Every criterion score states its basis, and where that basis is a document, the sentence is quoted."
 />
 
@@ -125,13 +125,13 @@ That line is recorded in the interface itself, as the reason for the two tiers.
 
 <Figure
   size="aside"
-  src="/projects/bidsight/v2-keywords.webp"
+  src="/projects/bidsight/v3-keywords.webp"
   alt="The keyword settings: core keywords with their spelling variants and a count of the open tenders each one catches, and the broad tier below."
   caption="A live count shows how many open tenders each keyword is currently catching, so the cost of a keyword is visible before it is added."
 />
 
 <Figure
-  src="/projects/bidsight/v2-rubric.webp"
+  src="/projects/bidsight/v3-rubric.webp"
   alt="The scoring rubric in Settings: a sectioned document with its rules of evidence, read by the screening engine on every run."
   caption="The rubric includes its own rules of evidence: use the attachment first, the metadata second, and record that the attachment was unavailable rather than guessing."
 />
@@ -174,7 +174,7 @@ that forces a decision is a shaded region instead of a colour on every mark
 inside it.
 
 <Figure
-  src="/projects/bidsight/v2-rail.webp"
+  src="/projects/bidsight/v3-rail.webp"
   height={294}
   alt="The rail: six bars along a four-week axis, each as tall as its score. Three are in the accent colour, at 12, 16 and 21 days. The first week is shaded and holds one grey bar."
   caption="What the rail says without reading a single row: three strong tenders at 12, 16 and 21 days, and nothing good shuts this week."
@@ -182,9 +182,9 @@ inside it.
 
 <Compare
   before="/projects/bidsight/dashboard.webp"
-  after="/projects/bidsight/v2-dashboard.webp"
+  after="/projects/bidsight/v3-dashboard.webp"
   alt="The dashboard before and after the pass."
-  caption="Before, each card carried six tinted chips. After, the cards are rows on one surface and the only accent is on the chart."
+  caption="Before, each card carried six tinted chips. After, the tenders are rows on one surface."
 />
 
 </Section>

@@ -25,7 +25,6 @@ export function CapsuleMark({
     <span
       aria-hidden="true"
       className={`relative inline-block shrink-0 ${className}`}
-      style={{ filter: tintFilter(tint) }}
     >
       {opens && (
         <span className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
@@ -34,7 +33,7 @@ export function CapsuleMark({
             src="/machine/capsule-base.webp"
             alt=""
             className="absolute bottom-0 left-1/2 max-w-none -translate-x-1/2"
-            style={{ width: pc(layout.base.w), height: pc(layout.base.h) }}
+            style={{ width: pc(layout.base.w), height: pc(layout.base.h), filter: tintFilter(tint) }}
           />
           <span
             className="capsule-mark-lid absolute top-0 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
@@ -50,7 +49,7 @@ export function CapsuleMark({
             }
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/machine/capsule-lid.webp" alt="" className="h-full w-full max-w-none" />
+            <img src="/machine/capsule-lid.webp" alt="" className="h-full w-full max-w-none" style={{ filter: tintFilter(tint) }} />
           </span>
         </span>
       )}
@@ -58,6 +57,7 @@ export function CapsuleMark({
       <img
         src="/machine/capsule-closed.webp"
         alt=""
+        style={{ filter: tintFilter(tint) }}
         className={`absolute inset-0 h-full w-full max-w-none ${opens ? "transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none" : ""}`}
       />
     </span>
