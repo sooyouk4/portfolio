@@ -157,3 +157,12 @@ mkdirSync(dirname(job.out), { recursive: true });
 writeFileSync(`${job.out}.mp4`, Buffer.from(film.b64, "base64"));
 await sharp(Buffer.from(frames[job.posterFrame ?? 0][1], "base64")).webp({ quality: 86 }).toFile(`${job.out}-poster.webp`);
 console.log("wrote", `${job.out}.mp4`, film.type, Math.round(film.b64.length * 0.75 / 1024) + "KB");
+// SHEET=<file.png> also writes six frames side by side, to check a film
+// without playing it.
+if (process.env.SHEET) {
+  const picks = [0, 1, 2, 3, 4, 5].map((i) => frames[Math.min(frames.length - 1, Math.round((i * (frames.length - 1)) / 5))][1]);
+  const tiles = await Promise.all(picks.map((d) => sharp(Buffer.from(d, "base64")).resize(720).png().toBuffer()));
+  await sharp({ create: { width: 2160, height: 900, channels: 3, background: "#fff" } })
+    .composite(tiles.map((input, i) => ({ input, left: (i % 3) * 720, top: Math.floor(i / 3) * 450 })))
+    .png().toFile(process.env.SHEET);
+}

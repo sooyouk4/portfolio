@@ -97,6 +97,22 @@ export function Product() {
             </li>
           ))}
         </ul>
+
+        {/* The one picture of it in use: every other render is the device
+            alone on an empty ground. */}
+        <figure className="ss-rise mt-12 md:mt-16">
+          <Image
+            src={`${ASSETS}/in-use.webp`}
+            alt="The device on a long wooden library table in the evening, seen from a seat across it, past a laptop. Its green ring is the brightest colour in the room. Two people study on the far side."
+            width={1264}
+            height={711}
+            sizes="(max-width: 1071px) 100vw, 61rem"
+            className="h-auto w-full rounded-2xl md:rounded-3xl"
+          />
+          <figcaption className="meta mt-4 leading-[1.45]">
+            From a seat across the table. The ring reads before the screen does.
+          </figcaption>
+        </figure>
       </div>
 
       {/* Modes */}

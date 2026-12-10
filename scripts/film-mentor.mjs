@@ -13,6 +13,8 @@ export default {
     await p.click(p.text("Accelerator — Batch Ops"), { pause: 700 });
     await p.click(p.text("2026 Northwind Forge"), { pause: 700 });
     await p.click(p.text("Kestrel Studio"), { pause: 900 });
+    // All five criteria, as the case study's figures and numbers use.
+    for (const axis of ["Solution", "Problem", "Target customer", "Experience"]) await p.click(p.text(axis), { pause: 450 });
     await p.click(p.text("Run matching"), { pause: 3600 });
     await p.reveal(`[...document.querySelectorAll('main *')].find(e => e.offsetParent && e.childElementCount < 3 && e.textContent.trim().startsWith('49 candidates'))`, 120);
     await p.sleep(900);

@@ -14,7 +14,7 @@ const TYPE: { name: string; spec: string; sample: string; className: string }[] 
   {
     name: "Title",
     spec: "Medium, 40 to 72px, line height 1.05, tracking −0.035em",
-    sample: "This Portfolio",
+    sample: "Capsule",
     className: "text-[clamp(2.5rem,7vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.035em] text-mist",
   },
   {
