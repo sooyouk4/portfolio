@@ -22,10 +22,10 @@ export function CaseList({ projects, className = "" }: { projects: CapsuleProjec
           <li key={project.slug} className="border-b border-rule">
             <Link
               href={`/work/${project.slug}`}
-              className="group grid cursor-pointer gap-x-10 gap-y-2 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:py-9"
+              className="group grid cursor-pointer gap-x-10 gap-y-2 py-8 transition-opacity duration-150 active:opacity-60 motion-reduce:transition-none md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:py-9"
             >
               <div>
-                <h3 className="flex items-center gap-3 text-[1.5rem] tracking-[-0.022em] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 motion-reduce:transition-none md:text-[1.75rem]">
+                <h3 className="flex items-center gap-3 text-[1.5rem] tracking-[-0.022em] transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-1.5 motion-reduce:transition-none md:text-[1.75rem]">
                   {/* The project's own capsule, which opens under a pointer. */}
                   <CapsuleMark tint={project.tint} opens className="h-[1.15em] w-[1.15em]" />
                   {project.title}

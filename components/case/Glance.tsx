@@ -58,7 +58,7 @@ function Tile({ item, className, sizes }: { item: GlanceItem; className: string;
       {item.label}
     </figcaption>
   );
-  const frame = `relative m-0 transition-[scale] duration-500 ease-[var(--ease-out-soft)] hover:scale-[1.015] motion-reduce:transition-none min-h-0 overflow-hidden rounded-2xl bg-void-lift ring-1 ring-white/10 ${className}`;
+  const frame = `relative m-0 transition-[scale] duration-300 ease-[var(--ease-out-soft)] hover:scale-[1.015] motion-reduce:transition-none min-h-0 overflow-hidden rounded-2xl bg-void-lift ring-1 ring-white/10 ${className}`;
 
   if (item.focus) {
     // A detail: the picture laid out larger than the tile and slid so its

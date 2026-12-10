@@ -4,6 +4,7 @@ import { Compare } from "./Compare";
 import { Demo } from "./Demo";
 import { RankingToggle } from "./RankingToggle";
 import { Section } from "./Section";
+import { Note, Spec } from "./Spec";
 import { Palette, TypeScale } from "./System";
 import { Walkthrough } from "./Walkthrough";
 
@@ -21,15 +22,6 @@ export function Deck({ children }: { children: ReactNode }) {
     <div className="case-deck text-[clamp(1.25rem,2.2vw,1.625rem)] leading-[1.32] tracking-[-0.02em] text-mist [&>p]:m-0">
       {children}
     </div>
-  );
-}
-
-/** An aside about the material itself, such as where the screens come from. */
-export function Note({ children }: { children: ReactNode }) {
-  return (
-    <aside className="rounded-2xl bg-void-lift px-5 py-4 text-[0.9375rem] leading-[1.5] text-mist-dim [&>p]:m-0">
-      {children}
-    </aside>
   );
 }
 
@@ -76,28 +68,11 @@ export function Figure({
         className="h-auto w-full rounded-xl ring-1 ring-white/10 md:rounded-2xl"
       />
       {caption && (
-        <figcaption className="meta mx-auto mt-4 max-w-[42rem] leading-[1.45]">
+        <figcaption className="meta mt-4 max-w-[42rem] leading-[1.45]">
           {caption}
         </figcaption>
       )}
     </figure>
-  );
-}
-
-/** Named parts of a system, one row each. */
-export function Spec({ rows }: { rows: [string, string][] }) {
-  return (
-    <dl className="border-t border-rule">
-      {rows.map(([term, detail]) => (
-        <div
-          key={term}
-          className="grid gap-x-8 gap-y-1 border-b border-rule py-4 md:grid-cols-[9rem_minmax(0,1fr)]"
-        >
-          <dt className="text-mist">{term}</dt>
-          <dd className="m-0 text-mist-dim">{detail}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -174,7 +149,7 @@ function Cards({ items }: { items: [title: string, body: string][] }) {
 function Statement({ children }: { children: React.ReactNode }) {
   return (
     // A div, not a p: MDX wraps the text inside in a paragraph of its own.
-    <div className="[&>p]:m-0 [&>p]:text-inherit [&>p]:[font-size:inherit] [&>p]:[line-height:inherit] case-wide max-w-[26ch] text-[clamp(1.75rem,4.4vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.034em] text-mist">
+    <div className="[&>p]:m-0 [&>p]:text-inherit [&>p]:[font-size:inherit] [&>p]:[line-height:inherit] case-wide max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] text-mist">
       {children}
     </div>
   );

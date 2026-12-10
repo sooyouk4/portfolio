@@ -65,19 +65,24 @@ export default async function CaseStudy({ params }: Props) {
       <header className="mx-auto max-w-[64rem] px-6">
         {/* From 64rem the words keep a column on the left and the screen
             starts beside them, running off the right edge of the window.
-            Below that they stack, words first. */}
-        <div className="lg:grid lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-12">
-          <div>
-            <CaseCapsule tint={project.tint} />
-            <h1
-              className={`display mt-8 max-w-[18ch] text-[clamp(2.5rem,7vw,5rem)] ${
-                project.title.length > 12 ? "lg:text-[3.5rem]" : "lg:text-[4.5rem]"
-              }`}
-            >
-              <Words text={project.title} from={1} />
-            </h1>
+            On a phone the screen comes straight after the tagline, enlarged
+            and running off the same edge, with the summary and the buttons
+            under it. The three parts are in that order in the document and
+            the wide layout places them by row and column. */}
+        <div className="lg:grid lg:grid-cols-[27.5rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <div className="flex items-start gap-3 md:block">
+              <CaseCapsule tint={project.tint} className="shrink-0" />
+              <h1
+                className={`display max-w-[18ch] text-[2.25rem] md:mt-8 md:text-[clamp(2.5rem,7vw,5rem)] ${
+                  project.title.length > 12 ? "lg:text-[3.5rem]" : "lg:text-[4.5rem]"
+                }`}
+              >
+                <Words text={project.title} from={1} />
+              </h1>
+            </div>
             {project.tagline && (
-              <p className="mt-4 max-w-[22ch] text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist lg:max-w-none lg:text-[1.75rem]">
+              <p className="mt-4 text-[clamp(1.375rem,3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-mist md:max-w-[22ch] lg:max-w-none lg:text-[1.75rem]">
                 <Words text={project.tagline} from={titleWords + 1} />
                 {project.taglineAccent && (
                   <span className="ss-accent inline-block">
@@ -86,12 +91,45 @@ export default async function CaseStudy({ params }: Props) {
                 )}
               </p>
             )}
-            <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim lg:text-[1.1875rem]">
+          </div>
+
+          {project.cover && (
+            <div
+              style={out(after + 3)}
+              className="case-out relative mt-7 w-[180%] overflow-hidden rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.14)] ring-1 ring-black/10 md:mt-12 md:w-full md:rounded-2xl md:shadow-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2 lg:w-[60rem] lg:self-start lg:shadow-[0_24px_64px_rgba(0,0,0,0.14)]"
+            >
+              <Image
+                src={project.cover}
+                alt={project.coverAlt ?? ""}
+                width={1920}
+                height={1200}
+                sizes="(max-width: 767px) 180vw, (max-width: 1023px) 100vw, 960px"
+                preload
+                className="h-auto w-full"
+              />
+              {/* The screen arrives in dark mode and switches itself on. */}
+              {project.coverDark && (
+                <Image
+                  src={project.coverDark}
+                  alt=""
+                  width={1920}
+                  height={1200}
+                  sizes="(max-width: 767px) 180vw, (max-width: 1023px) 100vw, 960px"
+                  preload
+                  style={out(after + 3)}
+                  className="case-cover-dark absolute inset-0 h-full w-full"
+                />
+              )}
+            </div>
+          )}
+
+          <div className="lg:col-start-1 lg:row-start-2">
+            <p className="mt-8 max-w-[34rem] text-[1.0625rem] leading-[1.38] text-mist-dim md:text-[clamp(1.125rem,1.8vw,1.3125rem)] lg:mt-5 lg:text-[1.1875rem]">
               <Words text={project.summary} from={titleWords + taglineWords + 4} />
             </p>
 
             {(project.live || project.repo) && (
-              <div className="case-out mt-8 flex flex-wrap gap-3" style={out(after)}>
+              <div className="case-out case-buttons mt-5 flex flex-wrap gap-2 md:mt-8 md:gap-3" style={out(after)}>
                 {project.live && (
                   <a href={project.live} target="_blank" rel="noreferrer" className="pill">
                     Open the live demo
@@ -111,36 +149,6 @@ export default async function CaseStudy({ params }: Props) {
               </p>
             )}
           </div>
-
-          {project.cover && (
-            <div
-              style={out(after + 3)}
-              className="case-out relative mt-12 overflow-hidden rounded-xl ring-1 ring-black/10 md:mt-16 md:rounded-2xl lg:mt-2 lg:w-[60rem] lg:shadow-[0_24px_64px_rgba(0,0,0,0.14)]"
-            >
-              <Image
-                src={project.cover}
-                alt={project.coverAlt ?? ""}
-                width={1920}
-                height={1200}
-                sizes="(max-width: 1023px) 100vw, 960px"
-                preload
-                className="h-auto w-full"
-              />
-              {/* The screen arrives in dark mode and switches itself on. */}
-              {project.coverDark && (
-                <Image
-                  src={project.coverDark}
-                  alt=""
-                  width={1920}
-                  height={1200}
-                  sizes="(max-width: 1023px) 100vw, 960px"
-                  preload
-                  style={out(after + 3)}
-                  className="case-cover-dark absolute inset-0 h-full w-full"
-                />
-              )}
-            </div>
-          )}
         </div>
 
         <dl style={out(after + 6)} className="case-out mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-[1.4fr_1fr_0.6fr_1.6fr]">

@@ -18,7 +18,7 @@ export function SectionLink({ id, children }: { id: string; children: ReactNode 
   return (
     <Link
       href={`/#${id}`}
-      className="transition-colors hover:text-mist"
+      className="inline-block py-3 transition-colors hover:text-mist"
       onClick={(event) => {
         const el = document.getElementById(id);
         if (pathname !== "/" || !el) return;

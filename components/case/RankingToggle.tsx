@@ -131,20 +131,20 @@ export function RankingToggle() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`block truncate text-[0.9375rem] ${lookalike ? "font-semibold text-[#ff9f0a]" : "text-mist"}`}
+                    className={`block truncate text-[0.9375rem] ${lookalike ? "font-semibold text-[#a04a00]" : "text-mist"}`}
                   >
                     {name}
                   </span>
                   <span className="flex items-center gap-1.5 text-[0.75rem] text-mist-faint">
                     <span
-                      className={`h-1.5 w-1.5 rounded-full ${relation === "cross" ? "bg-[#ff9f0a]" : relation === "near" ? "bg-mist-faint" : "bg-[#30d158]"}`}
+                      className={`h-1.5 w-1.5 rounded-full ${relation === "cross" ? "bg-[#a04a00]" : relation === "near" ? "bg-mist-faint" : "bg-[#1f8a3b]"}`}
                     />
                     {RELATION[relation]}
                   </span>
                 </span>
                 <span className="hidden h-1 w-28 overflow-hidden rounded-full bg-mist/[0.1] sm:block md:w-40">
                   <span
-                    className={`block h-full origin-left rounded-full transition-transform duration-500 motion-reduce:transition-none ${lookalike ? "bg-[#ff9f0a]" : "bg-mist-dim"}`}
+                    className={`block h-full origin-left rounded-full transition-transform duration-500 motion-reduce:transition-none ${lookalike ? "bg-[#a04a00]" : "bg-mist-dim"}`}
                     style={{ transform: `scaleX(${score / 100})` }}
                   />
                 </span>

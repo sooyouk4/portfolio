@@ -6,6 +6,7 @@ import { Machine } from "@/components/machine/Machine";
 import { ProjectCard } from "./ProjectCard";
 import { cardPlace } from "@/lib/cards";
 import { HeroStatic } from "./HeroStatic";
+import { Intro } from "./Intro";
 import { useIsNarrow, useReducedMotion } from "@/lib/scroll/useReducedMotion";
 import { useLenis } from "@/lib/scroll/LenisProvider";
 import { OPENING, SPHERE, STAGE } from "@/lib/anim/geometry";
@@ -17,6 +18,8 @@ import {
   CRANK_TURN,
   DROP,
   EASE,
+  HELLO,
+  INTRO,
   LID,
   MOBILE_MAX,
   OPEN4_STAGGER,
@@ -209,7 +212,7 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
           at(ACT.titleOut),
         );
 
-        // ── The crank. Two full turns, one per act, each with weight ──────
+        // ── The crank. Two full turns, each with weight ───────────────────
         const turn = (w: Win, from: number) => {
           const settle = len(w) * CRANK_TURN.settleAt;
           tl.fromTo(
@@ -231,7 +234,8 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             at(w) + settle,
           );
         };
-        turn(ACT.turn2, 0);
+        turn(ACT.turn1, 0);
+        turn(ACT.turn2, CRANK_TURN.turn);
 
         /**
          * One capsule's journey: it falls into the opening from inside the
@@ -323,11 +327,31 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
           );
         };
 
-        // The first capsule in the machine is plain and is never dispensed:
-        // it used to carry the introduction, which now lives on /about. It
-        // stays clipped out of sight above the opening.
+        // ── Acts 2 and 3. The first capsule holds the introduction ────────
+        release(0, HELLO.start, HELLO.fall, HELLO.bounce, HELLO.travel);
+        // The machine leaves the stage while the introduction is up.
+        tl.to(machine, { opacity: 0, duration: len(ACT.aside) }, at(ACT.aside));
+        open(0, ACT.lid1);
+        tl.fromTo(
+          introParts,
+          { autoAlpha: 0, y: INTRO.riseY },
+          {
+            autoAlpha: 1,
+            y: 0,
+            ease: EASE.rise,
+            stagger: len(ACT.intro) * INTRO.stagger,
+            duration: len(ACT.intro) * 0.5,
+          },
+          at(ACT.intro),
+        );
+        tl.to(
+          [...introParts, capsules[0]],
+          { autoAlpha: 0, duration: len(ACT.introOut) },
+          at(ACT.introOut),
+        );
+        tl.to(machine, { opacity: 1, duration: len(ACT.back) }, at(ACT.back));
 
-        // ── Act 2. One per project, in a run ──────────────────────────────
+        // ── Act 4. One per project, in a run ──────────────────────────────
         capsules.slice(1).forEach((_, n) => {
           const fall = RUN.each * RUN.fall;
           const bounce = RUN.each * RUN.bounce;
@@ -356,7 +380,7 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             open(n + 1, ACT.lid4, n * len(ACT.lid4) * OPEN4_STAGGER),
           );
 
-        // ── Act 3. The work ───────────────────────────────────────────────
+        // ── Act 5. The work ───────────────────────────────────────────────
         tl.fromTo(
           cards,
           // autoAlpha, not opacity: a card that is merely transparent is still
@@ -399,7 +423,10 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
           const PEAK = CRANK_TURN.turn + CRANK_TURN.overshoot;
           const S = CRANK_TURN.settleAt;
           // `rest` is where the dispensed capsules have finished opening.
-          const TURNS = [{ w: ACT.turn2, rest: 1 }];
+          const TURNS = [
+            { w: ACT.turn1, rest: ACT.intro[1] + 0.02 },
+            { w: ACT.turn2, rest: 1 },
+          ];
           const actsPx = () => (st.end - st.start) / (1 + HOLD);
           const yOf = (a: number) => st.start + a * actsPx();
           const actNow = () => (window.scrollY - st.start) / actsPx();
@@ -452,7 +479,12 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             if (e.pointerType === "touch" || e.button !== 0) return;
             const a = actNow();
             // Not while the machine is away or folded back behind the tiles.
-            const turn = a < ACT.recede[0] + 0.03 ? TURNS[0] : null;
+            const turn =
+              a < ACT.aside[0] + 0.02
+                ? TURNS[0]
+                : a > ACT.back[1] - 0.02 && a < ACT.recede[0] + 0.03
+                  ? TURNS[1]
+                  : null;
             if (!turn) return;
             e.preventDefault();
             stopCarry();
@@ -591,12 +623,8 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
       {/* The opening line, in the empty glass above the capsules. */}
       <div className="opening-line pointer-events-none absolute inset-x-0 top-[9vh] md:top-[15vh] z-30 flex justify-center px-6">
         <div data-opening-line className="text-center">
-          {/* Who this is, for a visitor who goes no further than this screen. */}
-          <p className="mb-2 text-[clamp(0.9375rem,1.3vw,1.125rem)] text-mist-dim">
-            Design engineer. I design and build interfaces in code.
-          </p>
           <p className="display text-[clamp(1.5rem,3vw,2.5rem)] text-mist">
-            Scroll to open a project
+            Scroll to turn the handle
           </p>
         </div>
       </div>
@@ -606,12 +634,16 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
           animation knowing a single breakpoint. */}
       <div className="pointer-events-none absolute inset-0 z-30 flex items-center [&_a]:pointer-events-auto">
         <div className="mx-auto w-full max-w-[82rem] px-6 md:px-10">
-          {/* The plain capsule's anchor. Nothing travels to it any more, but
-              the anchors are matched to the capsules by position. */}
-          <div data-anchor aria-hidden="true" className="mx-auto h-24 w-24" />
+          {/* The first capsule opens here, in the middle of the screen,
+              with the introduction under it. Hidden until the timeline
+              brings it up. */}
+          <div data-anchor aria-hidden="true" className="mx-auto h-20 w-20 md:h-28 md:w-28" />
+          <div className="mt-6 md:mt-8 [&_[data-intro-part]]:invisible [&_[data-intro-part]]:opacity-0">
+            <Intro center />
+          </div>
         </div>
 
-        {/* Act 3 — the work. Each capsule flies to the middle of its own
+        {/* The work. Each capsule flies to the middle of its own
             tile and opens there; the tile then rises in its place and the
             capsule is gone. Nothing is left floating above the tiles. */}
         <ul

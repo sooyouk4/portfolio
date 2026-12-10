@@ -11,20 +11,20 @@ export function Header() {
       <div className="mx-auto flex h-12 max-w-[64rem] items-center justify-between px-6">
         <Link
           href="/"
-          className="text-[0.875rem] font-semibold tracking-[-0.016em] text-mist"
+          className="inline-block py-3 text-[0.875rem] font-semibold tracking-[-0.016em] text-mist"
         >
           Sooyoung Kim
         </Link>
 
         <nav aria-label="Sections">
-          <ul className="flex gap-6 md:gap-7 text-[0.75rem] tracking-[-0.01em] text-mist/80">
+          <ul className="flex gap-5 md:gap-7 text-[0.875rem] tracking-[-0.016em] text-mist/80">
             <li>
-              <Link href="/work" className="transition-colors hover:text-mist">
+              <Link href="/work" className="inline-block py-3 transition-colors hover:text-mist">
                 Work
               </Link>
             </li>
             <li>
-              <Link href="/about" className="transition-colors hover:text-mist">
+              <Link href="/about" className="inline-block py-3 transition-colors hover:text-mist">
                 About
               </Link>
             </li>

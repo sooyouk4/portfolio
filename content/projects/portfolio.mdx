@@ -13,9 +13,9 @@ brief:
   problem: "A portfolio is usually a grid of thumbnails. It shows the work and says nothing about how its author builds an interface."
   did: "Built the home page as one scroll-driven scene around a capsule machine, and kept every case study a plain white page that reads without it."
   result: "The site you are reading. Each project is one content file, the machine turns by scroll or by dragging its handle, and reduced motion gets a still version. It has not been tested on Safari or on phones yet."
-cover: "/projects/portfolio/home.webp"
+cover: "/projects/portfolio/home-2.webp"
 repo: "https://github.com/sooyouk4/portfolio"
-coverAlt: "The home page: a glass sphere full of ivory capsules on a black ground, under the line Scroll to open a project."
+coverAlt: "The home page: a glass sphere full of ivory capsules on a black ground, under the line Scroll to turn the handle."
 stack:
   - "Next.js 16 (App Router)"
   - "React 19"
@@ -32,8 +32,8 @@ stack:
 >
 
 The home page is a black room with a capsule machine in it. Scrolling turns
-the handle, one capsule per project drops out, and each opens over its own
-card. Pressing a card grows it to the full screen and turns the room white.
+the handle. The first capsule opens on a short introduction. A second turn
+drops one capsule per project, and each opens over its own card. Pressing a card grows it to the full screen and turns the room white.
 
 A case study is the opposite: a white page of text and screenshots. The capsule
 appears there twice, at the top in the project's colour and at the bottom as
@@ -92,8 +92,9 @@ in Higgsfield. The layout, the motion and the code that plays them are mine.
 >
 
 All text is one sans face: San Francisco on Apple devices and Geist everywhere
-else. Size and weight carry the hierarchy. Nothing is set in italics or in
-capitals, and the letter spacing tightens as the type gets larger.
+else. Size and weight carry the hierarchy. The title is the largest line on a
+page and a section heading is a step below it. Nothing is set in italics or
+in capitals, and the letter spacing tightens as the type gets larger.
 
 <TypeScale />
 
@@ -122,9 +123,10 @@ it was presenting.
 
 I took the capsule out of the case-study bodies and made those pages white.
 The capsule is now only where a visitor enters or leaves a project. The home
-scene lost its first act as well: the introduction used to come out of a
-capsule of its own, and now has an About page, which cut the scroll to a
-little over half its length.
+scene changed twice. The introduction used to come out of a capsule of its
+own. I moved it to an About page and put a line of text on the first screen
+instead, then put the capsule back: the first turn of the handle now gives
+the introduction, and the second gives the projects.
 
 The tiles changed last. Five in one row left each tile too narrow for its
 title and its screenshot, so I put three arrangements side by side in Figma
@@ -132,8 +134,22 @@ and took the second: two wide tiles above three.
 
 <Figure
   src="/projects/portfolio/layouts.webp"
+  height={427}
   alt="Three arrangements of the five project tiles on a black page: five in a row, two above three, and one large tile beside four small ones."
   caption="The three arrangements compared in Figma. The site uses the middle one."
+/>
+
+The case studies were rearranged the same way. A page used to open with its
+words stacked and the first screenshot below the fold, so I drew three other
+openings in Figma and built the one with the words on the left and the screen
+beside them. Section headings then came down from 72px to 48px. At 72 each one
+was as large as the page's title.
+
+<Figure
+  src="/projects/portfolio/openings.webp"
+  height={1234}
+  alt="Four layouts for the top of the Bidsight case study: the words stacked above the screenshot, the words beside the screenshot, a short header above the whole screenshot, and everything centred above three screenshots."
+  caption="Four openings for a case study, drawn in Figma: the old one, then three alternatives. The site uses the second."
 />
 
 ### What is still open

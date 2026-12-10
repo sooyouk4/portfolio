@@ -10,7 +10,7 @@
  */
 export function Intro({ center = false }: { center?: boolean }) {
   return (
-    <div className={center ? "mx-auto max-w-[34rem] text-center" : "max-w-[32rem]"}>
+    <div className={center ? "mx-auto max-w-[30rem] text-center text-balance" : "max-w-[32rem]"}>
       <h2
         data-intro-part
         className="display text-[clamp(2.25rem,4.6vw,3.5rem)]"
@@ -34,15 +34,19 @@ export function Intro({ center = false }: { center?: boolean }) {
         engineering intern at SparkLabs.
       </p>
 
-      <p
-        data-intro-part
-        className="mt-4 text-[clamp(1rem,1.3vw,1.1875rem)] leading-[1.42] text-mist-dim"
-      >
-        At SparkLabs, I kept coming back to the same question. If someone saw
-        a mentor match or a spending total that looked off, how could they
-        check it? I designed the tools so staff could see why a mentor ranked
-        highly or which payments added up to a total.
-      </p>
+      {/* The second paragraph is left to /about where the text is centred:
+          two centred paragraphs are hard to read. */}
+      {!center && (
+        <p
+          data-intro-part
+          className="mt-4 text-[clamp(1rem,1.3vw,1.1875rem)] leading-[1.42] text-mist-dim"
+        >
+          At SparkLabs, I kept coming back to the same question. If someone saw
+          a mentor match or a spending total that looked off, how could they
+          check it? I designed the tools so staff could see why a mentor ranked
+          highly or which payments added up to a total.
+        </p>
+      )}
     </div>
   );
 }

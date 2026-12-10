@@ -35,7 +35,7 @@ export function Section({
     <section id={id} data-accent={accent} className="ss-section">
       <div className="ss-rise">
         <p className="ss-eyebrow">{eyebrow}</p>
-        <h2 className="ss-h max-w-[18ch]">{title}</h2>
+        <h2 className="ss-h max-w-[24ch]">{title}</h2>
         {lead && <p className="ss-lead">{lead}</p>}
       </div>
       {children}
@@ -47,7 +47,7 @@ export function Section({
 /** A question the team wrote down, set as large as a headline. */
 function Question({ children }: { children: ReactNode }) {
   return (
-    <p className="ss-rise max-w-[24ch] text-[clamp(1.75rem,4.4vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.034em] text-mist">
+    <p className="ss-rise max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] text-mist">
       {children}
     </p>
   );
@@ -385,7 +385,7 @@ export function Research() {
           </p>
         </div>
 
-        <blockquote className="ss-rise m-0 mt-20 max-w-[22ch] text-[clamp(1.75rem,4.4vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.034em] md:mt-28">
+        <blockquote className="ss-rise m-0 mt-20 max-w-[28ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] md:mt-28">
           “We usually refocus only when one person decides to lock in again.”
           <footer className="meta mt-4 font-normal">Lucy</footer>
         </blockquote>

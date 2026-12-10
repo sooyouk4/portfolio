@@ -12,10 +12,16 @@ import { TINT_HEX, TINT_INK } from "@/lib/tints";
 
 const TYPE: { name: string; spec: string; sample: string; className: string }[] = [
   {
+    name: "Title",
+    spec: "Medium, 40 to 72px, line height 1.05, tracking −0.035em",
+    sample: "This Portfolio",
+    className: "text-[clamp(2.5rem,7vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.035em] text-mist",
+  },
+  {
     name: "Heading",
-    spec: "Medium, 36 to 72px, line height 1.04, tracking −0.038em",
-    sample: "One object",
-    className: "text-[clamp(2.25rem,6.2vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.038em] text-mist",
+    spec: "Medium, 32 to 48px, line height 1.06, tracking −0.034em",
+    sample: "One object on the home page",
+    className: "text-[clamp(2rem,4.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.034em] text-mist",
   },
   {
     name: "Tagline",

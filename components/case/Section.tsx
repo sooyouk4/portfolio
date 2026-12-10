@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
+import { Note, Spec } from "./Spec";
 
 /**
  * One section of a case study: a short label, a headline that says the point
@@ -7,6 +8,11 @@ import type { ReactNode } from "react";
  * The same shape StudySignal's page uses (it shares the .ss-* styles), so the
  * written case studies and that one read as one site. The label takes the
  * project's own accent colour, set on the article as --ss-accent.
+ *
+ * When the detail opens with prose and then a <Spec>, the two are set side by
+ * side from 64rem: the prose and any <Note> after the table on the left, the
+ * table on the right (`.case-beside` in globals.css). Narrower than that they
+ * stack in the order they were written.
  */
 export function Section({
   eyebrow,
@@ -22,14 +28,32 @@ export function Section({
   paper?: boolean;
   children?: ReactNode;
 }) {
+  // The opening run: prose, then a Spec, then perhaps a Note.
+  const kids = Children.toArray(children).filter((k) => typeof k !== "string" || k.trim() !== "");
+  const at = kids.findIndex((k) => isValidElement(k) && k.type === Spec);
+  const after = kids[at + 1];
+  const noted = at > 0 && isValidElement(after) && after.type === Note;
+  const beside =
+    at > 0 ? { text: kids.slice(0, at), spec: kids[at], note: noted ? after : null } : null;
+  const rest = beside ? kids.slice(at + (noted ? 2 : 1)) : kids;
+
   const section = (
     <section className="ss-section">
       <div className="ss-rise">
         <p className="ss-eyebrow">{eyebrow}</p>
-        <h2 className="ss-h max-w-[18ch]">{title}</h2>
+        <h2 className="ss-h max-w-[24ch]">{title}</h2>
         {lead && <p className="ss-lead">{lead}</p>}
       </div>
-      {children && <div className="case case-flush mt-12 md:mt-16">{children}</div>}
+      {beside && (
+        <div className="case-beside mt-12 md:mt-16">
+          <div className="case case-flush">{beside.text}</div>
+          <div className="case-beside-spec">{beside.spec}</div>
+          {beside.note && <div className="case case-flush case-beside-note">{beside.note}</div>}
+        </div>
+      )}
+      {rest.length > 0 && (
+        <div className={`case case-flush ${beside ? "mt-8" : "mt-12 md:mt-16"}`}>{rest}</div>
+      )}
     </section>
   );
   return paper ? <div className="case-paper">{section}</div> : section;
