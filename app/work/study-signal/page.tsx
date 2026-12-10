@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Glance, type GlanceItem } from "@/components/case/Glance";
 import { Brief } from "@/components/case/Brief";
 import { CaseCapsule, Words, out } from "@/components/case/CaseIntro";
 import { Ground } from "@/components/case/Ground";
@@ -27,39 +26,6 @@ export function generateMetadata(): Metadata {
   const project = getProjects().find((p) => p.slug === SLUG);
   return project ? { title: project.title, description: project.summary } : {};
 }
-
-/** The project in pictures, under the brief: the making first, then the
- *  device, so the gallery does not open on the same close-up as the hero. */
-const GLANCE: GlanceItem[] = [
-  {
-    src: `${ASSETS}/prototype-1.webp`,
-    alt: "Hands holding the first paper prototype of the device on a wooden table.",
-    label: "Paper prototype",
-  },
-  {
-    src: `${ASSETS}/concept-sketch.webp`,
-    alt: "The first sketch of the device, from the ideation template.",
-    label: "First sketch",
-    paper: true,
-  },
-  {
-    src: `${ASSETS}/study-journal.webp`,
-    alt: "A filled-in page of the three-day study journal.",
-    label: "Three-day study journal",
-    paper: true,
-  },
-  {
-    src: `${ASSETS}/colors.mp4`,
-    poster: `${ASSETS}/colors-poster.webp`,
-    alt: "The device's ring changes from green to purple to sky blue.",
-    label: "Three modes",
-  },
-  {
-    src: `${ASSETS}/dark-overtime.webp`,
-    alt: "The device in overtime: the screen reads plus 00:04 and the ring runs from yellow to red.",
-    label: "Break overtime",
-  },
-];
 
 export default function StudySignal() {
   const projects = getProjects();
@@ -145,7 +111,6 @@ export default function StudySignal() {
         {project.brief && (
           <div className="mx-auto max-w-[64rem] px-6">
             <Brief brief={project.brief} tint={project.tint} style={out(summaryWords + 20)} className="case-fade mt-6 md:mt-8" />
-            <Glance items={GLANCE} className="mt-12 md:mt-16" />
           </div>
         )}
       </header>

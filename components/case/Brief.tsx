@@ -40,3 +40,33 @@ export function Brief({
     </div>
   );
 }
+
+/**
+ * The measured results, large, straight under the brief: the numbers a
+ * visitor would otherwise have to scroll to Verification to find. Only
+ * projects that measured something have them.
+ */
+export function Results({
+  results,
+  className = "",
+  style,
+}: {
+  results: { value: string; label: string }[];
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <div className={className} style={style}>
+      <dl className="results">
+        {results.map((r) => (
+          <div key={r.label}>
+            {/* The number first on screen; the label still names it. */}
+            <dt>{r.label}</dt>
+            <dd>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="meta mt-4">Measured on the public demo. How is under Verification.</p>
+    </div>
+  );
+}

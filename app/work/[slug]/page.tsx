@@ -5,9 +5,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/case/mdx";
-import { Brief } from "@/components/case/Brief";
+import { Brief, Results } from "@/components/case/Brief";
 import { CaseCapsule, Words, out } from "@/components/case/CaseIntro";
-import { Glance } from "@/components/case/Glance";
 import { Ground } from "@/components/case/Ground";
 import { NextCapsule } from "@/components/case/NextCapsule";
 import { markPending } from "@/lib/case";
@@ -171,7 +170,10 @@ export default async function CaseStudy({ params }: Props) {
           <Brief brief={project.brief} tint={project.tint} style={out(after + 7)} className="case-out mt-6 md:mt-8" />
         )}
 
-        {project.glance && <Glance items={project.glance} className="mt-12 md:mt-16" />}
+        {project.results && (
+          <Results results={project.results} style={out(after + 8)} className="case-out mt-10 md:mt-14" />
+        )}
+
       </header>
 
       {/* A case study written in <Section>s lays itself out; one written

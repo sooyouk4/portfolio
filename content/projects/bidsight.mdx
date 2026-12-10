@@ -5,26 +5,25 @@ year: "2026"
 role: "Software engineering intern, sole developer"
 order: 3
 outcome: "Worst text contrast 4.85:1"
+also: "/projects/bidsight/v3-rationale.webp"
 tint: "clay"
 summary: "Bidsight helps staff decide which public tenders to pursue. Each score links back to the passage that supports it."
 hook: "Public tender portals publish far more than any one firm can read."
 tagline: "Screening for public tenders,"
 taglineAccent: "with the passage behind every score."
+results:
+  - value: "4.85:1"
+    label: "worst text contrast in light mode. WCAG needs 4.5"
+  - value: "0.0001"
+    label: "layout shift on the dashboard, on Slow 4G"
+  - value: "16"
+    label: "page loads with no sideways overflow and no console errors"
+  - value: "7"
+    label: "defects found by sweeps and worst-case data, not by eye"
 brief:
   problem: "Public tender portals publish far more than any one firm can read, and discard decisions made by hand are inconsistent and unrecorded."
   did: "Built the pipeline as the sole developer: collect, parse, score, route to review. Then put the public demo through a design pass that gave colour one place to live."
-  result: "A public demo on fictional data, scored by deterministic rules. Worst text contrast 4.85:1, no horizontal overflow at 390px or 1440px, layout shift 0.0001 at most. Its state is held in memory."
-glance:
-  - src: "/projects/bidsight/v3-rationale.webp"
-    alt: "A tender opened in place with its criteria listed: a score for each criterion with its basis beside it, quoted from the document where there is one."
-    label: "Evidence per criterion"
-    focus: [0.46, 0.42, 1.5]
-  - src: "/projects/bidsight/v3-table.webp"
-    alt: "The same tenders as a table, with a column for each criterion."
-    label: "Table view"
-  - src: "/projects/bidsight/v3-calibration.webp"
-    alt: "Past tenders listed with their result and who they were awarded to, under the heading What the past results say about the rubric."
-    label: "Calibration"
+  result: "A public demo on fictional data, scored by deterministic rules. Its state is held in memory."
 cover: "/projects/bidsight/v3-dashboard.webp"
 coverDark: "/projects/bidsight/v3-dashboard-dark.webp"
 coverAlt: "The Bidsight dashboard: a chart of score against closing date above the list of screened tenders."
@@ -143,6 +142,13 @@ grades against real outcomes, and when the sample is too small it refuses to
 draw a conclusion and says so on the screen: only six settled results so far, too
 few to change the rubric on.
 
+<Figure
+  size="aside"
+  src="/projects/bidsight/v3-calibration.webp"
+  alt="Past tenders listed with their result and who they were awarded to, under the heading What the past results say about the rubric."
+  caption="Calibration. Past tenders with their result, and the screen's own statement that the sample is too small."
+/>
+
 </Section>
 
 <Section
@@ -193,6 +199,13 @@ shaded region, not a colour on every mark inside it.
   after="/projects/bidsight/v3-dashboard.webp"
   alt="The dashboard before and after the pass."
   caption="Before, each card carried six tinted chips. After, the tenders are rows on one surface."
+/>
+
+<Figure
+  size="aside"
+  src="/projects/bidsight/v3-table.webp"
+  alt="The same tenders as a table, with a column for each criterion."
+  caption="The same tenders as a table, with a column for each criterion."
 />
 
 </Section>

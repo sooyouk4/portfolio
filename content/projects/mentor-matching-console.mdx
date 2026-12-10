@@ -5,24 +5,17 @@ year: "2026"
 role: "Software engineering intern, sole developer"
 order: 2
 outcome: "Home layout shift 0.120 → 0"
+also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
-glance:
-  - src: "/projects/mentor-matching-console/v3-why.webp"
-    alt: "The first result opened to show a sentence of reasoning and a score for each axis."
-    label: "Why this match"
-    focus: [0.7, 0.3, 1.64]
-  - src: "/projects/mentor-matching-console/v3-ranked.webp"
-    alt: "Ranked mentor results under a line reading 49 candidates, 36 passed filters, 10 ranked."
-    label: "Ranked results"
-    focus: [0.6, 0.4, 1.205]
-  - src: "/projects/mentor-matching-console/v3-criteria.webp"
-    alt: "The five matching criteria, each a switch: Industry, Solution, Problem, Target customer, Experience."
-    label: "Five criteria"
-    focus: [0.6, 0.435, 1.205]
 summary: "A console for finding mentors for programme companies and keeping track of meetings and follow-ups."
 hook: "Keyword matching gave confident scores to companies in unrelated markets."
 cover: "/projects/mentor-matching-console/v3-home.webp"
 coverAlt: "The Mentor Matching Console home screen: five counts across the top, a to-do list naming each stalled introduction, upcoming meetings and registrations by division."
+results:
+  - value: "0.120 → 0"
+    label: "layout shift on Home at 1440px"
+  - value: "0.077 → 0"
+    label: "layout shift on Home at 390px"
 brief:
   problem: "Matching by keyword overlap gave confident, high scores to companies in unrelated markets that happened to use the same words."
   did: "Judged industry from a taxonomy instead of shared vocabulary, and kept the reasoning behind every score on screen."

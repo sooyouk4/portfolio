@@ -835,7 +835,9 @@ html {
    becomes the item's title. Shorter lists stay as bullets. */
 @media (min-width: 768px) {
   .case-list:has(> li:nth-child(4)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Two columns where the text column is wide enough for them, one where
+       the section has put the list in a narrow column. */
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
     gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
     padding-left: 0;
     list-style: none;
@@ -897,6 +899,45 @@ html {
     .brief-notes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 clamp(1.5rem, 3vw, 3rem);
+    }
+  }
+
+  /* Measured results under the brief: number above, what it is below. */
+  .results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+  }
+  .results > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .results dd {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--ss-accent);
+  }
+  .results dt {
+    margin-top: 0.5rem;
+    max-width: 16rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--mist-dim);
+  }
+  @media (min-width: 900px) {
+    .results {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .results:not(:has(> div:nth-child(3))) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
