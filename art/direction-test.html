@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>One page, five design systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Mona+Sans:wght@400;450;550;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:var(--body-size)/1.47 var(--sans);color:var(--ink);background:var(--bg);letter-spacing:var(--body-track);-webkit-font-smoothing:antialiased}
+/* ---------- tokens per system ---------- */
+body[data-t=apple]{--sans:"Geist",system-ui;--mono:"Geist Mono",monospace;--bg:#fff;--ink:#1d1d1f;--dim:#6e6e73;--rule:#d2d2d7;--lift:#f5f5f7;--accent:#a8502c;--btn:#1d1d1f;--btn-ink:#fff;--r:18px;--r-btn:999px;--h-w:500;--h-track:-0.035em;--body-size:17px;--body-track:-0.012em;--num:var(--sans);--label:var(--sans)}
+body[data-t=linear]{--sans:"Inter",system-ui;--mono:"Geist Mono",monospace;--bg:#010102;--ink:#f7f8f8;--dim:#8a8f98;--rule:#23252a;--lift:#0f1011;--accent:#828fff;--btn:#5e6ad2;--btn-ink:#fff;--r:12px;--r-btn:8px;--h-w:600;--h-track:-0.038em;--body-size:16px;--body-track:-0.003em;--num:var(--sans);--label:var(--sans)}
+body[data-t=github]{--sans:"Mona Sans",system-ui;--mono:"Geist Mono",monospace;--bg:#fff;--ink:#000;--dim:#58635b;--rule:#d2d9d4;--lift:#f2f5f3;--accent:#08872b;--btn:#08872b;--btn-ink:#fff;--r:6px;--r-btn:6px;--h-w:450;--h-track:-0.01em;--body-size:16px;--body-track:0.012em;--num:var(--mono);--label:var(--mono)}
+body[data-t=retool]{--sans:"Geist",system-ui;--mono:"Geist Mono",monospace;--bg:#151515;--ink:#e9e4d8;--dim:#b6b3a8;--rule:#2e2f2d;--lift:#1d1d1c;--accent:#e9e4d8;--btn:#e9e4d8;--btn-ink:#151515;--r:20px;--r-btn:999px;--h-w:300;--h-track:-0.028em;--body-size:16px;--body-track:0.008em;--num:var(--sans);--label:var(--mono)}
+body[data-t=cursor]{--sans:"Geist",system-ui;--mono:"Geist Mono",monospace;--bg:#f7f7f4;--ink:#26251e;--dim:#807d72;--rule:#e6e5e0;--lift:#fff;--accent:#f54e00;--btn:#26251e;--btn-ink:#f7f7f4;--r:10px;--r-btn:8px;--h-w:400;--h-track:-0.03em;--body-size:16px;--body-track:0;--num:var(--sans);--label:var(--sans)}
+
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;padding:18px 0;font-size:14px}
+nav b{font-weight:600}nav span{color:var(--dim);margin-left:22px}
+.tagname{position:fixed;right:18px;top:14px;font:500 12px var(--mono);color:var(--dim)}
+header{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;padding:56px 0 40px}
+.dot{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7cfc4,#b98b78 70%,#8b6252)}
+h1{font-size:54px;line-height:1.04;font-weight:var(--h-w);letter-spacing:var(--h-track);margin-top:22px}
+.tag{font-size:25px;line-height:1.14;font-weight:var(--h-w);letter-spacing:var(--h-track);margin-top:12px}
+.tag em{font-style:normal;color:var(--accent)}
+.sum{color:var(--dim);margin-top:14px;max-width:26rem}
+.btns{display:flex;gap:10px;margin-top:22px}
+.btn{font-size:14px;padding:10px 18px;border-radius:var(--r-btn);background:var(--btn);color:var(--btn-ink);font-weight:500}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.shot{border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--rule);background:var(--lift)}
+.shot img{display:block;width:100%}
+.facts{border-top:1px solid var(--rule);padding-top:20px;font-size:14px;color:var(--dim)}
+.facts b{color:var(--ink);font-weight:400}
+.label{font:500 13px var(--label);color:var(--accent);margin-top:26px}
+.lead{font-size:36px;line-height:1.14;font-weight:var(--h-w);letter-spacing:var(--h-track);max-width:880px;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+.two div{border-top:1px solid var(--rule);padding-top:16px}
+.two dt{color:var(--dim);font-size:14px}.two dd{margin-top:8px}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;border-top:1px solid var(--rule);padding-top:20px;margin-top:48px}
+.res b{display:block;font:var(--h-w) 38px/1.05 var(--num);letter-spacing:var(--h-track);color:var(--accent)}
+.res span{display:block;margin-top:8px;font-size:13.5px;line-height:1.4;color:var(--dim)}
+section{padding:96px 0 0}
+.eyebrow{font:500 13px var(--label);color:var(--accent)}
+h2{font-size:44px;line-height:1.07;font-weight:var(--h-w);letter-spacing:var(--h-track);margin-top:10px;max-width:18ch}
+.deck{font-size:20px;line-height:1.35;color:var(--dim);margin-top:16px;max-width:34rem}
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;margin-top:44px;align-items:start}
+.split p+p{margin-top:16px}.split p{color:var(--dim)}.split p strong{color:var(--ink);font-weight:500}
+table{width:100%;border-collapse:collapse;margin:56px 0 96px;font-size:15px}
+td,th{text-align:left;padding:13px 0;border-top:1px solid var(--rule);vertical-align:top}
+th{color:var(--dim);font-weight:400;font-size:13px;font-family:var(--label)}td+td{font-family:var(--num)}
+
+/* ---------- what each system does beyond colour ---------- */
+/* GitHub: a hairline frame round every cell, mono figures */
+body[data-t=github] .wrap{border-inline:1px solid var(--rule)}
+body[data-t=github] header,body[data-t=github] section{border-bottom:1px solid var(--rule)}
+body[data-t=github] .res{gap:0;padding:0;border:1px solid var(--rule);border-radius:0}
+body[data-t=github] .res div{padding:22px;border-left:1px solid var(--rule)}
+body[data-t=github] .res div:first-child{border-left:0}
+body[data-t=github] .res b{font-size:30px;letter-spacing:0;color:var(--ink)}
+body[data-t=github] .label,body[data-t=github] .eyebrow{text-transform:none}
+body[data-t=github] section{padding-bottom:1px}
+/* Retool: square hairline cells, light headlines, mono labels */
+body[data-t=retool] .res{gap:0;padding:0;border:1px solid var(--rule)}
+body[data-t=retool] .res div{padding:32px 28px;border-left:1px solid var(--rule)}
+body[data-t=retool] .res div:first-child{border-left:0}
+body[data-t=retool] .res b{font-size:42px}
+body[data-t=retool] .label,body[data-t=retool] .eyebrow,body[data-t=retool] th{font-size:12px;letter-spacing:.04em;color:var(--dim)}
+body[data-t=retool] h1{font-size:62px}body[data-t=retool] .lead{font-size:40px}body[data-t=retool] h2{font-size:50px}
+/* Linear: raised cards on a surface ladder */
+body[data-t=linear] .res{border:0;padding:0;gap:12px}
+body[data-t=linear] .res div{background:var(--lift);border:1px solid var(--rule);border-radius:12px;padding:20px}
+body[data-t=linear] .res b{font-size:30px;color:var(--ink)}
+body[data-t=linear] .two div{background:var(--lift);border:1px solid var(--rule);border-radius:12px;padding:20px}
+body[data-t=linear] .two{gap:12px}
+/* Cursor: white cards on cream, colour used once */
+body[data-t=cursor] .res b{color:var(--ink)}
+body[data-t=cursor] .label,body[data-t=cursor] .eyebrow{color:var(--dim)}
+body[data-t=cursor] .tag em{color:var(--accent)}
+</style>
+<body>
+<div class="tagname" id="tn"></div>
+<div class="wrap">
+<nav><b>Sooyoung Kim</b><div><span>Work</span><span>About</span><span>Contact</span></div></nav>
+<header>
+  <div>
+    <div class="dot"></div>
+    <h1>Bidsight</h1>
+    <p class="tag">Screening for public tenders, <em>with the passage behind every score.</em></p>
+    <p class="sum">Bidsight helps staff decide which public tenders to pursue. Each score links back to the passage that supports it.</p>
+    <div class="btns"><span class="btn">Open the live demo</span><span class="btn ghost">View the code</span></div>
+  </div>
+  <div class="shot"><img id="shot" alt=""></div>
+</header>
+<p class="facts"><b>Software engineering intern, sole developer</b> · SparkLabs · 2026 · Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4</p>
+<p class="label">The problem</p>
+<p class="lead">Public tender portals publish far more than any one firm can read, and discard decisions made by hand are inconsistent and unrecorded.</p>
+<dl class="two">
+  <div><dt>What I did</dt><dd>Built the pipeline as the sole developer: collect, parse, score, route to review. Then put the public demo through a design pass that gave colour one place to live.</dd></div>
+  <div><dt>Where it ended up</dt><dd>A public demo on fictional data, scored by deterministic rules. Its state is held in memory.</dd></div>
+</dl>
+<div class="res">
+  <div><b>4.85:1</b><span>worst text contrast in light mode. WCAG needs 4.5</span></div>
+  <div><b>0.0001</b><span>layout shift on the dashboard, on Slow 4G</span></div>
+  <div><b>16</b><span>page loads with no sideways overflow and no console errors</span></div>
+  <div><b>7</b><span>defects found by sweeps and worst-case data, not by eye</span></div>
+</div>
+<section>
+  <p class="eyebrow">The core decision</p>
+  <h2>A missing attachment is not scored as zero.</h2>
+  <p class="deck">On-site obligations, KPIs and staff-cost ratios only ever appear in the attachments, and attachments are not always readable.</p>
+  <div class="split">
+    <div>
+      <p>The tempting shortcut is to score an unreadable criterion as zero or as a default mid value. Both are wrong in the same way: they convert "we don't know" into a number that looks like knowledge.</p>
+      <p>Instead an unevidenced criterion is left unscored and <strong>dropped from the denominator</strong>. That is why the maximum is not always 30.</p>
+    </div>
+    <div class="shot"><img id="shot2" alt=""></div>
+  </div>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Text contrast, every step on every surface, both themes</td><td>Worst 4.85 light, 6.33 dark. WCAG needs 4.5</td></tr>
+    <tr><td>Horizontal overflow, four pages at 390px and 1440px, light and dark</td><td>None</td></tr>
+    <tr><td>Console errors across those 16 loads</td><td>None</td></tr>
+    <tr><td>Layout shift, Slow 4G, cache disabled</td><td>CLS 0.0001 on the dashboard, 0 elsewhere</td></tr>
+  </table>
+</section>
+</div>
+<script>
+const t=(location.hash||'#apple').slice(1);document.body.dataset.t=t;
+const dark=['linear','retool'].includes(t);
+document.getElementById('shot').src='../public/projects/bidsight/'+(dark?'v3-dashboard-dark.webp':'v3-dashboard.webp');
+document.getElementById('shot2').src='../public/projects/bidsight/v3-rationale.webp';
+document.getElementById('tn').textContent={apple:'A. Apple (now)',linear:'B. Linear',github:'C. GitHub',retool:'D. Retool',cursor:'E. Cursor'}[t];
+</script>
+</html>

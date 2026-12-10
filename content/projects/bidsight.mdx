@@ -7,6 +7,7 @@ order: 3
 outcome: "Worst text contrast 4.85:1"
 also: "/projects/bidsight/v3-rationale.webp"
 tint: "clay"
+layout: "bleed"
 summary: "Bidsight helps staff decide which public tenders to pursue. Each score links back to the passage that supports it."
 hook: "Public tender portals publish far more than any one firm can read."
 tagline: "Screening for public tenders,"
@@ -87,7 +88,6 @@ unreadable attachment is graded out of less. The denominator carries the
 confidence that the score alone cannot.
 
 <Demo
-  size="bleed"
   src="/projects/bidsight/film-rationale.mp4"
   poster="/projects/bidsight/film-rationale-poster.webp"
   alt="A film of the demo: a tender is opened in place to where it scores lowest, then its criteria are opened: a score for each with its basis beside it, quoted from the document where there is one, and a note that a criterion with no evidence is left unscored. Then the list is switched to its table view."
@@ -103,18 +103,46 @@ confidence that the score alone cannot.
   lead="Each of these keeps a setting from doing two incompatible jobs, or keeps a number from claiming more than it knows."
 >
 
-<Cards
-  items={[
-    [
-      "Two tiers of keyword.",
-      "Core keywords are always reviewed. Broad ones only guarantee collection, and whether the tender is in scope is left to the screener. The net stays wide without the review list becoming noise.",
-    ],
-    [
-      "The rubric is a document, not code.",
-      "The scoring standard lives in versioned Markdown that the engine reads on every run. Changing what a 5 means for contract value is a document edit: no code change, no deploy.",
-    ],
-  ]}
-/>
+<Panel
+  title="Two tiers of keyword."
+  src="/projects/bidsight/v3-keywords.webp"
+  alt="The keyword settings: core keywords with their spelling variants and a count of the open tenders each one catches, and the broad tier below."
+  note="A live count shows how many open tenders each keyword is currently catching, so the cost of a keyword is visible before it is added."
+>
+
+Core keywords are always reviewed. Broad ones only guarantee collection, and
+whether the tender is in scope is left to the screener. The net stays wide
+without the review list becoming noise.
+
+</Panel>
+
+<Panel
+  flip
+  title="The rubric is a document, not code."
+  src="/projects/bidsight/clip-rubric.mp4"
+  poster="/projects/bidsight/clip-rubric-poster.webp"
+  alt="A film of the scoring rubric in Settings: its sections are opened one after another, from the exclusions to the tables for dedicated headcount and on-site requirement."
+  note="The rubric includes its own rules of evidence: use the attachment first, the metadata second, and record that the attachment was unavailable rather than guessing."
+>
+
+The scoring standard lives in versioned Markdown that the engine reads on every
+run. Changing what a 5 means for contract value is a document edit: no code
+change, no deploy.
+
+</Panel>
+
+<Panel
+  src="/projects/bidsight/v3-calibration.webp"
+  alt="Past tenders listed with their result and who they were awarded to, under the heading What the past results say about the rubric."
+  note="Calibration. Past tenders with their result, and the screen's own statement that the sample is too small."
+>
+
+The calibration screen follows the same instinct. It compares the rubric's
+grades against real outcomes, and when the sample is too small it refuses to
+draw a conclusion and says so on the screen: only six settled results so far, too
+few to change the rubric on.
+
+</Panel>
 
 <Quote>
 Treating a word like "global" as core once filled the review list with school
@@ -122,32 +150,6 @@ trips and tax filings.
 </Quote>
 
 That line is recorded in the interface itself, as the reason for the two tiers.
-
-<Figure
-  size="aside"
-  src="/projects/bidsight/v3-keywords.webp"
-  alt="The keyword settings: core keywords with their spelling variants and a count of the open tenders each one catches, and the broad tier below."
-  caption="A live count shows how many open tenders each keyword is currently catching, so the cost of a keyword is visible before it is added."
-/>
-
-<Demo
-  src="/projects/bidsight/clip-rubric.mp4"
-  poster="/projects/bidsight/clip-rubric-poster.webp"
-  alt="A film of the scoring rubric in Settings: its sections are opened one after another, from the exclusions to the tables for dedicated headcount and on-site requirement."
-  caption="The rubric includes its own rules of evidence: use the attachment first, the metadata second, and record that the attachment was unavailable rather than guessing."
-/>
-
-The calibration screen follows the same instinct. It compares the rubric's
-grades against real outcomes, and when the sample is too small it refuses to
-draw a conclusion and says so on the screen: only six settled results so far, too
-few to change the rubric on.
-
-<Figure
-  size="aside"
-  src="/projects/bidsight/v3-calibration.webp"
-  alt="Past tenders listed with their result and who they were awarded to, under the heading What the past results say about the rubric."
-  caption="Calibration. Past tenders with their result, and the screen's own statement that the sample is too small."
-/>
 
 </Section>
 

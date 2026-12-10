@@ -45,6 +45,8 @@ const Frontmatter = z.object({
   taglineAccent: z.string().optional(),
   /** The same screen in dark mode. The cover opens on it, then turns light. */
   coverDark: z.string().optional(),
+  /** The picture behind the full-window opening, when it is not the dark cover. */
+  hero: z.string().optional(),
   /** The case study in pictures, under its brief (components/case/Glance). */
   glance: z
     .array(
@@ -64,6 +66,9 @@ const Frontmatter = z.object({
       a number the case study's Verification section already reports. */
   results: z.array(z.object({ value: z.string().max(14), label: z.string().max(70) })).max(4).optional(),
   /** Set while copy or screenshots are still outstanding. */
+  /** "bleed": the case study opens on its dark screen across the whole
+      window and is set centred under it (app/work/[slug]). */
+  layout: z.enum(["bleed"]).optional(),
   draft: z.boolean().default(false),
 });
 

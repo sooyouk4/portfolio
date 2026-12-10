@@ -28,7 +28,7 @@ export function Deck({ children }: { children: ReactNode }) {
 /** A sentence worth stopping on. */
 export function Quote({ children }: { children: ReactNode }) {
   return (
-    <blockquote className="case-wide py-4 text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] text-mist [&>p]:m-0">
+    <blockquote className="case-wide case-say py-4 text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] text-mist [&>p]:m-0">
       {children}
     </blockquote>
   );
@@ -145,11 +145,59 @@ function Cards({ items }: { items: [title: string, body: string][] }) {
   );
 }
 
+/**
+ * One decision with the screen that shows it: words on one side, the picture
+ * or film on the other, on a quiet grey ground. `flip` puts the picture
+ * first, so a run of these alternates.
+ */
+function Panel({
+  title,
+  src,
+  poster,
+  alt,
+  note,
+  flip = false,
+  children,
+}: {
+  title?: string;
+  src: string;
+  poster?: string;
+  alt: string;
+  /** What the picture shows, small, under the words. */
+  note?: string;
+  flip?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <div className={`case-wide case-panel ${flip ? "case-panel-flip" : ""}`}>
+      <div className="case-panel-text">
+        {title && <h3>{title}</h3>}
+        <div className="case-panel-body">{children}</div>
+        {note && <p className="meta mt-4 leading-[1.45]">{note}</p>}
+      </div>
+      <div className="case-panel-media">
+        {src.endsWith(".mp4") ? (
+          <Demo src={src} poster={poster ?? ""} alt={alt} />
+        ) : (
+          <Image
+            src={src}
+            alt={alt}
+            width={1920}
+            height={1200}
+            sizes="(max-width: 899px) 100vw, 520px"
+            className="h-auto w-full rounded-lg ring-1 ring-black/10"
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** One sentence set as large as a headline: the thing to take away. */
 function Statement({ children }: { children: React.ReactNode }) {
   return (
     // A div, not a p: MDX wraps the text inside in a paragraph of its own.
-    <div className="[&>p]:m-0 [&>p]:text-inherit [&>p]:[font-size:inherit] [&>p]:[line-height:inherit] case-wide max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] text-mist">
+    <div className="[&>p]:m-0 [&>p]:text-inherit [&>p]:[font-size:inherit] [&>p]:[line-height:inherit] case-wide case-say max-w-[30ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] text-mist">
       {children}
     </div>
   );
@@ -166,6 +214,7 @@ export const mdxComponents = {
   Table,
   Compare,
   Cards,
+  Panel,
   Shot,
   RankingToggle,
   Section,

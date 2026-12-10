@@ -8,6 +8,7 @@ import { mdxComponents } from "@/components/case/mdx";
 import { Brief, Results } from "@/components/case/Brief";
 import { CaseCapsule, Words, out } from "@/components/case/CaseIntro";
 import { Ground } from "@/components/case/Ground";
+import { BleedHero, BleedOpen } from "@/components/case/Bleed";
 import { NextCapsule } from "@/components/case/NextCapsule";
 import { markPending } from "@/lib/case";
 import { getProject, getProjects } from "@/lib/projects";
@@ -51,6 +52,7 @@ export default async function CaseStudy({ params }: Props) {
   if (project.stack.length) facts.push(["Built with", project.stack.join(", ")]);
 
   const sectioned = project.body.includes("<Section");
+  const bleed = project.layout === "bleed";
 
   // A render of the demo on a monitor, for the projects that have one.
   const monitor = existsSync(join(process.cwd(), "public/projects", slug, "monitor.webp"))
@@ -64,10 +66,32 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <article
-      className="overflow-x-clip pb-28 pt-16 md:pb-40 md:pt-24"
+      className={bleed ? "overflow-x-clip" : "overflow-x-clip pb-28 pt-16 md:pb-40 md:pt-24"}
+      data-layout={project.layout}
       data-ground={project.tint}
       style={{ "--ss-accent": TINT_INK[project.tint] } as React.CSSProperties}
     >
+      {bleed ? (
+        <>
+          <BleedHero
+            tint={project.tint}
+            title={project.title}
+            tagline={`${project.tagline ?? ""} ${project.taglineAccent ?? ""}`.trim() || undefined}
+            live={project.live}
+            repo={project.repo}
+          >
+            <Image
+              src={project.hero ?? project.coverDark ?? project.cover ?? ""}
+              alt={project.coverAlt ?? ""}
+              fill
+              sizes="100vw"
+              preload
+              className={`object-cover ${project.hero ? "object-[center_38%]" : project.coverDark ? "object-left-top" : "object-center"}`}
+            />
+          </BleedHero>
+          <BleedOpen facts={facts} summary={project.summary} brief={project.brief} results={project.results} />
+        </>
+      ) : (
       <header className="mx-auto max-w-[64rem] px-6">
         {/* From 64rem the words keep a column on the left and the screen
             starts beside them, running off the right edge of the window.
@@ -175,6 +199,7 @@ export default async function CaseStudy({ params }: Props) {
         )}
 
       </header>
+      )}
 
       {/* A case study written in <Section>s lays itself out; one written
           as plain prose gets the single reading column. */}
@@ -193,7 +218,7 @@ export default async function CaseStudy({ params }: Props) {
 
       {project.live && (
         <div className="ss-rise mx-auto mt-20 max-w-[64rem] px-6 md:mt-28">
-          <div className={monitor ? "grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:gap-12" : undefined}>
+          <div className={monitor ? (bleed ? "try-bleed" : "grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:gap-12") : undefined}>
             <div>
               <p className="display text-[clamp(1.5rem,3vw,2.25rem)]">
                 Try it yourself.
@@ -214,14 +239,14 @@ export default async function CaseStudy({ params }: Props) {
             </div>
             {/* The one place a screen is shown on a device and not as a plain
                 screenshot: decoration beside the link, so it has no alt.
-                The monitor is an AI-generated render (scripts/make-monitor.mjs). */}
+                The monitor is drawn in CSS by scripts/make-monitor.mjs. */}
             {monitor && (
               <Image
                 src={monitor}
                 alt=""
                 width={1800}
-                height={1789}
-                sizes="(max-width: 767px) 100vw, 34rem"
+                height={1350}
+                sizes={bleed ? "(max-width: 1071px) 100vw, 61rem" : "(max-width: 767px) 100vw, 34rem"}
                 className="h-auto w-full rounded-2xl md:rounded-3xl"
               />
             )}

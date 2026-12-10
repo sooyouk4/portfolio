@@ -1,0 +1,110 @@
+import type { ReactNode } from "react";
+import { Results } from "./Brief";
+import { CaseCapsule, Words, out } from "./CaseIntro";
+import { HeroDark } from "./HeroDark";
+import type { Tint } from "@/lib/tints";
+
+/**
+ * The top of a case study: the project's own screen (or film) across the
+ * whole window in the dark, under the site header, with the capsule, the
+ * title and one line over its head and the buttons at its foot.
+ *
+ * `children` is that screen. The styles are `.bleed-hero` in globals.css.
+ */
+export function BleedHero({
+  tint,
+  title,
+  tagline,
+  live,
+  repo,
+  children,
+}: {
+  tint: Tint;
+  title: string;
+  tagline?: string;
+  live?: string;
+  repo?: string;
+  children: ReactNode;
+}) {
+  const titleWords = title.split(" ").length;
+  const after = titleWords + (tagline ?? "").split(" ").filter(Boolean).length + 4;
+  return (
+    <header className="bleed-hero">
+      <HeroDark />
+      <div className="bleed-hero-ui case-fade" style={out(2)}>
+        {children}
+      </div>
+      <div aria-hidden="true" className="bleed-hero-veil" />
+      <div className="bleed-hero-top">
+        <CaseCapsule tint={tint} />
+        <h1 className="display">
+          <Words text={title} from={1} />
+        </h1>
+        {tagline && (
+          <p>
+            <Words text={tagline} from={titleWords + 1} />
+          </p>
+        )}
+      </div>
+      {(live || repo) && (
+        <div className="bleed-hero-foot case-out" style={out(after)}>
+          {live && (
+            <a href={live} target="_blank" rel="noreferrer" className="pill">
+              Open the live demo
+            </a>
+          )}
+          {repo && (
+            <a href={repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
+              View the code
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+  );
+}
+
+/**
+ * Straight under the hero, centred: the facts on one line, the summary, the
+ * problem as the one large sentence, the measured numbers where there are
+ * any, and the two notes.
+ */
+export function BleedOpen({
+  facts,
+  summary,
+  brief,
+  results,
+}: {
+  facts: [string, string][];
+  summary: string;
+  brief?: { problem: string; did: string; result: string };
+  results?: { value: string; label: string }[];
+}) {
+  return (
+    <div className="bleed-open mx-auto max-w-[64rem] px-6">
+      <dl className="facts-line border-b border-rule py-6">
+        {facts.map(([term, detail]) => (
+          <div key={term}>
+            <dt className="sr-only">{term}: </dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="bleed-summary">{summary}</p>
+      {brief && <p className="brief-lead">{brief.problem}</p>}
+      {results && <Results results={results} />}
+      {brief && (
+        <dl className="brief-notes">
+          <div>
+            <dt>What I did</dt>
+            <dd>{brief.did}</dd>
+          </div>
+          <div>
+            <dt>Where it ended up</dt>
+            <dd>{brief.result}</dd>
+          </div>
+        </dl>
+      )}
+    </div>
+  );
+}

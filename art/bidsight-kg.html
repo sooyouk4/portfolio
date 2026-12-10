@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bidsight, K hero + G case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#111;--dim:#6b6b6b;--soft:#a3a3a3;--rule:#dcdcdc;--tint:#a8502c;--ivory:#e9e4d8;--vh:min(100vh,900px)}
+body{font:17px/1.5 Geist,system-ui;color:var(--ink);background:#000;-webkit-font-smoothing:antialiased;letter-spacing:-.008em}
+img,video{display:block;width:100%}
+a{color:inherit;text-decoration:none}
+.pick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:3px;background:#111;border:1px solid #333;font:400 12px "Geist Mono"}
+.pick a{padding:6px 12px;color:#aaa}.pick a.on{background:#e9e4d8;color:#111}
+body.shot .pick{display:none}
+
+/* ---------- hero (K) ---------- */
+.stage{height:calc(var(--vh)*2);position:relative}
+body.shot .stage{height:var(--vh)}
+.hero{position:sticky;top:0;height:var(--vh);overflow:hidden;background:#000;color:#fff}
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:22px 40px;font-size:14px}
+.nav span+span{margin-left:24px;opacity:.65}
+.mark{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ivory);margin-right:9px;vertical-align:-1px}
+.copy{position:absolute;z-index:4;left:0;right:0;text-align:center;will-change:transform,opacity}
+.copy h1{font:500 88px/1 Geist;letter-spacing:-.045em}
+.copy p{font:400 20px/1.35 Geist;margin-top:16px;color:#ffffffd9}
+.btns{margin-top:28px;display:flex;gap:10px;justify-content:center}
+.btn{font:500 14px Geist;padding:11px 20px;border:1px solid #ffffff59;color:#fff}
+.btn.solid{background:#fff;color:#000;border-color:#fff}
+.ui{position:absolute;will-change:transform,opacity,clip-path}
+.veil{position:absolute;inset:0;background:#000;will-change:opacity}
+.cue{position:absolute;z-index:4;left:0;right:0;bottom:26px;text-align:center;font:400 12px "Geist Mono";color:#ffffff8c}
+
+/* A: the interface fills the frame */
+[data-v=a] .ui{inset:0}[data-v=a] .ui img{height:100%;object-fit:cover;object-position:left top}
+[data-v=a] .copy{top:50%;margin-top:-130px}
+/* B: words on black, the interface rises from the bottom edge */
+[data-v=b] .copy{top:150px}
+[data-v=b] .ui{left:50%;width:1180px;margin-left:-590px;top:0;border:1px solid #2a2a2a}
+/* C: the interface seen through a round opening that widens */
+[data-v=c] .ui{inset:0}[data-v=c] .ui img{height:100%;object-fit:cover;object-position:left top}
+[data-v=c] .copy{top:50%;margin-top:-130px}
+[data-v=c] .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid #ffffff38;pointer-events:none}
+
+/* ---------- case study (G) ---------- */
+.sheet{position:relative;z-index:10;background:#fff}
+.w{max-width:1360px;margin:0 auto;padding:0 40px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.facts{padding:22px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--dim);display:flex;justify-content:space-between;gap:24px}
+section{padding:120px 0 0}
+.idx{grid-column:1/4;font:400 12px "Geist Mono";letter-spacing:.02em;color:var(--dim);padding-top:14px;border-top:1px solid var(--ink)}
+.idx b{font-weight:400;color:var(--ink);display:block;margin-top:4px}
+.top{border-top:1px solid var(--rule);grid-column:4/13}
+h2{grid-column:1/13;font:400 104px/.97 Geist;letter-spacing:-.052em;margin-top:44px;max-width:15ch;text-wrap:balance}
+h2 .a{color:var(--soft)}
+.lead{grid-column:4/10;font:400 27px/1.26 Geist;letter-spacing:-.022em;margin-top:56px}
+.body{grid-column:4/9;margin-top:28px;color:#333}.body p+p{margin-top:16px}
+.note{grid-column:10/13;margin-top:28px;border-top:1px solid var(--ink);padding-top:12px;font-size:14px;line-height:1.4;color:var(--dim);align-self:start}
+.note b{display:block;font:400 56px/1 Geist;letter-spacing:-.045em;color:var(--ink);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.wide{grid-column:1/13;margin-top:72px}.wide img{border:1px solid var(--rule)}
+.right{grid-column:4/13;margin-top:72px}.right img{border:1px solid var(--rule)}
+.cap{font-size:14px;color:var(--dim);margin-top:12px;max-width:62ch;line-height:1.4}
+.film{position:relative}.film:after{content:"Film";position:absolute;left:16px;bottom:16px;font:400 12px "Geist Mono";background:#111;color:#fff;padding:5px 9px}
+.rows{grid-column:4/13;margin-top:56px;border-top:1px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:2fr 7fr;column-gap:24px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.42}
+.rows>div>span:first-child{color:var(--ink);font-weight:500}.rows>div>span+span{color:#444}
+.pairs{grid-column:4/13;margin-top:56px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:40px}
+.pairs>div{border-top:1px solid var(--ink);padding-top:14px}.pairs h3{font:500 21px/1.2 Geist;letter-spacing:-.022em}.pairs p{margin-top:8px;color:#444;font-size:15.5px;line-height:1.45}
+.say{grid-column:2/12;font:400 64px/1.04 Geist;letter-spacing:-.045em;margin-top:110px;text-wrap:balance}
+.quote{grid-column:4/11;font:400 34px/1.2 Geist;letter-spacing:-.03em;margin-top:72px;padding-left:24px;border-left:1px solid var(--ink)}
+.quote+.body{margin-top:18px;font-size:14px;color:var(--dim)}
+h3.sub{grid-column:4/13;font:500 30px/1.1 Geist;letter-spacing:-.03em;margin-top:84px}
+.tbl{grid-column:1/13;margin-top:56px;border-top:1px solid var(--ink);font-size:14.5px;line-height:1.42}
+.tbl>div{display:grid;grid-template-columns:3fr 3fr 6fr;column-gap:24px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.tbl>div:first-child{font:400 12px "Geist Mono";color:var(--dim)}.tbl>div>span:first-child{color:var(--ink)}.tbl>div>span+span{color:#444}
+.meas{grid-column:1/13;margin-top:40px;border-top:1px solid var(--ink)}
+.meas>div{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.meas b{grid-column:1/4;font:400 64px/1 Geist;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.meas span{grid-column:4/9;font-size:19px;letter-spacing:-.015em}.meas i{grid-column:9/13;font-style:normal;font-size:14px;color:var(--dim)}
+.open{grid-column:4/13;margin-top:28px;border-top:1px solid var(--ink)}.open li{list-style:none;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:#444;max-width:none}
+.cmp{position:relative;border:1px solid var(--rule);overflow:hidden}.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}.cmp .after img{height:100%;object-fit:cover;object-position:left top}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:#111}.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmp .t{position:absolute;top:14px;font:400 12px "Geist Mono";background:#111;color:#fff;padding:5px 9px}.cmp .t.l{left:14px}.cmp .t.r{right:14px}
+.end{margin-top:160px;background:#000;color:#fff;padding:110px 0 130px}.end p{font:400 13px "Geist Mono";color:#ffffff8c}.end h2{color:#fff;margin-top:18px;max-width:none}.end h2 .a{color:#ffffff66}
+
+/* B: no index column; headline full ink, text set to the right half */
+[data-v=b] .idx{grid-column:1/13;border-top:1px solid var(--rule);display:flex;gap:10px}[data-v=b] .idx b{margin:0}
+[data-v=b] .top{display:none}
+[data-v=b] h2{font-size:120px;max-width:13ch;margin-top:36px}[data-v=b] h2 .a{color:var(--ink)}
+[data-v=b] .lead{grid-column:7/13}[data-v=b] .body{grid-column:7/12}[data-v=b] .note{grid-column:1/4}
+[data-v=b] .note{grid-row:auto}
+[data-v=b] .rows,[data-v=b] .pairs,[data-v=b] .open,[data-v=b] h3.sub{grid-column:1/13}
+[data-v=b] .right{grid-column:1/11}[data-v=b] .quote{grid-column:1/9}[data-v=b] .say{grid-column:1/12;font-size:84px}
+[data-v=b] .bleed{grid-column:1/13;margin-left:calc((100vw - min(100vw,1360px))/-2 - 40px);margin-right:calc((100vw - min(100vw,1360px))/-2 - 40px)}[data-v=b] .bleed img{border-left:0;border-right:0}[data-v=b] .bleed .cap{padding:0 40px}
+
+/* C: the capsule's colour does the work the grey does in A */
+[data-v=c] h2 .a{color:var(--ink)}[data-v=c] h2 .b{color:var(--tint)}
+[data-v=c] .idx{border-top:0;padding-top:0;display:flex;align-items:center;gap:10px;grid-column:1/13}[data-v=c] .idx b{margin:0}
+[data-v=c] .idx:before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ecd6cb,#c4a79b 60%,#96705f)}
+[data-v=c] .idx em{display:none}[data-v=c] .top{display:none}
+[data-v=c] section{border-top:1px solid var(--rule);padding-top:28px;margin-top:120px}
+[data-v=c] h2{font-size:92px;font-weight:500;margin-top:40px}
+[data-v=c] .note b{color:var(--tint)}[data-v=c] .meas b{color:var(--tint)}
+[data-v=c] .end{background:#151515}[data-v=c] .end h2 .b{color:var(--ivory)}[data-v=c] .end h2 .a{color:#ffffff66}
+</style>
+<body>
+<nav class="pick"><a href="#a">A · Full frame</a><a href="#b">B · Rising window</a><a href="#c">C · Capsule opening</a></nav>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search), v=(location.hash||'#a').slice(1,2), P='../public/projects/bidsight/';
+if(q.has('shot'))document.body.classList.add('shot');document.body.dataset.v=v;
+document.querySelectorAll('.pick a').forEach(a=>{if(a.hash==='#'+v)a.classList.add('on');a.onclick=()=>{location.hash=a.hash;location.reload()}});
+const fig=(cls,src,cap,film)=>`<figure class="${cls}"><div class="${film?'film':''}"><img src="${P+src}"></div>${cap?`<p class="cap">${cap}</p>`:''}</figure>`;
+const sec=(n,label,a,b,lead,inner)=>`<section><div class="w grid"><p class="idx"><em>/0.${n}</em><b>${label}</b></p><div class="top"></div><h2><span class="a">${a}</span> <span class="b">${b}</span></h2>${lead?`<p class="lead">${lead}</p>`:''}${inner}</div></section>`;
+const body=(...p)=>`<div class="body">${p.map(x=>`<p>${x}</p>`).join('')}</div>`;
+const note=(n,t)=>`<p class="note"><b>${n}</b>${t}</p>`;
+const rows=r=>`<div class="rows">${r.map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`;
+const pairs=r=>`<div class="pairs">${r.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
+const hero={
+a:`<div class="ui"><img src="${P}v3-dashboard-dark.webp"></div><div class="veil"></div>`,
+b:`<div class="ui"><img src="${P}v3-dashboard-dark.webp"></div>`,
+c:`<div class="ui"><img src="${P}v3-dashboard-dark.webp"></div><div class="veil"></div><div class="ring"></div>`}[v];
+document.getElementById('root').innerHTML=`
+<div class="stage"><header class="hero">
+<div class="nav"><b><i class="mark"></i>Sooyoung Kim</b><div><span>Work</span><span>About</span><span>Contact</span></div></div>
+${hero}
+<div class="copy"><h1>Bidsight</h1><p>Screening for public tenders, with the passage behind every score.</p><div class="btns"><a class="btn solid">Live demo</a><a class="btn">GitHub</a></div></div>
+<p class="cue">Scroll</p></header></div>
+<main class="sheet">
+<div class="w"><p class="facts"><span>Software engineering intern, sole developer</span><span>SparkLabs</span><span>2026</span><span>Next.js 16, React 19, TypeScript, Tailwind CSS 4</span></p></div>
+${sec(1,'The problem','Most tenders have to be','discarded quickly.','Public tender portals publish far more than any one firm can read. The work is discarding the great majority that is irrelevant fast enough to leave time for the rest.',
+body('Done manually this takes hours, and the discard decisions are inconsistent and unrecorded, so nobody can tell later whether a missed opportunity was a judgement call or an oversight.','Bidsight automates the pipeline, and I built it as the sole developer during my software engineering internship at SparkLabs. The harder design problem was the second half: an automated score is only useful if the person receiving it can tell when to override it.')
++fig('wide bleed','v3-dashboard.webp','Everything shown is the public demo: fictional agencies, tenders and documents. It scores with deterministic rules and no model runs anywhere in it.')
++rows([['Intake','A whole-range sweep across services tenders in the date window, then a per-keyword title search as a second pass, because the sweep can be truncated by the portal’s response limit'],['Parsing','Attached statements of work, cost breakdowns and evaluation criteria are read locally from PDF, XLSX, DOCX, HWPX and ZIP'],['Screening','6 criteria × 5 points = 30, scored against a written rubric, with the supporting quotation captured per criterion'],['Review','Grade and decision state per tender, team comments for and against, and an Excel export'],['Calibration','Past bids and their published awards are compared against the grade the rubric gave them']]))}
+${sec(2,'The core decision','A missing attachment','is not scored as zero.','On-site obligations, KPIs and staff-cost ratios only ever appear in the attachments, and attachments are not always readable.',
+body('The tempting shortcut is to score an unreadable criterion as zero or as a default mid value. Both are wrong in the same way: they convert “we don’t know” into a number that looks like knowledge.','Instead an unevidenced criterion is left unscored and dropped from the denominator. The denominator carries the confidence that the score alone cannot.')
++note('30','The maximum, and only when the documents answered every criterion. A tender with an unreadable attachment is graded out of less.')
++fig('wide bleed','film-rationale-poster.webp','The screen the whole product exists for. Every criterion score states its basis, and where that basis is a document, the sentence is quoted.',1))}
+${sec(3,'Two more decisions','Staff decide what gets reviewed','and what a score means.','Each of these keeps a setting from doing two incompatible jobs, or keeps a number from claiming more than it knows.',
+pairs([['Two tiers of keyword.','Core keywords are always reviewed. Broad ones only guarantee collection, and whether the tender is in scope is left to the screener. The net stays wide without the review list becoming noise.'],['The rubric is a document, not code.','The scoring standard lives in versioned Markdown that the engine reads on every run. Changing what a 5 means for contract value is a document edit: no code change, no deploy.']])
++`<p class="quote">Treating a word like “global” as core once filled the review list with school trips and tax filings.</p>`+body('That line is recorded in the interface itself, as the reason for the two tiers.')
++fig('right','clip-rubric-poster.webp','The rubric includes its own rules of evidence: use the attachment first, the metadata second, and record that the attachment was unavailable rather than guessing.',1)
++body('The calibration screen follows the same instinct. It compares the rubric’s grades against real outcomes, and when the sample is too small it refuses to draw a conclusion and says so on the screen.')
++note('6','settled results so far. Too few to change the rubric on, and the screen says so.'))}
+${sec(4,'The design pass','There was no bright element','anywhere on the screen.','An earlier pass had already removed the emoji labels and gradients. What was left had no emphasis at all.',
+body('With nowhere for richness to go, colour had leaked into the chrome. Six criteria per card, each a different hue. Five stat figures in five colours. None of it carried meaning, and the question the product exists to answer was nowhere on the screen.')
++note('36','tinted chips on one screen, none of them carrying meaning.')
++`<p class="say">Are the tenders that score well the ones about to close?</p>`
++`<h3 class="sub">One chart</h3>`+body('A work queue carries two facts per row that nothing else in the product has: how good it is and when it shuts. The rail puts them on one axis. Position is the closing date, height is the score, and the accent is painted only on what you would actually bid on.')
++note('70%','or better. The only marks that get the accent colour.')
++fig('wide','v3-rail.webp','What the rail says without reading a single row: three strong tenders at 12, 16 and 21 days, and nothing good shuts this week.')
++`<figure class="wide bleed"><div class="cmp"><img src="${P}dashboard.webp"><div class="after"><img src="${P}v3-dashboard.webp"></div><div class="bar"></div><span class="t l">Before</span><span class="t r">After</span><input type="range" min="0" max="100" value="50" aria-label="Before and after" oninput="this.parentNode.style.setProperty('--x',this.value+'%')"></div><p class="cap">Drag to compare. Before, each card carried six tinted chips. After, the tenders are rows on one surface.</p></figure>`)}
+${sec(5,'Four decisions','Colour has one job,','and so does red.','Each of these removed a thing that looked like it meant something and did not.',
+pairs([['The font comment that was not in the way.','A comment said the project deliberately used no web font. The real reason was narrower: next/font/google downloads at build time. Self-hosting does not, so the fonts went in and the comment was rewritten to record the actual constraint.'],['Red stopped meaning a low score.','Red now means errors and deletion, nothing else. The bottom of the score ramp moved to burnt orange, and 24 call sites were re-routed by hand.'],['Status stopped looking clickable.','Labels became three kinds with one look each: signal, attribute and status. A status that looks like a button invites a click that does nothing.'],['Eleven boxes to say here is a list.','Each tender was a bordered card with a gap, and the gaps added more height than the content did. Lists are now rows on one surface with hairlines between them.']]))}
+${sec(6,'Verification','Seven defects,','none visible in a normal state.','Each was found by a sweep or a worst-case run, not by looking at the screen. Two of them were introduced by this pass.',
+`<div class="tbl">${[['Defect','How it was found','Cause'],['Document stretched to 860px at a 375px viewport','Overflow sweep at 390px','A screen-reader table added that session. A table box sizes to its content whatever width it is given'],['1px black ring around every filter cell','Pixel-sampling the screenshot','inset-ring was used as a hook name. It is a real Tailwind 4 utility'],['Horizontal scrollbar at 1,000 rows','Worst-case data run','966 tenders landed in the window and the chart could only draw 140 of them'],['A tender with no title lost its heading line','Missing-fields run','No fallback'],['$1000M','A 999,999,999 budget','The money formatter stopped at millions'],['Criterion headers cut by 3 to 5px','Long-value run','Columns too narrow'],['A long value cut short in a dropdown','Long-value run','A native select truncates without an ellipsis']].map(r=>`<div>${r.map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div>`
++`<h3 class="sub" style="grid-column:1/13">Measured, not asserted</h3><div class="meas"><div><b>4.85:1</b><span>Worst text contrast, every step on every surface</span><i>Light mode. 6.33 in dark. WCAG needs 4.5</i></div><div><b>0.0001</b><span>Layout shift on the dashboard</span><i>Slow 4G, cache disabled. 0 elsewhere</i></div><div><b>16</b><span>Page loads with no sideways overflow and no console errors</span><i>Four pages at 390px and 1440px, light and dark</i></div></div>`
++body('An earlier pass had set the faint text step by eye at #6b7484. Measuring it showed 4.28:1, which fails. It is #646c7b now. Nothing about the screen looked wrong before the measurement.'))}
+${sec(7,'What I learned','Missing evidence','is shown as missing.','The variable denominator, the two keyword tiers, the refusal to calibrate on six results and the basis stated beside every score are four versions of one idea.',
+`<p class="say">The score is a claim, and a claim has to show its grounds before anyone should act on it.</p><h3 class="sub">What is still open</h3><ul class="open"><li>The rail stops at 28 days and five marks per date. Right for a work queue, wrong for anyone planning further out.</li><li>Dark mode follows the system with no in-app override.</li><li>The column choice lives in localStorage: per browser, not per person.</li><li>State is in memory. On serverless hosting each instance has its own copy, so a decision can appear to reset.</li></ul>`)}
+<div class="end"><div class="w grid"><p style="grid-column:1/13">Next capsule</p><h2><span class="a">Mentor Matching</span> <span class="b">Console</span></h2></div></div>
+</main>`;
+const H=document.querySelector('.hero'),ui=H.querySelector('.ui'),veil=H.querySelector('.veil'),copy=H.querySelector('.copy'),ring=H.querySelector('.ring'),cue=H.querySelector('.cue');
+const lerp=(a,b,t)=>a+(b-a)*t, cl=t=>Math.max(0,Math.min(1,t)), ease=t=>1-Math.pow(1-t,3);
+function draw(p){const h=H.offsetHeight,e=ease(p),out=cl(p/.45);
+ copy.style.opacity=1-out;if(v!=="b")H.querySelector(".nav").style.opacity=1-out;copy.style.transform=`translateY(${-50*out}px)`;cue.style.opacity=1-cl(p/.15);
+ if(v==='a'){veil.style.opacity=lerp(.52,0,e);ui.style.transform=`scale(${lerp(1.07,1,e)})`}
+ if(v==='b'){ui.style.transform=`translateY(${lerp(h*.56,h*.5-330,e)}px) scale(${lerp(1,1.12,e)})`}
+ if(v==='c'){const r=lerp(h*.36,Math.hypot(h,innerWidth)*.56,e);ui.style.clipPath=`circle(${r}px at 50% 50%)`;veil.style.clipPath=ui.style.clipPath;veil.style.opacity=lerp(.5,0,e);ring.style.width=ring.style.height=2*r+16+'px';ring.style.margin=`${-r-8}px 0 0 ${-r-8}px`;ring.style.opacity=1-cl(p/.6)}}
+const fixed=q.get('p');const tick=()=>draw(fixed!==null?+fixed:cl(scrollY/H.offsetHeight));addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+</script>
+</html>

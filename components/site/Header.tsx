@@ -7,7 +7,7 @@ import { SectionLink } from "./SectionLink";
  */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-void/70 backdrop-blur-xl backdrop-saturate-150">
+    <header className="site-header sticky top-0 z-40 bg-void/70 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex h-12 max-w-[64rem] items-center justify-between px-6">
         <Link
           href="/"

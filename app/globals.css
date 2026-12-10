@@ -1302,3 +1302,358 @@ html {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   The full-window case study (frontmatter `layout: "bleed"`, app/work/[slug]).
+
+   It opens on the project's own dark screen across the whole window, with the
+   capsule, the title and one line over it, and is then a white page set
+   centred: a label, a headline and a grey line open each section, the words
+   keep a narrow column in the middle and the pictures run wider.
+
+   Unlayered on purpose: these have to win over the utilities the shared
+   components carry for the other layout.
+   --------------------------------------------------------------------------- */
+.bleed-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 36rem;
+  max-height: 62rem;
+  margin-top: -3rem; /* under the site header */
+  overflow: hidden;
+  background: #07080c;
+  color: #f5f5f7;
+  --mist: #f5f5f7;
+  --signal: #ffffff;
+  --signal-fill: #ffffff;
+  --signal-ink: #000000;
+  --pill-hover: #e9e4d8;
+}
+.bleed-hero-ui {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 30%;
+}
+/* Dark at the head and the foot, where the words and the buttons are, and
+   only lightly dimmed between them so the interface stays readable. */
+.bleed-hero-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.62) 28%, transparent 52%, transparent 68%, rgb(0 0 0 / 0.72)),
+    rgb(5 6 10 / 0.3);
+}
+.bleed-hero-top {
+  position: absolute;
+  inset: clamp(5.5rem, 12svh, 7.5rem) 0 auto;
+  padding-inline: 1.5rem;
+  text-align: center;
+}
+.bleed-hero-top h1 {
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+}
+.bleed-hero-top p {
+  margin-top: 0.875rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: -0.016em;
+  color: rgb(255 255 255 / 0.9);
+}
+/* The capsule arrives from the middle of the screen, as on every case study,
+   but comes to rest above the title in the middle, so it only travels up. */
+.bleed-hero .case-capsule {
+  --cc-size: 4.75rem;
+  --cc-x: 0px;
+  --cc-top: clamp(5.5rem, 12svh, 7.5rem);
+  margin: 0 auto 1rem;
+}
+.bleed-hero-foot {
+  position: absolute;
+  inset: auto 0 clamp(2.25rem, 7svh, 3.75rem);
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-inline: 1.5rem;
+}
+.bleed-hero-foot .pill {
+  width: 14.5rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 0.9375rem;
+}
+.bleed-hero-foot .pill.pill-quiet {
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+.bleed-hero-foot .pill.pill-quiet:hover {
+  background: rgb(255 255 255 / 0.26);
+}
+@media (max-width: 47.99rem) {
+  .bleed-hero .case-capsule {
+    --cc-size: 3.5rem;
+    --cc-scale: 3;
+  }
+  .bleed-hero-foot {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+/* Scrolling away lifts the dimming and lets the screen settle to its size. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .bleed-hero-ui > img {
+      animation: bleed-settle linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+    }
+    .bleed-hero-veil {
+      animation: bleed-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+    }
+  }
+}
+@keyframes bleed-settle {
+  from { scale: 1.06; }
+  to { scale: 1; }
+}
+@keyframes bleed-lift {
+  to { opacity: 0.62; }
+}
+
+/* The site header over that hero: no ground of its own, words in white. */
+.site-header {
+  transition: background-color 300ms;
+}
+:root[data-hero] .site-header {
+  background: transparent;
+  backdrop-filter: none;
+  --mist: #f5f5f7;
+}
+:root[data-hero] .site-header a {
+  color: #f5f5f7;
+}
+:root[data-hero] .site-header nav a:not(:hover) {
+  color: rgb(245 245 247 / 0.8);
+}
+
+/* Straight under the hero: facts, the summary, the problem, the numbers. */
+[data-layout="bleed"] .facts-line {
+  text-align: center;
+}
+.bleed-summary {
+  margin: clamp(3.5rem, 8vw, 6rem) auto 0;
+  max-width: 36rem;
+  text-align: center;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--mist-dim);
+}
+.bleed-open .brief-lead {
+  margin: 1.5rem auto 0;
+  max-width: 26ch;
+  text-align: center;
+  font-size: clamp(1.625rem, 3.6vw, 2.625rem);
+}
+.bleed-open .results {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border-top: 0;
+  padding-top: 0;
+  text-align: center;
+}
+.bleed-open .results > div {
+  align-items: center;
+}
+.bleed-open .results dd {
+  font-size: clamp(2rem, 4vw, 2.875rem);
+}
+.bleed-open .results + .meta,
+.bleed-open .meta {
+  text-align: center;
+}
+.bleed-open .brief-notes {
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  max-width: 54rem;
+}
+
+/* Sections: centred head, a narrow column of words, wider pictures. */
+[data-layout="bleed"] .ss-section {
+  padding-block: 4.25rem;
+}
+@media (min-width: 768px) {
+  [data-layout="bleed"] .ss-section {
+    padding-block: 5.25rem;
+  }
+}
+[data-layout="bleed"] .ss-section > .ss-rise {
+  text-align: center;
+}
+[data-layout="bleed"] .ss-eyebrow {
+  font-size: 0.9375rem;
+}
+[data-layout="bleed"] .ss-h {
+  margin-inline: auto;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  text-wrap: balance;
+}
+[data-layout="bleed"] .ss-lead {
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+[data-layout="bleed"] .case.case-flush > * {
+  margin-inline: auto;
+}
+[data-layout="bleed"] .case.case-flush > .case-wide {
+  max-width: 61rem;
+}
+[data-layout="bleed"] .case.case-flush > .overflow-x-auto {
+  max-width: 56rem;
+}
+[data-layout="bleed"] .case.case-flush figcaption {
+  margin-inline: auto;
+  text-align: center;
+}
+[data-layout="bleed"] .case > h3 {
+  margin-top: 4.5rem;
+  text-align: center;
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  letter-spacing: -0.03em;
+}
+[data-layout="bleed"] .case.case-flush > .case-say {
+  max-width: 24ch;
+  margin-block: 5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+[data-layout="bleed"] .case.case-flush > blockquote.case-say {
+  max-width: 28ch;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+}
+[data-layout="bleed"] blockquote.case-say + p {
+  text-align: center;
+  font-size: 0.875rem;
+}
+/* Prose and its table are stacked here, not side by side. */
+[data-layout="bleed"] .case-beside {
+  display: block;
+}
+[data-layout="bleed"] .case-beside > * + * {
+  margin-top: 3rem;
+}
+[data-layout="bleed"] .case-beside > .case > * {
+  max-width: 42rem;
+}
+[data-layout="bleed"] .case-beside-spec {
+  margin-inline: auto;
+  max-width: 54rem;
+}
+[data-layout="bleed"] .case-beside-note {
+  padding-top: 0;
+}
+/* A smaller picture is simply a narrower one, with its caption under it. */
+@media (min-width: 900px) {
+  [data-layout="bleed"] .case.case-flush > .case-figure-aside {
+    display: block;
+    max-width: 46rem;
+  }
+  [data-layout="bleed"] .case-figure-aside > figcaption {
+    margin-top: 1rem;
+    border-top: 0;
+    padding: 0;
+  }
+}
+/* No tinted block: the page is one white sheet. */
+[data-layout="bleed"] .case-paper {
+  margin-inline: 0;
+  border-radius: 0;
+  background: none;
+  --void: #ffffff;
+  --void-lift: #f5f5f7;
+}
+[data-layout="bleed"] .ss-tile {
+  border-radius: 0.75rem;
+}
+
+/* A decision beside its screen (the <Panel> of components/case/mdx). */
+.case-panel {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  border-radius: 0.75rem;
+  background: var(--void-lift);
+  padding: clamp(1.5rem, 4.5vw, 3.5rem);
+}
+.case > .case-panel + .case-panel {
+  margin-top: -2.25rem; /* 1.25rem apart, against the 3.5rem of a wide block */
+}
+.case-panel-text h3 {
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+.case-panel-body {
+  margin-top: 0.875rem;
+}
+.case-panel-body > p {
+  margin: 0;
+}
+.case-panel-text > .case-panel-body:first-child {
+  margin-top: 0;
+}
+.case-panel-media > figure {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .case-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3rem;
+  }
+  .case-panel-flip {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .case-panel-flip > .case-panel-text {
+    order: 2;
+  }
+}
+
+/* The end: the next capsule on black, as the page began. */
+[data-layout="bleed"] .next-capsule {
+  background: #000;
+  color: #f5f5f7;
+  --mist: #f5f5f7;
+  --mist-faint: #98989d;
+  --rule: #2c2c2e;
+}
+
+/* The StudySignal film has the device in the middle of the frame, where the
+   title is. It sits lower here so the title is over black. */
+.bleed-hero-low {
+  transform: translateY(27%);
+}
+@media (max-width: 767px) {
+  .bleed-hero-low {
+    transform: translateY(20%);
+  }
+}
+
+/* "Try it yourself" on a full-window page: the words centred, and the monitor
+   under them at the width of the wide pictures. */
+.try-bleed {
+  text-align: center;
+}
+.try-bleed > div > div {
+  justify-content: center;
+}
+.try-bleed > img {
+  margin-top: 2.5rem;
+  border-radius: 0.75rem;
+}
+[data-layout="bleed"] .next-capsule {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}

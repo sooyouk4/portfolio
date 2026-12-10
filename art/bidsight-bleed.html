@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bidsight, full-bleed direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#0a0a0a;--dim:#6e6e6e;--rule:#e4e4e4;--cloud:#f2f2f2;--vh:min(100vh,900px)}
+body{font:17px/1.5 Geist,system-ui;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img{display:block;width:100%}a{color:inherit;text-decoration:none}
+.w{max-width:1160px;margin:0 auto;padding:0 40px}.col{max-width:680px;margin-left:auto;margin-right:auto}
+/* hero */
+.hero{position:relative;height:var(--vh);overflow:hidden;background:#07080c;color:#fff}
+.hero .ui{position:absolute;inset:0;transform-origin:50% 30%;will-change:transform}.hero .ui img{height:100%;object-fit:cover;object-position:left top}
+.hero .veil{position:absolute;inset:0;background:#05060a;will-change:opacity}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(#000000d9 0,#00000066 24%,#00000000 44%,#00000000 66%,#000000b8 100%)}
+.nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:22px 40px;font-size:14px}.nav span+span{margin-left:24px;opacity:.7}
+.mark{display:inline-block;width:11px;height:11px;border-radius:50%;background:#e9e4d8;margin-right:9px;vertical-align:-1px}
+.hero .top{position:absolute;z-index:2;inset:118px 0 auto;text-align:center}
+.hero h1{font:500 84px/1 Geist;letter-spacing:-.045em}.hero .top p{font:400 20px/1.35 Geist;margin-top:14px;color:#ffffffe6}
+.hero .bot{position:absolute;z-index:2;inset:auto 0 60px;display:flex;gap:12px;justify-content:center}
+.btn{font:500 14px Geist;padding:12px 0;width:232px;text-align:center;border-radius:6px;background:#fff;color:#000}.btn.g{background:#ffffff26;color:#fff;backdrop-filter:blur(10px)}
+/* body */
+.facts{text-align:center;font-size:14px;color:var(--dim);padding:26px 0;border-bottom:1px solid var(--rule)}
+.open{font:500 42px/1.12 Geist;letter-spacing:-.036em;text-align:center;max-width:25ch;margin:104px auto 0;text-wrap:balance}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center;margin-top:84px}
+.nums b{display:block;font:500 46px/1 Geist;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.nums span{display:block;font-size:14px;line-height:1.4;color:var(--dim);margin:12px auto 0;max-width:24ch}
+.src{text-align:center;font-size:13px;color:var(--dim);margin-top:28px}
+section{padding-top:150px}
+.eye{text-align:center;font-size:14px;color:var(--dim)}
+h2{font:500 52px/1.06 Geist;letter-spacing:-.04em;text-align:center;max-width:17ch;margin:12px auto 0;text-wrap:balance}
+.lead{font:400 21px/1.4 Geist;letter-spacing:-.018em;color:var(--dim);text-align:center;max-width:36rem;margin:22px auto 0;text-wrap:pretty}
+.body{margin-top:44px}.body p+p{margin-top:16px}.body p{color:#2b2b2b}
+.pic{margin-top:64px}.pic>div,.pic>img{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.cap{font-size:14px;color:var(--dim);margin:14px auto 0;max-width:60ch;text-align:center;line-height:1.4}
+.film{position:relative}.film:after{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px;border-radius:50%;background:#000000a6 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z' fill='white'/></svg>") center/30px no-repeat}
+.panel{background:var(--cloud);border-radius:8px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:56px;margin-top:20px}
+.panel.flip{grid-template-columns:1.15fr 1fr}.panel.flip .txt{order:2}
+.panel h3{font:500 30px/1.14 Geist;letter-spacing:-.03em}.panel p{margin-top:14px;color:#444;font-size:16px}.panel small{display:block;font-size:14px;color:var(--dim);margin-bottom:8px}
+.panel img{border-radius:6px;box-shadow:0 0 0 1px #0000000f}
+.panel.text{grid-template-columns:1fr 1fr;align-items:start;gap:28px 48px}
+.panel.text h3{font-size:21px;letter-spacing:-.022em}.panel.text p{margin-top:8px;font-size:15.5px}
+.say{font:500 44px/1.1 Geist;letter-spacing:-.036em;text-align:center;max-width:20ch;margin:110px auto 0;text-wrap:balance}
+.quote{font:500 28px/1.22 Geist;letter-spacing:-.028em;text-align:center;max-width:26ch;margin:84px auto 0;text-wrap:balance}.quote+p{text-align:center;font-size:14px;color:var(--dim);margin-top:14px}
+h3.sub{font:500 30px/1.12 Geist;letter-spacing:-.03em;text-align:center;margin-top:104px}
+.rows{margin-top:56px;border-top:1px solid var(--rule)}.rows>div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.42}.rows span:first-child{font-weight:500}.rows span+span{color:#444}
+.tbl{margin-top:56px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.42}.tbl>div{display:grid;grid-template-columns:3fr 2.4fr 4.6fr;gap:28px;padding:14px 0;border-bottom:1px solid var(--rule)}.tbl>div:first-child{font-size:13px;color:var(--dim)}.tbl span+span{color:#444}.tbl>div:first-child span{color:var(--dim)}
+.cmp{position:relative;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px var(--rule)}.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}.cmp .after img{height:100%;object-fit:cover;object-position:left top}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0003}.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmp .t{position:absolute;top:14px;font-size:12px;font-weight:500;background:#000000b3;color:#fff;padding:5px 10px;border-radius:99px}.cmp .t.l{left:14px}.cmp .t.r{right:14px}
+.list{margin-top:36px;border-top:1px solid var(--rule)}.list li{list-style:none;padding:15px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:#444}
+.next{margin-top:170px;position:relative;height:520px;overflow:hidden;background:#07080c;color:#fff;text-align:center}
+.next img.bg{position:absolute;inset:0;height:100%;object-fit:cover;object-position:left top;opacity:.4}.next div{position:relative;padding-top:170px}
+.next p{font-size:14px;color:#ffffffb3}.next h2{color:#fff;font-size:64px;max-width:none}
+@media(max-width:800px){.hero h1{font-size:52px}.hero .top{top:96px;padding:0 20px}.hero .bot{flex-direction:column;align-items:center;bottom:36px}.w{padding:0 20px}.nav{padding:18px 20px}.open{font-size:28px;margin-top:64px}.nums{grid-template-columns:1fr 1fr;row-gap:40px}.nums b{font-size:36px}section{padding-top:96px}h2{font-size:34px}.lead{font-size:18px}.panel,.panel.flip,.panel.text{grid-template-columns:1fr;padding:28px;gap:24px}.panel.flip .txt{order:0}.say{font-size:30px}.quote{font-size:22px}.tbl>div{grid-template-columns:1fr;gap:4px}.tbl>div:first-child{display:none}.rows>div{grid-template-columns:1fr;gap:2px}.next h2{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.hero .ui{transform:none!important}}
+
+/* ---- capsule variants ---- */
+.cap-img{display:block;aspect-ratio:1;background:url(../public/machine/capsule-closed.webp) center/contain no-repeat}
+.clay{filter:url(#t-clay)}.iris{filter:url(#t-iris)}
+.hero .top .cap-img{width:76px;margin:0 auto 18px}
+[data-h="1"] .hero .top{top:96px}
+[data-h="2"] .hero .top .cap-img{display:inline-block;width:64px;margin:0 16px 0 0;vertical-align:-6px}
+[data-h="2"] .hero h1{display:inline-block}
+[data-h="3"] .hero .top .cap-img{display:none}
+[data-h="3"] .hero{overflow:visible;z-index:2}[data-h="3"] .hero .ui,[data-h="3"] .hero .veil,[data-h="3"] .hero .shade{clip-path:inset(0)}
+.seam{display:none}[data-h="3"] .seam{display:block;position:absolute;z-index:4;left:50%;bottom:-58px;width:116px;margin-left:-58px}
+[data-h="3"] .hero .bot{bottom:104px}[data-h="3"] .facts{padding-top:84px}
+:root{--acc:#a8502c}
+[data-a="1"] .eye,[data-a="1"] .nums b{color:var(--acc)}[data-a="1"] .eye{font-weight:500}
+[data-a="2"] .nums b{color:var(--acc)}[data-a="2"] .eye:after{content:"";display:block;width:28px;height:2px;background:var(--acc);margin:12px auto 0}
+[data-a="3"] .eye{color:var(--acc);font-weight:500}[data-a="3"] .panel{background:#f6efeb}[data-a="3"] .cmp .bar{background:var(--acc)}[data-a="3"] .quote{color:var(--acc)}
+.next .cap-img{display:none}
+[data-n] .next img.bg{display:none}[data-n] .next{background:#000;height:auto}
+[data-n="1"] .next div{padding:120px 0 130px}[data-n="1"] .next .cap-img{display:block;width:112px;margin:0 auto 28px}
+[data-n="2"] .next div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:36px;text-align:left;max-width:1160px;margin:0 auto;padding:96px 40px}
+[data-n="2"] .next .cap-img{display:block;width:148px}[data-n="2"] .next h2{text-align:left;margin:8px 0 0;font-size:72px}[data-n="2"] .next .go{font-size:15px;color:#ffffffb3}
+.next .go{display:none}[data-n="2"] .next .go{display:block}
+[data-n="3"] .next{background:#fff;color:var(--ink);border-top:1px solid var(--rule);margin-top:150px}[data-n="3"] .next div{padding:96px 0 110px}
+[data-n="3"] .next .cap-img{display:block;width:96px;margin:0 auto 24px}[data-n="3"] .next h2{color:var(--ink)}[data-n="3"] .next p{color:var(--dim)}
+[data-only="next"] .hero,[data-only="next"] #root>.w,[data-only="next"] section{display:none}[data-only="next"] .next{margin-top:0}
+.tag{position:fixed;left:12px;top:12px;z-index:99;font:500 13px Geist;background:#e9e4d8;color:#111;padding:5px 10px;border-radius:4px}
+</style>
+<body><svg width="0" height="0" style="position:absolute"><defs>
+<filter id="t-clay" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.814 0 0 0 0  0 0.724 0 0 0  0 0 0.686 0 0  0 0 0 1 0"/></filter>
+<filter id="t-iris" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.711 0 0 0 0  0 0.74 0 0 0  0 0 0.881 0 0  0 0 0 1 0"/></filter></defs></svg><div id="root"></div>
+<script>
+const P='../public/projects/bidsight/';const Q=new URLSearchParams(location.search);for(const k of['h','a','n','only'])if(Q.get(k))document.body.dataset[k]=Q.get(k);if(Q.get('tag'))document.body.insertAdjacentHTML('beforeend','<div class="tag">'+Q.get('tag')+'</div>');
+const sec=(eye,t,lead,inner)=>`<section><div class="w"><p class="eye">${eye}</p><h2>${t}</h2>${lead?`<p class="lead">${lead}</p>`:''}${inner}</div></section>`;
+const body=(...p)=>`<div class="body col">${p.map(x=>`<p>${x}</p>`).join('')}</div>`;
+const pic=(src,cap,film)=>`<figure class="pic"><div class="${film?'film':''}"><img src="${P+src}"></div>${cap?`<p class="cap">${cap}</p>`:''}</figure>`;
+const panel=(small,h,p,src,flip)=>`<div class="panel ${flip?'flip':''}"><div class="txt">${small?`<small>${small}</small>`:''}<h3>${h}</h3><p>${p}</p></div><img src="${P+src}"></div>`;
+const cards=r=>`<div class="panel text" style="margin-top:64px">${r.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
+document.getElementById('root').innerHTML=`
+<header class="hero"><div class="ui"><img src="${P}v3-dashboard-dark.webp"></div><div class="veil"></div><div class="shade"></div>
+<div class="nav"><b><i class="mark"></i>Sooyoung Kim</b><div><span>Work</span><span>About</span><span>Contact</span></div></div>
+<div class="top"><i class="cap-img clay"></i><h1>Bidsight</h1><p>Screening for public tenders, with the passage behind every score.</p></div>
+<div class="bot"><a class="btn">Open the live demo</a><a class="btn g">View the code</a></div><i class="cap-img clay seam"></i></header>
+<div class="w"><p class="facts">Software engineering intern, sole developer · SparkLabs · 2026 · Next.js 16, React 19, TypeScript, Tailwind CSS 4</p>
+<p class="open">Public tender portals publish far more than any one firm can read, and discard decisions made by hand are inconsistent and unrecorded.</p>
+<div class="nums"><div><b>4.85:1</b><span>worst text contrast in light mode. WCAG needs 4.5</span></div><div><b>0.0001</b><span>layout shift on the dashboard, on Slow 4G</span></div><div><b>16</b><span>page loads with no sideways overflow and no console errors</span></div><div><b>7</b><span>defects found by sweeps and worst-case data, not by eye</span></div></div>
+<p class="src">Measured on the public demo. How is under Verification.</p></div>
+${sec('The problem','Most tenders have to be discarded quickly.','Public tender portals publish far more than any one firm can read. The work is discarding the great majority that is irrelevant fast enough to leave time for the rest.',
+body('Done manually this takes hours, and the discard decisions are inconsistent and unrecorded, so nobody can tell later whether a missed opportunity was a judgement call or an oversight.','Bidsight automates the pipeline, and I built it as the sole developer during my software engineering internship at SparkLabs. The harder design problem was the second half: an automated score is only useful if the person receiving it can tell when to override it.')
++pic('v3-dashboard.webp','Everything shown is the public demo: fictional agencies, tenders and documents. It scores with deterministic rules and no model runs anywhere in it.')
++`<div class="rows col" style="max-width:860px">${[['Intake','A whole-range sweep across services tenders in the date window, then a per-keyword title search as a second pass, because the sweep can be truncated by the portal’s response limit'],['Parsing','Attached statements of work, cost breakdowns and evaluation criteria are read locally from PDF, XLSX, DOCX, HWPX and ZIP'],['Screening','6 criteria × 5 points = 30, scored against a written rubric, with the supporting quotation captured per criterion'],['Review','Grade and decision state per tender, team comments for and against, and an Excel export'],['Calibration','Past bids and their published awards are compared against the grade the rubric gave them']].map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>`)}
+${sec('The core decision','A missing attachment is not scored as zero.','On-site obligations, KPIs and staff-cost ratios only ever appear in the attachments, and attachments are not always readable.',
+body('The tempting shortcut is to score an unreadable criterion as zero or as a default mid value. Both are wrong in the same way: they convert “we don’t know” into a number that looks like knowledge.','Instead an unevidenced criterion is left unscored and dropped from the denominator. That is why the maximum is not always 30: a tender whose documents answered every criterion is graded out of 30, and one with an unreadable attachment is graded out of less. The denominator carries the confidence that the score alone cannot.')
++pic('film-rationale-poster.webp','The screen the whole product exists for. Every criterion score states its basis, and where that basis is a document, the sentence is quoted.',1))}
+${sec('Two more decisions','Staff decide what gets reviewed and what a score means.','Each of these keeps a setting from doing two incompatible jobs, or keeps a number from claiming more than it knows.',
+`<div style="margin-top:64px"></div>`
++panel('','Two tiers of keyword.','Core keywords are always reviewed. Broad ones only guarantee collection, and whether the tender is in scope is left to the screener. The net stays wide without the review list becoming noise.','v3-keywords.webp')
++panel('','The rubric is a document, not code.','The scoring standard lives in versioned Markdown that the engine reads on every run. Changing what a 5 means for contract value is a document edit: no code change, no deploy.','clip-rubric-poster.webp',1)
++panel('','Six results are too few.','The calibration screen compares the rubric’s grades against real outcomes, and when the sample is too small it refuses to draw a conclusion and says so on the screen.','v3-calibration.webp')
++`<p class="quote">Treating a word like “global” as core once filled the review list with school trips and tax filings.</p><p>That line is recorded in the interface itself, as the reason for the two tiers.</p>`)}
+${sec('The design pass','There was no bright element anywhere on the screen.','An earlier pass had already removed the emoji labels and gradients. What was left had no emphasis at all.',
+body('With nowhere for richness to go, colour had leaked into the chrome. Thirty-six tinted chips: six criteria per card, each a different hue. Five stat figures in five colours. None of it carried meaning, and the question the product exists to answer was nowhere on the screen.')
++`<p class="say">Are the tenders that score well the ones about to close?</p>`
++body('So the pass was not about removal. It was about giving the colour one place to live and making everything else quiet enough that it reads.')
++`<h3 class="sub">One chart</h3>`
++body('A work queue carries two facts per row that nothing else in the product has: how good it is and when it shuts. The rail puts them on one axis. Position is the closing date, height is the score, and the accent is painted only on what you would actually bid on: 70% or better.')
++pic('v3-rail.webp','What the rail says without reading a single row: three strong tenders at 12, 16 and 21 days, and nothing good shuts this week.')
++pic('clip-filter-poster.webp','Each count is also a filter. Pressing one narrows the list and the rail together.',1)
++`<figure class="pic"><div class="cmp"><img src="${P}dashboard.webp"><div class="after"><img src="${P}v3-dashboard.webp"></div><div class="bar"></div><span class="t l">Before</span><span class="t r">After</span><input type="range" min="0" max="100" value="50" aria-label="Before and after" oninput="this.parentNode.style.setProperty('--x',this.value+'%')"></div><p class="cap">Drag to compare. Before, each card carried six tinted chips. After, the tenders are rows on one surface.</p></figure>`)}
+${sec('Four decisions','Colour has one job, and so does red.','Each of these removed a thing that looked like it meant something and did not.',
+cards([['The font comment that was not in the way.','A comment said the project deliberately used no web font. The real reason was narrower: next/font/google downloads at build time. Self-hosting does not, so the fonts went in and the comment was rewritten to record the actual constraint.'],['Red stopped meaning a low score.','Red now means errors and deletion, nothing else. The bottom of the score ramp moved to burnt orange, and 24 call sites were re-routed by hand, each classified as error, deletion, outcome or status.'],['Status stopped looking clickable.','Labels became three kinds with one look each: signal, attribute and status. Status lost its border and tint, because a status that looks like a button invites a click that does nothing.'],['Eleven boxes to say here is a list.','Each tender was a bordered card with a gap, and the gaps added more height than the content did. Lists are now rows on one surface with hairlines between them.']]))}
+${sec('Verification','Seven defects, none visible in a normal state.','Each was found by a sweep or a worst-case run, not by looking at the screen. Two of them were introduced by this pass.',
+`<div class="tbl">${[['Defect','How it was found','Cause'],['Document stretched to 860px at a 375px viewport','Overflow sweep at 390px','A screen-reader table added that session. A table box sizes to its content whatever width it is given, so it needed a clipped wrapper'],['1px black ring around every filter cell','Pixel-sampling the screenshot, then reading computed styles','inset-ring was used as a hook name. It is a real Tailwind 4 utility'],['Horizontal scrollbar at 1,000 rows','Worst-case data run','966 tenders landed in the window and the chart could only draw 140 of them. Capped at five marks per date'],['A tender with no title lost its heading line','Missing-fields run','No fallback'],['$1000M','A 999,999,999 budget','The money formatter stopped at millions'],['Criterion headers cut by 3 to 5px','Long-value run','Columns too narrow'],['A long value cut short in a dropdown','Long-value run','A native select truncates without an ellipsis']].map(r=>`<div>${r.map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div>`
++body('The first two came from the same mistake: assuming a name does what it sounds like it does.')
++`<h3 class="sub">Measured, not asserted</h3><div class="nums" style="grid-template-columns:repeat(3,1fr);margin-top:56px"><div><b>4.85:1</b><span>worst text contrast in light mode, 6.33 in dark. WCAG needs 4.5</span></div><div><b>0.0001</b><span>layout shift on the dashboard, Slow 4G, cache disabled. 0 elsewhere</span></div><div><b>16</b><span>loads, four pages at 390px and 1440px, light and dark, with no overflow and no console errors</span></div></div>`
++body('An earlier pass had set the faint text step by eye at #6b7484. Measuring it showed 4.28:1, which fails. It is #646c7b now. Nothing about the screen looked wrong before the measurement.'))}
+${sec('What I learned','Missing evidence is shown as missing.','The variable denominator, the two keyword tiers, the refusal to calibrate on six results and the basis stated beside every score are four versions of one idea.',
+`<p class="say">The score is a claim, and a claim has to show its grounds before anyone should act on it.</p><h3 class="sub">What is still open</h3><ul class="list col" style="max-width:860px"><li>The rail stops at 28 days and five marks per date. Right for a work queue, wrong for anyone planning further out.</li><li>Dark mode follows the system with no in-app override.</li><li>The column choice lives in localStorage: per browser, not per person.</li><li>State is in memory. On serverless hosting each instance has its own copy, so a decision can appear to reset.</li></ul>`)}
+<a class="next" style="display:block"><img class="bg" src="../public/projects/mentor-matching-console/v3-why.webp"><div><i class="cap-img iris"></i><span><p>Next capsule</p><h2>Mentor Matching Console</h2></span><span class="go">Read the case study</span></div></a>`;
+const H=document.querySelector('.hero'),ui=H.querySelector('.ui'),veil=H.querySelector('.veil');
+const fixed=new URLSearchParams(location.search).get('p');
+const tick=()=>{const p=fixed!==null?+fixed:Math.max(0,Math.min(1,scrollY/(H.offsetHeight*.6))),e=1-Math.pow(1-p,3);veil.style.opacity=.42-.2*e;ui.style.transform=`scale(${1.06-.06*e})`};
+addEventListener('scroll',tick,{passive:true});tick();
+</script></html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>One page, twelve directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:wght@400;500;600&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{-webkit-font-smoothing:antialiased;font:16px/1.5 "Geist",system-ui}
+img{display:block;width:100%}
+.w{max-width:1080px;margin:0 auto;padding:0 28px}
+.nav{display:flex;justify-content:space-between;padding:20px 0;font-size:14px}.nav span+span{margin-left:22px;opacity:.6}
+.dot{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7cfc4,#b98b78 70%,#8b6252)}
+.name{position:fixed;right:16px;top:12px;font:500 12px "Geist Mono";padding:4px 8px;border-radius:6px;background:#0008;color:#fff;z-index:9}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:40px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.btn{display:inline-block;font-size:14px;font-weight:500;padding:10px 18px}
+
+/* 1 Apple (now) */
+.apple{background:#fff;color:#1d1d1f;letter-spacing:-.012em;font-size:17px}
+.apple h1{font:500 54px/1.04 Geist;letter-spacing:-.035em;margin-top:20px}.apple .tag{font:500 25px/1.14 Geist;letter-spacing:-.03em;margin-top:10px}.apple .tag i{font-style:normal;color:#a8502c}
+.apple .dim{color:#6e6e73}.apple .btn{border-radius:99px;background:#1d1d1f;color:#fff}.apple .btn.g{background:none;color:#1d1d1f;box-shadow:inset 0 0 0 1px #d2d2d7}
+.apple .shot{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #d2d2d7}.apple .lab{color:#a8502c;font:500 13px Geist}
+.apple .lead{font:500 36px/1.14 Geist;letter-spacing:-.035em;max-width:880px;margin-top:8px}.apple .rule{border-top:1px solid #d2d2d7;padding-top:16px}
+.apple .num{font:500 38px/1.05 Geist;letter-spacing:-.035em;color:#a8502c}.apple h2{font:500 44px/1.07 Geist;letter-spacing:-.035em;max-width:18ch;margin-top:8px}
+
+/* 2 Retool: charcoal and ivory, hairline cells */
+.retool{background:#151515;color:#e9e4d8;font-weight:300;letter-spacing:.008em}
+.retool h1{font:300 64px/1.02 Geist;letter-spacing:-.03em;margin-top:22px}.retool .tag{font:300 26px/1.16 Geist;letter-spacing:-.02em;margin-top:12px}
+.retool .dim{color:#b6b3a8}.retool .btn{border-radius:99px;background:#e9e4d8;color:#151515}.retool .btn.g{background:none;color:#e9e4d8;box-shadow:inset 0 0 0 1px #3f3f3d}
+.retool .shot{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #2e2f2d}.retool .lab{font:400 12px "Geist Mono";letter-spacing:.04em;color:#b6b3a8}
+.retool .lead{font:300 42px/1.12 Geist;letter-spacing:-.03em;max-width:900px;margin-top:10px}.retool .rule{border-top:1px solid #2e2f2d;padding-top:16px}
+.retool .cells{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #2e2f2d}.retool .cells>div{padding:32px 26px;border-left:1px solid #2e2f2d}.retool .cells>div:first-child{border:0}
+.retool .num{font:300 44px/1 Geist;letter-spacing:-.03em}.retool h2{font:300 52px/1.05 Geist;letter-spacing:-.03em;max-width:18ch;margin-top:10px}
+
+/* 3 Anthropic: ivory paper, sans lead-in running into serif */
+.anth{background:#faf9f5;color:#141413}
+.anth .col{max-width:760px;margin:0 auto}.anth .pill{display:inline-block;font-size:13px;padding:5px 12px;border-radius:99px;background:#e8e6dc}
+.anth h1{font:500 30px/1.2 Geist;letter-spacing:-.02em}
+.anth .run{font:400 44px/1.16 "Newsreader",serif;letter-spacing:-.015em;margin-top:28px}.anth .run b{font:600 40px/1.16 Geist;letter-spacing:-.03em}
+.anth .dim{color:#5e5d59}.anth .btn{border-radius:10px;background:#141413;color:#faf9f5}.anth .btn.g{background:#e8e6dc;color:#141413}
+.anth .shot{border-radius:14px;overflow:hidden;background:#f5f4ed;padding:28px 28px 0;margin-top:44px}.anth .shot img{border-radius:8px 8px 0 0}
+.anth .row{display:grid;grid-template-columns:1fr 150px;gap:24px;padding:18px 0;border-top:1px solid #dedcd1;align-items:baseline}.anth .row b{font:400 30px "Newsreader",serif;text-align:right}
+.anth h2{font:400 40px/1.14 "Newsreader",serif;letter-spacing:-.015em;margin-top:8px}.anth .body{font:400 19px/1.55 "Newsreader",serif}.anth .lab{font:500 13px Geist;color:#87867f}
+
+/* 4 Stripe: gradient mesh, thin navy type, indigo */
+.stripe{background:#fff;color:#0d253d}
+.stripe .mesh{position:absolute;inset:0 0 auto 0;height:620px;background:radial-gradient(60% 90% at 12% 0%,#f5e9d4 0,transparent 60%),radial-gradient(50% 80% at 45% 10%,#ffb38a 0,transparent 55%),radial-gradient(55% 90% at 75% 0%,#b9b9f9 0,transparent 60%),radial-gradient(45% 80% at 100% 20%,#533afd 0,transparent 60%),radial-gradient(40% 60% at 60% 40%,#e64468 0,transparent 60%);transform:skewY(-6deg);transform-origin:0 0;opacity:.9}
+.stripe h1{font:300 72px/1.02 Inter;letter-spacing:-.045em;margin-top:70px}.stripe .tag{font:300 24px/1.3 Inter;letter-spacing:-.02em;margin-top:18px;max-width:30ch;color:#273951}
+.stripe .dim{color:#64748d}.stripe .btn{border-radius:99px;background:#533afd;color:#fff;padding:8px 16px}.stripe .btn.g{background:none;color:#533afd}
+.stripe .shot{border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -12px rgba(50,50,93,.25),0 18px 36px -18px rgba(0,0,0,.3)}
+.stripe .card{background:#fff;border-radius:10px;padding:22px;box-shadow:0 2px 5px rgba(50,50,93,.1),0 1px 1px rgba(0,0,0,.07)}.stripe .num{font:300 34px Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#533afd}
+.stripe .lead{font:300 38px/1.18 Inter;letter-spacing:-.035em;max-width:860px}.stripe .lab{font:600 13px Inter;color:#533afd}
+.stripe .cream{background:#f5e9d4;border-radius:16px;padding:56px}.stripe h2{font:300 44px/1.1 Inter;letter-spacing:-.04em;max-width:18ch}
+
+/* 5 Figma: black and white with pastel colour blocks */
+.figma{background:#fff;color:#000}
+.figma h1{font:400 112px/.96 Geist;letter-spacing:-.05em}.figma .tag{font:400 28px/1.2 Geist;letter-spacing:-.02em;max-width:24ch}
+.figma .mono{font:500 12px "Geist Mono";text-transform:uppercase;letter-spacing:.06em}.figma .btn{border-radius:99px;background:#000;color:#fff;padding:12px 22px}.figma .btn.g{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000}
+.figma .block{padding:72px 0}.figma .lime{background:#dceeb1}.figma .lilac{background:#c5b0f4}.figma .cream{background:#f4ecd6}
+.figma .lead{font:400 56px/1.05 Geist;letter-spacing:-.04em;max-width:18ch;margin-top:16px}.figma .shot{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #0002}
+.figma .num{font:400 64px/1 Geist;letter-spacing:-.05em}.figma h2{font:400 56px/1.03 Geist;letter-spacing:-.04em;max-width:16ch;margin-top:14px}
+
+/* 6 Wired: a magazine page */
+.wired{background:#fff;color:#000;font-family:"Source Serif 4",serif}
+.wired .mast{background:#000;color:#fff;text-align:center;font:700 22px "Playfair Display";letter-spacing:.3em;padding:12px}
+.wired .kick{font:500 12px Geist;text-transform:uppercase;letter-spacing:.12em;text-align:center}
+.wired h1{font:500 92px/.98 "Playfair Display",serif;letter-spacing:-.025em;text-align:center;max-width:14ch;margin:14px auto 0}
+.wired .dek{font:400 23px/1.4 "Source Serif 4",serif;text-align:center;max-width:44ch;margin:22px auto 0;color:#333}
+.wired .by{font:500 12px Geist;text-transform:uppercase;letter-spacing:.1em;text-align:center;margin-top:22px;color:#757575}
+.wired .cols{display:grid;grid-template-columns:1fr 1fr 300px;gap:32px;margin-top:40px;border-top:1px solid #000;padding-top:24px;font-size:17px;line-height:1.55}
+.wired .cols p:first-child:first-letter{font:500 76px/.8 "Playfair Display";float:left;padding:6px 8px 0 0}
+.wired .side{border-left:1px solid #e0e0e0;padding-left:24px;font-family:Geist}.wired .side h3{font:600 12px Geist;text-transform:uppercase;letter-spacing:.1em;border-bottom:2px solid #000;padding-bottom:8px}
+.wired .side div{padding:14px 0;border-bottom:1px solid #e0e0e0;font-size:13px;color:#555}.wired .side b{display:block;font:500 40px/1 "Playfair Display";color:#000}
+.wired h2{font:500 52px/1.02 "Playfair Display";letter-spacing:-.02em;max-width:18ch}.wired .btn{background:#000;color:#fff;font-family:Geist}
+
+/* 7 Palantir: a declaration in grey, numbered indices */
+.pal{background:#fff;color:#1e2124;font-family:Inter}
+.pal .idx{font:400 12px "JetBrains Mono";letter-spacing:.04em;color:#767676}.pal .idx b{color:#2b5945;font-weight:400}
+.pal h1{font:300 128px/.94 Inter;letter-spacing:-.055em;color:#aaa;margin-top:36px}.pal h1 span{color:#1e2124}
+.pal .tag{font:400 20px/1.4 Inter;max-width:36ch}.pal .dim{color:#767676}
+.pal .btn{border-radius:4px;background:#1e2124;color:#fff}.pal .btn.g{background:none;color:#1e2124;box-shadow:inset 0 0 0 1px #aaa}
+.pal .band{background:#f7f7f7}.pal .ink{background:#1e2124;color:#fff}.pal .num{font:300 72px/1 Inter;letter-spacing:-.05em}
+.pal .lead{font:300 52px/1.06 Inter;letter-spacing:-.04em;max-width:20ch}.pal .shot{border:1px solid #aaa}
+.pal .line{border-top:1px solid #aaa;padding-top:14px}
+
+/* 8 PlanetScale: a plain-text manual */
+.ps{background:#fafafa;color:#414141;font:16px/1.5 "JetBrains Mono",monospace}
+.ps .w{max-width:900px}.ps a{color:#0b6ec5}.ps h1,.ps h2{font:inherit;color:#000;text-decoration:underline;text-underline-offset:4px}
+.ps .strip{background:#ffe66b;color:#000;padding:6px 28px;font-size:14px}.ps .box{border:1px solid #414141;padding:16px 18px}.ps .boxes{display:grid;grid-template-columns:repeat(4,1fr)}.ps .boxes .box+.box{border-left:0}
+.ps .btn{background:#f35815;color:#fff;padding:6px 14px;font:inherit}.ps .dots{border-top:2px dotted #c1c1c1;margin:36px 0}.ps pre{font:inherit;line-height:1.3;color:#000}
+.ps .shot{border:1px solid #414141;padding:6px;background:#fff}
+
+/* 9 Suno: near-black, ivory serif, grainy aura */
+.suno{background:#101012;color:#f7f4ef}
+.suno .aura{position:absolute;inset:-80px 0 auto 0;height:760px;background:radial-gradient(40% 55% at 30% 35%,#e66121 0,transparent 70%),radial-gradient(38% 55% at 62% 30%,#e64468 0,transparent 70%),radial-gradient(30% 45% at 48% 60%,#d9a441 0,transparent 70%);filter:blur(40px);opacity:.75}
+.suno .grain{position:absolute;inset:0;height:760px;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.suno h1{font:400 120px/.95 "Instrument Serif",serif;letter-spacing:-.03em;text-align:center}.suno h1 i{font-style:italic}
+.suno .tag{font:400 22px/1.4 Geist;text-align:center;max-width:34ch;margin:18px auto 0;color:#d9d5cc}
+.suno .btn{border-radius:99px;background:#f7f4ef;color:#101012;padding:12px 24px}.suno .btn.g{background:#252529;color:#f7f4ef}
+.suno .shot{border-radius:20px;overflow:hidden;box-shadow:0 40px 120px -20px #000}.suno .dim{color:#9c988f}
+.suno .lead{font:400 60px/1.04 "Instrument Serif",serif;letter-spacing:-.02em;max-width:22ch}.suno .num{font:400 64px/1 "Instrument Serif",serif}
+.suno .tile{background:#19191b;border-radius:20px;padding:26px}.suno h2{font:400 60px/1.02 "Instrument Serif",serif;letter-spacing:-.02em;max-width:16ch}
+
+/* 10 Clay: cream with saturated bento cards */
+.clay{background:#fffaf0;color:#0a0a0a;font-family:"DM Sans"}
+.clay h1{font:600 76px/1 "DM Sans";letter-spacing:-.045em}.clay .tag{font:500 24px/1.25 "DM Sans";letter-spacing:-.02em;color:#3a3a3a;max-width:28ch}
+.clay .btn{border-radius:12px;background:#0a0a0a;color:#fff}.clay .btn.g{background:#ebe6d6;color:#0a0a0a}
+.clay .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.clay .c{border-radius:24px;padding:30px;overflow:hidden}
+.clay .pink{background:#ff7eb6}.clay .teal{background:#0f5a5a;color:#fff}.clay .lav{background:#c9b8ff}.clay .peach{background:#ffc9a3}.clay .och{background:#e9b949}.clay .crm{background:#f5f0e0}
+.clay .lab{font:600 13px "DM Sans";opacity:.7}.clay .big{font:600 34px/1.1 "DM Sans";letter-spacing:-.03em;margin-top:10px}.clay .num{font:600 56px/1 "DM Sans";letter-spacing:-.04em}
+.clay .c img{border-radius:12px;margin-top:20px;box-shadow:0 10px 30px #0003}
+
+/* 11 Full-bleed (Tesla, OpenAI): the picture is the page */
+.bleed{background:#fff;color:#000}
+.bleed .hero{position:relative;height:900px;overflow:hidden;background:#0b0d12}.bleed .hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:left top;opacity:.55}
+.bleed .hero .veil{position:absolute;inset:0;background:linear-gradient(#000a 0,#0000 38%,#0000 60%,#000c 100%)}
+.bleed .hero .top{position:absolute;inset:110px 0 auto;text-align:center;color:#fff}.bleed h1{font:500 76px/1 Geist;letter-spacing:-.04em}
+.bleed .hero .tag{font:400 20px Geist;margin-top:12px;opacity:.9}.bleed .hero .bot{position:absolute;inset:auto 0 56px;text-align:center}
+.bleed .btn{border-radius:6px;background:#fff;color:#000;padding:12px 56px}.bleed .btn.g{background:#fff3;color:#fff;backdrop-filter:blur(8px)}
+.bleed .lead{font:500 40px/1.12 Geist;letter-spacing:-.035em;max-width:22ch;margin:0 auto;text-align:center}
+.bleed .num{font:500 44px/1 Geist;letter-spacing:-.04em}.bleed .g4{text-align:center}.bleed .dim{color:#707070}.bleed .cloud{background:#f1f1f1;border-radius:8px}
+
+/* 12 Wise, PayPal: colossal type, one loud colour */
+.wise{background:#e8ebe6;color:#0e0f0c;font-family:Inter}
+.wise h1{font:900 168px/.86 Archivo;letter-spacing:-.045em;text-transform:uppercase;color:#163300}
+.wise .tag{font:600 26px/1.2 Inter;letter-spacing:-.02em;max-width:26ch}.wise .dim{color:#454745}
+.wise .btn{border-radius:99px;background:#9fe870;color:#163300;font-weight:600;padding:14px 26px}.wise .btn.g{background:#163300;color:#9fe870}
+.wise .card{background:#fff;border-radius:24px;padding:32px}.wise .lime{background:#9fe870;color:#163300}.wise .deep{background:#163300;color:#9fe870}
+.wise .lead{font:900 64px/.95 Archivo;letter-spacing:-.035em;text-transform:uppercase}.wise .num{font:900 72px/.9 Archivo;letter-spacing:-.04em}
+.wise .shot{border-radius:24px;overflow:hidden}.wise h2{font:900 72px/.92 Archivo;letter-spacing:-.04em;text-transform:uppercase;max-width:14ch}
+</style>
+<body>
+<div class="name" id="name"></div><div id="root"></div>
+<script>
+const P='../public/projects/bidsight/', L=P+'v3-dashboard.webp', D=P+'v3-dashboard-dark.webp', R=P+'v3-rationale.webp';
+const sum='Bidsight helps staff decide which public tenders to pursue. Each score links back to the passage that supports it.';
+const facts='Software engineering intern, sole developer · SparkLabs · 2026 · Next.js 16, React 19, TypeScript, Tailwind CSS 4';
+const prob='Public tender portals publish far more than any one firm can read, and discard decisions made by hand are inconsistent and unrecorded.';
+const did='Built the pipeline as the sole developer: collect, parse, score, route to review. Then put the public demo through a design pass that gave colour one place to live.';
+const end='A public demo on fictional data, scored by deterministic rules. Its state is held in memory.';
+const res=[['4.85:1','worst text contrast in light mode. WCAG needs 4.5'],['0.0001','layout shift on the dashboard, on Slow 4G'],['16','page loads with no sideways overflow and no console errors'],['7','defects found by sweeps and worst-case data, not by eye']];
+const h2='A missing attachment is not scored as zero.', deck='On-site obligations, KPIs and staff-cost ratios only ever appear in the attachments, and attachments are not always readable.';
+const p1='The tempting shortcut is to score an unreadable criterion as zero or as a default mid value. Both are wrong in the same way: they convert "we don\'t know" into a number that looks like knowledge.';
+const p2='Instead an unevidenced criterion is left unscored and dropped from the denominator. That is why the maximum is not always 30.';
+const nav='<div class="nav"><b>Sooyoung Kim</b><div><span>Work</span><span>About</span><span>Contact</span></div></div>';
+const btns='<p style="margin-top:22px;display:flex;gap:10px"><span class="btn">Open the live demo</span><span class="btn g">View the code</span></p>';
+const std=(c,dark,cells)=>`<div class="${c}" style="min-height:100vh;padding-bottom:90px"><div class="w">${nav}
+<div class="g2" style="align-items:center;padding:52px 0 40px;grid-template-columns:1fr 1.25fr"><div><div class="dot"></div><h1>Bidsight</h1><p class="tag">Screening for public tenders, <i>with the passage behind every score.</i></p><p class="dim" style="margin-top:14px;max-width:26rem">${sum}</p>${btns}</div><div class="shot"><img src="${dark?D:L}"></div></div>
+<p class="rule dim" style="font-size:14px">${facts}</p><p class="lab" style="margin-top:26px">The problem</p><p class="lead">${prob}</p>
+<div class="g2" style="margin-top:40px"><div class="rule"><p class="dim" style="font-size:14px">What I did</p><p style="margin-top:8px">${did}</p></div><div class="rule"><p class="dim" style="font-size:14px">Where it ended up</p><p style="margin-top:8px">${end}</p></div></div>
+<div class="${cells?'cells':'g4 rule'}" style="margin-top:48px">${res.map(r=>`<div><p class="num">${r[0]}</p><p class="dim" style="font-size:13.5px;margin-top:8px;line-height:1.4">${r[1]}</p></div>`).join('')}</div>
+<p class="lab" style="margin-top:96px">The core decision</p><h2>${h2}</h2><p class="dim" style="font-size:20px;line-height:1.35;margin-top:16px;max-width:34rem">${deck}</p>
+<div class="g2" style="margin-top:44px;grid-template-columns:1fr 1.3fr"><div class="dim"><p>${p1}</p><p style="margin-top:16px">${p2}</p></div><div class="shot"><img src="${R}"></div></div></div></div>`;
+const T={
+apple:['1. Apple (now)',()=>std('apple',0,0)],
+retool:['2. Retool: charcoal and ivory',()=>std('retool',1,1)],
+anthropic:['3. Anthropic: ivory paper, serif',()=>`<div class="anth" style="min-height:100vh;padding-bottom:90px"><div class="w">${nav}<div class="col" style="padding-top:64px">
+<p><span class="pill">Case study</span> <span class="pill">SparkLabs, 2026</span></p><div style="display:flex;gap:14px;align-items:center;margin-top:26px"><div class="dot" style="width:40px;height:40px"></div><h1>Bidsight</h1></div>
+<p class="run"><b>Public tender portals publish far more than any one firm can read,</b> and discard decisions made by hand are inconsistent and unrecorded.</p>
+<p class="dim" style="margin-top:20px;font-size:17px">${sum}</p>${btns}</div>
+<div class="shot"><img src="${L}"></div>
+<div class="col" style="margin-top:56px"><p class="lab">Measured on the public demo</p><div style="margin-top:10px;border-bottom:1px solid #dedcd1">${res.map(r=>`<div class="row"><span class="dim">${r[1]}</span><b>${r[0]}</b></div>`).join('')}</div>
+<p class="lab" style="margin-top:84px">The core decision</p><h2>${h2}</h2><p class="body" style="margin-top:22px">${p1}</p><p class="body" style="margin-top:16px">${p2}</p></div></div></div>`],
+stripe:['4. Stripe: gradient mesh, thin type',()=>`<div class="stripe" style="position:relative;min-height:100vh;padding-bottom:90px;overflow:hidden"><div class="mesh"></div><div class="w" style="position:relative">${nav}
+<div class="g2" style="grid-template-columns:1fr 1.15fr;align-items:end;gap:48px"><div style="padding-bottom:40px"><h1>Bidsight</h1><p class="tag">Screening for public tenders, with the passage behind every score.</p>${btns}</div><div class="shot" style="margin-top:90px;transform:translateX(60px)"><img src="${D}"></div></div>
+<div class="g4" style="margin-top:56px;gap:16px">${res.map(r=>`<div class="card"><p class="num">${r[0]}</p><p class="dim" style="font-size:13.5px;margin-top:8px;line-height:1.4">${r[1]}</p></div>`).join('')}</div>
+<p class="lab" style="margin-top:84px">The problem</p><p class="lead" style="margin-top:10px">${prob}</p>
+<div class="g2" style="margin-top:36px"><p class="dim">${did}</p><p class="dim">${end}</p></div>
+<div class="cream g2" style="margin-top:84px;align-items:center"><div><p class="lab" style="color:#0d253d">The core decision</p><h2 style="margin-top:10px">${h2}</h2><p style="margin-top:18px;color:#273951">${p2}</p></div><div class="shot"><img src="${R}"></div></div></div></div>`],
+figma:['5. Figma: colour blocks',()=>`<div class="figma" style="min-height:100vh"><div class="w">${nav}<div style="padding:70px 0 60px"><p class="mono">Case study / SparkLabs / 2026</p><h1 style="margin-top:18px">Bidsight</h1>
+<div class="g2" style="margin-top:28px;align-items:end"><p class="tag">Screening for public tenders, with the passage behind every score.</p><p style="display:flex;gap:10px;justify-content:flex-end"><span class="btn">Open the live demo</span><span class="btn g">View the code</span></p></div></div></div>
+<div class="block lime"><div class="w g2" style="grid-template-columns:1fr 1.2fr;align-items:center"><div><p class="mono">The problem</p><p class="lead">Far more tenders than any one firm can read.</p><p style="margin-top:20px;max-width:30ch">${prob}</p></div><div class="shot"><img src="${L}"></div></div></div>
+<div class="block lilac"><div class="w"><p class="mono">Measured</p><div class="g4" style="margin-top:24px">${res.map(r=>`<div><p class="num">${r[0]}</p><p style="font-size:14px;margin-top:10px;line-height:1.4">${r[1]}</p></div>`).join('')}</div></div></div>
+<div class="block cream"><div class="w g2" style="align-items:center"><div class="shot"><img src="${R}"></div><div><p class="mono">The core decision</p><h2>${h2}</h2><p style="margin-top:18px">${p2}</p></div></div></div></div>`],
+wired:['6. Wired: a magazine page',()=>`<div class="wired" style="min-height:100vh;padding-bottom:90px"><div class="mast">SOOYOUNG KIM</div><div class="w"><p class="kick" style="margin-top:44px">Case study · SparkLabs · 2026</p>
+<h1>A missing attachment is not a zero</h1><p class="dek">${sum}</p><p class="by">Bidsight · Software engineering intern, sole developer</p>
+<div style="margin-top:36px"><img src="${L}" style="border:1px solid #e0e0e0"></div><p style="font:400 12px Geist;color:#757575;margin-top:8px">The dashboard: a chart of score against closing date above the list of screened tenders.</p>
+<div class="cols"><div><p>${prob}</p><p style="margin-top:14px">${did}</p></div><div><p>${p1}</p><p style="margin-top:14px">${p2}</p></div>
+<div class="side"><h3>By the numbers</h3>${res.map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join('')}<p style="margin-top:18px"><span class="btn">Open the live demo</span></p></div></div></div></div>`],
+palantir:['7. Palantir: a declaration, numbered',()=>`<div class="pal" style="min-height:100vh"><div class="w">${nav}<p class="idx" style="margin-top:40px"><b>●</b> CASE STUDY &nbsp; /0.0 &nbsp; BIDSIGHT</p>
+<h1>A missing attachment <span>is not scored as zero.</span></h1>
+<div class="g2" style="margin:44px 0 64px;grid-template-columns:1fr 1fr"><p class="tag">${sum}</p><p style="display:flex;gap:10px;justify-content:flex-end;align-items:end"><span class="btn">Open the live demo</span><span class="btn g">View the code</span></p></div></div>
+<div class="band" style="padding:64px 0"><div class="w g2" style="grid-template-columns:240px 1fr"><p class="idx">/0.1 &nbsp; THE PROBLEM</p><div><p class="lead">${prob}</p><div class="shot" style="margin-top:40px"><img src="${L}"></div></div></div></div>
+<div class="ink" style="padding:64px 0"><div class="w g2" style="grid-template-columns:240px 1fr"><p class="idx" style="color:#aaa">/0.2 &nbsp; MEASURED</p><div class="g4">${res.map(r=>`<div class="line" style="border-color:#555"><p class="num">${r[0]}</p><p style="font-size:13px;margin-top:12px;color:#aaa;line-height:1.4">${r[1]}</p></div>`).join('')}</div></div></div>
+<div style="padding:64px 0"><div class="w g2" style="grid-template-columns:240px 1fr"><p class="idx">/0.3 &nbsp; THE CORE DECISION</p><div class="g2"><p>${p1}</p><p>${p2}</p></div></div></div></div>`],
+planetscale:['8. PlanetScale: a plain-text manual',()=>`<div class="ps" style="min-height:100vh;padding-bottom:90px"><div class="strip">* Public demo. Every tender, agency and person is fictional.</div><div class="w"><p style="padding:22px 0">Sooyoung Kim | <a>Work</a> | <a>About</a> | <a>Contact</a></p>
+<h1 style="margin-top:20px">Bidsight</h1><p style="margin-top:14px">${sum}</p><p style="margin-top:14px">${facts}</p><p style="margin-top:20px"><span class="btn">Open the live demo</span> &nbsp;<a>View the code</a></p>
+<div class="dots"></div><h2>The problem</h2><p style="margin-top:14px">${prob}</p>
+<pre style="margin-top:26px">  collect ──▶ parse ──▶ score ──▶ review
+                          │
+                          └── unreadable attachment ──▶ left unscored,
+                                                        dropped from the denominator</pre>
+<div class="dots"></div><h2>Measured</h2><div class="boxes" style="margin-top:16px">${res.map(r=>`<div class="box"><b style="color:#000">${r[0]}</b><br><span style="font-size:13px">${r[1]}</span></div>`).join('')}</div>
+<div class="dots"></div><h2>${h2}</h2><p style="margin-top:14px">${p1}</p><p style="margin-top:14px">${p2}</p><div class="shot" style="margin-top:24px"><img src="${R}"></div></div></div>`],
+suno:['9. Suno: black, ivory serif, grainy aura',()=>`<div class="suno" style="position:relative;min-height:100vh;padding-bottom:90px;overflow:hidden"><div class="aura"></div><div class="grain"></div><div class="w" style="position:relative">${nav}
+<div style="padding:84px 0 0"><h1>Bid<i>sight</i></h1><p class="tag">Screening for public tenders, with the passage behind every score.</p><p style="margin-top:28px;display:flex;gap:10px;justify-content:center"><span class="btn">Open the live demo</span><span class="btn g">View the code</span></p></div>
+<div class="shot" style="margin-top:64px"><img src="${D}"></div>
+<div class="g2" style="margin-top:96px;grid-template-columns:1.4fr 1fr;align-items:end"><p class="lead">Far more tenders than any one firm can read.</p><p class="dim">${prob}</p></div>
+<div class="g4" style="margin-top:56px;gap:14px">${res.map(r=>`<div class="tile"><p class="num">${r[0]}</p><p class="dim" style="font-size:13.5px;margin-top:10px;line-height:1.4">${r[1]}</p></div>`).join('')}</div>
+<div class="g2" style="margin-top:96px;align-items:center"><div><h2>${h2}</h2><p class="dim" style="margin-top:20px">${p2}</p></div><div class="shot"><img src="${R}"></div></div></div></div>`],
+clay:['10. Clay: cream and colour cards',()=>`<div class="clay" style="min-height:100vh;padding-bottom:90px"><div class="w">${nav}<div class="g2" style="padding:56px 0 44px;align-items:end"><div><div class="dot"></div><h1 style="margin-top:20px">Bidsight</h1></div><div><p class="tag">Screening for public tenders, with the passage behind every score.</p>${btns}</div></div>
+<div class="bento"><div class="c crm" style="grid-column:span 4"><p class="lab">The dashboard</p><img src="${L}"></div><div class="c pink" style="grid-column:span 2"><p class="lab">The problem</p><p class="big">Far more tenders than any one firm can read.</p><p style="margin-top:14px;font-size:15px">${prob}</p></div>
+<div class="c teal" style="grid-column:span 2"><p class="lab">Worst text contrast</p><p class="num" style="margin-top:14px">4.85:1</p><p style="margin-top:10px;font-size:14px">in light mode. WCAG needs 4.5</p></div>
+<div class="c lav" style="grid-column:span 2"><p class="lab">Layout shift</p><p class="num" style="margin-top:14px">0.0001</p><p style="margin-top:10px;font-size:14px">on the dashboard, on Slow 4G</p></div>
+<div class="c och" style="grid-column:span 1"><p class="num" style="margin-top:6px">16</p><p style="margin-top:10px;font-size:13px">clean page loads</p></div><div class="c peach" style="grid-column:span 1"><p class="num" style="margin-top:6px">7</p><p style="margin-top:10px;font-size:13px">defects found by sweeps</p></div>
+<div class="c crm" style="grid-column:span 3"><p class="lab">The core decision</p><p class="big">${h2}</p><p style="margin-top:14px;font-size:15px">${p2}</p></div><div class="c lav" style="grid-column:span 3;background:#f5f0e0"><img src="${R}" style="margin:0"></div></div></div></div>`],
+bleed:['11. Full-bleed (Tesla, OpenAI)',()=>`<div class="bleed" style="min-height:100vh;padding-bottom:90px"><div class="hero"><img src="${D}"><div class="veil"></div><div class="w" style="position:relative;color:#fff">${nav}</div>
+<div class="top"><h1>Bidsight</h1><p class="tag">Screening for public tenders, with the passage behind every score.</p></div><div class="bot"><span class="btn">Open the live demo</span> &nbsp; <span class="btn g">View the code</span></div></div>
+<div class="w" style="padding-top:110px"><p class="lead">${prob}</p><div class="g4" style="margin-top:90px">${res.map(r=>`<div><p class="num">${r[0]}</p><p class="dim" style="font-size:13.5px;margin-top:10px;line-height:1.4">${r[1]}</p></div>`).join('')}</div>
+<div class="cloud g2" style="margin-top:100px;padding:48px;align-items:center"><div><p class="dim" style="font-size:14px">The core decision</p><p style="font:500 34px/1.12 Geist;letter-spacing:-.03em;margin-top:8px">${h2}</p><p class="dim" style="margin-top:16px">${p2}</p></div><img src="${R}" style="border-radius:6px"></div></div></div>`],
+wise:['12. Wise, PayPal: colossal type',()=>`<div class="wise" style="min-height:100vh;padding-bottom:90px"><div class="w">${nav}<div style="padding:40px 0 36px"><h1>Bid&shy;sight</h1><div class="g2" style="margin-top:26px;align-items:end"><p class="tag">Screening for public tenders, with the passage behind every score.</p><p style="display:flex;gap:10px;justify-content:flex-end"><span class="btn">Open the live demo</span><span class="btn g">View the code</span></p></div></div>
+<div class="shot"><img src="${L}"></div>
+<div class="g2" style="margin-top:20px;gap:20px;grid-template-columns:1.3fr 1fr"><div class="card deep"><p class="lead">Too many tenders to read.</p><p style="margin-top:20px;color:#e2f6d5">${prob}</p></div><div class="card lime"><p class="num">4.85:1</p><p style="margin-top:12px;font-weight:600">worst text contrast in light mode. WCAG needs 4.5</p><p class="num" style="margin-top:28px">0.0001</p><p style="margin-top:12px;font-weight:600">layout shift on the dashboard, on Slow 4G</p></div></div>
+<div class="card g2" style="margin-top:20px;align-items:center"><div><h2>Missing is not zero.</h2><p class="dim" style="margin-top:18px">${p2}</p></div><div class="shot"><img src="${R}"></div></div></div></div>`]};
+const k=(location.hash||'#apple').slice(1);document.getElementById('name').textContent=T[k][0];document.getElementById('root').innerHTML=T[k][1]();
+</script>
+</html>

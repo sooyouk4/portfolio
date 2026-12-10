@@ -7,15 +7,17 @@ order: 5
 outcome: "The site you are reading"
 also: "/projects/portfolio/case-2.webp"
 tint: "ash"
+layout: "bleed"
 summary: "A portfolio whose home page is a capsule machine: scroll turns the handle, and each project comes out as a capsule."
 hook: "A grid of thumbnails shows the work, not how its author builds an interface."
 tagline: "One object on the home page,"
 taglineAccent: "and plain pages behind it."
 brief:
   problem: "A grid of thumbnails shows finished work and says nothing about how its author builds an interface."
-  did: "Built the home page as one scroll-driven scene around a capsule machine, and kept every case study a plain white page that reads without it."
+  did: "Built the home page as one scroll-driven scene around a capsule machine, and kept every case study a plain page that reads without it."
   result: "The site you are reading. Each project is one content file, the machine turns by scroll or by dragging its handle, and reduced motion gets a still version. It has been checked in Chromium and in Safari on an iPhone simulator, not yet on a real phone or in desktop Safari."
 cover: "/projects/portfolio/home-2.webp"
+hero: "/machine/machine-t2.webp"
 repo: "https://github.com/sooyouk4/portfolio"
 coverAlt: "The home page: a glass sphere full of ivory capsules on a black ground, under the line Scroll to turn the handle."
 stack:
@@ -37,7 +39,8 @@ The home page is a black room with a capsule machine in it. Scrolling turns
 the handle. The first capsule opens on a short introduction. A second turn
 drops one capsule per project, and each opens over its own card. Pressing a card grows it to the full screen and turns the room white.
 
-A case study is the opposite: a white page of text and screenshots. The capsule
+A case study opens on the project's own screen in the dark, and under that it
+is the opposite of the home page: a white page of text and screenshots. The capsule
 appears there twice, at the top in the project's colour and at the bottom as
 the way to the next one.
 
@@ -81,7 +84,7 @@ in Higgsfield. The layout, the motion and the code that plays them are mine.
 
 <Figure
   src="/projects/portfolio/case-2.webp"
-  alt="The top of a case study on a white page: a clay-coloured open capsule, the title Bidsight and two buttons on the left, and the first screenshot beside them."
+  alt="The top of a case study: the Bidsight dashboard in dark mode across the whole window, with a clay-coloured open capsule, the title Bidsight and one line over it, and two buttons at the foot."
   caption="A case study. The capsule keeps the project's colour; nothing else on the page does."
 />
 
@@ -147,11 +150,15 @@ openings in Figma and built the one with the words on the left and the screen
 beside them. Section headings then came down from 72px to 48px. At 72 each one
 was as large as the page's title.
 
+That opening was replaced in turn. A page now opens on the project's own
+screen across the whole window, with the title over it, and the text under it
+is centred in one narrow column, which I found easier to read.
+
 <Figure
   src="/projects/portfolio/openings.webp"
   height={1234}
   alt="Four layouts for the top of the Bidsight case study: the words stacked above the screenshot, the words beside the screenshot, a short header above the whole screenshot, and everything centred above three screenshots."
-  caption="Four openings for a case study, drawn in Figma: the old one, then three alternatives. The site uses the second."
+  caption="Four openings for a case study, drawn in Figma: the old one, then three alternatives. The second was built, and later gave way to the full-window opening the pages have now."
 />
 
 The pictures under each brief went through the same comparison. They were first
