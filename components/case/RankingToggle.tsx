@@ -67,7 +67,7 @@ export function RankingToggle() {
             />
             <span
               aria-hidden="true"
-              className="relative h-[1.9375rem] w-[3.1875rem] rounded-full bg-[#39393d] transition-colors duration-200 peer-checked:bg-signal-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal after:absolute after:left-[2px] after:top-[2px] after:h-[1.6875rem] after:w-[1.6875rem] after:rounded-full after:bg-white after:transition-transform after:duration-200 peer-checked:after:translate-x-5 peer-checked:after:bg-[#0b0b0c] motion-reduce:transition-none motion-reduce:after:transition-none"
+              className="relative h-[1.9375rem] w-[3.1875rem] rounded-full bg-mist/25 transition-colors duration-200 peer-checked:bg-signal-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal after:absolute after:left-[2px] after:top-[2px] after:h-[1.6875rem] after:w-[1.6875rem] after:rounded-full after:bg-void after:shadow-[0_1px_3px_rgb(0_0_0/0.25)] after:transition-transform after:duration-200 peer-checked:after:translate-x-5 motion-reduce:transition-none motion-reduce:after:transition-none"
             />
           </label>
         </div>

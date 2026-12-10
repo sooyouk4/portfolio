@@ -35,8 +35,10 @@ const MODES = [
 ] as const;
 
 /**
- * The three modes. Choosing one changes the render, and with it the colour
- * of everything in the section that takes the ring's colour.
+ * The three modes: one large picture, the three names under it as tabs, and
+ * a sentence about the chosen one. Choosing a mode changes the render, and
+ * with it the colour of everything in the section that takes the ring's
+ * colour.
  *
  * The three renders share a camera, so they are stacked and cross-faded: only
  * the light appears to change, which is what would happen on the table.
@@ -48,9 +50,32 @@ export function Modes() {
   return (
     <div data-accent={mode.key} className="mt-14 md:mt-20">
       <div
+        id="ss-mode-panel"
+        role="tabpanel"
+        aria-labelledby={`ss-mode-${mode.key}`}
+        className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#b9b9bb] md:aspect-[16/9]"
+      >
+        {MODES.map((m, i) => (
+          <Image
+            key={m.key}
+            src={m.image}
+            alt={i === index ? m.alt : ""}
+            aria-hidden={i !== index}
+            fill
+            sizes="(max-width: 1071px) 100vw, 61rem"
+            className="object-cover transition-opacity duration-700 ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
+            style={{ opacity: i === index ? 1 : 0 }}
+          />
+        ))}
+      </div>
+      <p className="ss-accent tabular mt-3 text-right text-[0.9375rem] tracking-[-0.01em] transition-colors duration-300">
+        {mode.time}
+      </p>
+
+      <div
         role="tablist"
         aria-label="Study mode"
-        className="inline-flex rounded-full bg-void-lift p-1"
+        className="mx-auto mt-6 flex w-fit border-b border-rule md:mt-8"
         onKeyDown={(event) => {
           const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
           if (!step) return;
@@ -69,46 +94,28 @@ export function Modes() {
             aria-controls="ss-mode-panel"
             tabIndex={i === index ? 0 : -1}
             onClick={() => setIndex(i)}
-            className={`cursor-pointer rounded-full px-4 py-2.5 text-[0.9375rem] tracking-[-0.016em] transition-colors duration-300 md:px-6 md:text-[1.0625rem] ${
-              i === index
-                ? "bg-[var(--ss-accent)] text-black"
-                : "text-mist-dim hover:text-mist"
+            className={`relative -mb-px cursor-pointer px-4 pb-3 pt-2 text-[1.0625rem] tracking-[-0.016em] transition-colors duration-300 md:px-6 md:text-[1.1875rem] ${
+              i === index ? "text-mist" : "text-mist-dim hover:text-mist"
             }`}
           >
             {m.name}
+            <span
+              aria-hidden="true"
+              className={`absolute inset-x-0 bottom-0 h-0.5 origin-center bg-[var(--ss-accent)] transition-[scale,opacity] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
+                i === index ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+              }`}
+            />
           </button>
         ))}
       </div>
 
-      <div
-        id="ss-mode-panel"
-        role="tabpanel"
-        aria-labelledby={`ss-mode-${mode.key}`}
-        className="mt-8 grid items-center gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-12"
+      <p
+        key={mode.key}
+        aria-live="polite"
+        className="ss-mode-text mx-auto mt-8 max-w-[44rem] text-center text-[clamp(1.125rem,2vw,1.4375rem)] leading-[1.35] tracking-[-0.02em] text-mist-dim md:mt-10"
       >
-        <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#b9b9bb]">
-          {MODES.map((m, i) => (
-            <Image
-              key={m.key}
-              src={m.image}
-              alt={i === index ? m.alt : ""}
-              aria-hidden={i !== index}
-              fill
-              sizes="(max-width: 767px) 100vw, 40rem"
-              className="object-cover transition-opacity duration-700 ease-[var(--ease-in-out-soft)]"
-              style={{ opacity: i === index ? 1 : 0 }}
-            />
-          ))}
-        </div>
-
-        <div aria-live="polite">
-          <p className="ss-accent tabular text-[clamp(3rem,7vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">
-            {mode.time}
-          </p>
-          <h3 className="mt-4 text-[1.5rem] tracking-[-0.024em]">{mode.line}</h3>
-          <p className="mt-2 text-mist-dim">{mode.body}</p>
-        </div>
-      </div>
+        <span className="text-mist">{mode.line}</span> {mode.body}
+      </p>
     </div>
   );
 }

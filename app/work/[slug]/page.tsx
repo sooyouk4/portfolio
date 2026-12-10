@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -50,6 +52,11 @@ export default async function CaseStudy({ params }: Props) {
   if (project.stack.length) facts.push(["Built with", project.stack.join(", ")]);
 
   const sectioned = project.body.includes("<Section");
+
+  // A render of the demo on a monitor, for the projects that have one.
+  const monitor = existsSync(join(process.cwd(), "public/projects", slug, "monitor.webp"))
+    ? `/projects/${slug}/monitor.webp`
+    : null;
 
   // Order in which the header's pieces leave the capsule.
   const titleWords = project.title.split(" ").length;
@@ -151,19 +158,17 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         </div>
 
-        <dl style={out(after + 6)} className="case-out mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-[1.4fr_1fr_0.6fr_1.6fr]">
+        <dl style={out(after + 6)} className="case-out facts-line mt-10 border-t border-rule pt-6 md:mt-14">
           {facts.map(([term, detail]) => (
             <div key={term}>
-              <dt className="meta">{term}</dt>
-              <dd className="m-0 mt-1 text-[0.9375rem] leading-[1.45] text-mist">
-                {detail}
-              </dd>
+              <dt className="sr-only">{term}: </dt>
+              <dd>{detail}</dd>
             </div>
           ))}
         </dl>
 
         {project.brief && (
-          <Brief brief={project.brief} tint={project.tint} style={out(after + 7)} className="case-out mt-12 md:mt-16" />
+          <Brief brief={project.brief} tint={project.tint} style={out(after + 7)} className="case-out mt-6 md:mt-8" />
         )}
 
         {project.glance && <Glance items={project.glance} className="mt-12 md:mt-16" />}
@@ -186,20 +191,37 @@ export default async function CaseStudy({ params }: Props) {
 
       {project.live && (
         <div className="ss-rise mx-auto mt-20 max-w-[64rem] px-6 md:mt-28">
-          <p className="display text-[clamp(1.5rem,3vw,2.25rem)]">
-            Try it yourself.
-          </p>
-          <p className="mt-3 text-mist-dim">
-            The demo runs in your browser on synthetic records.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href={project.live} target="_blank" rel="noreferrer" className="pill">
-              Open the live demo
-            </a>
-            {project.repo && (
-              <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
-                View the code
-              </a>
+          <div className={monitor ? "grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:gap-12" : undefined}>
+            <div>
+              <p className="display text-[clamp(1.5rem,3vw,2.25rem)]">
+                Try it yourself.
+              </p>
+              <p className="mt-3 text-mist-dim">
+                The demo runs in your browser on synthetic records.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={project.live} target="_blank" rel="noreferrer" className="pill">
+                  Open the live demo
+                </a>
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
+                    View the code
+                  </a>
+                )}
+              </div>
+            </div>
+            {/* The one place a screen is shown on a device and not as a plain
+                screenshot: decoration beside the link, so it has no alt.
+                The monitor is an AI-generated render (scripts/make-monitor.mjs). */}
+            {monitor && (
+              <Image
+                src={monitor}
+                alt=""
+                width={1800}
+                height={1789}
+                sizes="(max-width: 767px) 100vw, 34rem"
+                className="h-auto w-full rounded-2xl md:rounded-3xl"
+              />
             )}
           </div>
         </div>

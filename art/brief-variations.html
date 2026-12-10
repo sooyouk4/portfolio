@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Brief block: four arrangements</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#1d1d1f;--dim:#6e6e73;--rule:#d2d2d7;--lift:#f5f5f7;--accent:#8e3a9d}
+body{font:17px/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;letter-spacing:-0.012em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 8px}
+header.top h1{font-size:34px;letter-spacing:-0.03em;font-weight:600}
+header.top p{color:var(--dim);margin-top:8px;max-width:640px}
+section{padding:56px 0 72px;border-top:1px solid var(--rule);margin-top:40px}
+.tag{display:flex;align-items:baseline;gap:12px;margin-bottom:36px}
+.tag b{font-size:21px;letter-spacing:-0.02em;font-weight:600}
+.tag span{color:var(--dim);font-size:15px}
+.note{margin-top:36px;color:var(--dim);font-size:15px;max-width:640px}
+.note b{color:var(--ink);font-weight:500}
+.meta{color:var(--dim);font-size:14px}
+.facts{display:grid;grid-template-columns:1.4fr 1fr .6fr 1.6fr;gap:32px;font-size:15px}
+.facts dd{margin-top:4px}
+
+/* A */
+.a .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:56px}
+.a .cols div{border-top:1px solid var(--rule);padding-top:20px}
+.a dt.k{color:var(--accent);font-weight:600;font-size:15px}
+.a dd.v{margin-top:10px;font-size:19px;line-height:1.38;letter-spacing:-0.02em}
+
+/* B */
+.b .inline{color:var(--dim);font-size:15px}
+.b .inline b{color:var(--ink);font-weight:400}
+.b .lead{font-size:38px;line-height:1.14;letter-spacing:-0.035em;font-weight:500;max-width:900px;margin-top:28px}
+.b .lead em{font-style:normal;color:var(--accent)}
+.b .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+.b .two div{border-top:1px solid var(--rule);padding-top:18px}
+.b .two dt{color:var(--dim);font-size:15px}
+.b .two dd{margin-top:8px;font-size:17px;line-height:1.42}
+
+/* C */
+.c dl{border-top:1px solid var(--rule)}
+.c .row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.c .row dt{color:var(--dim);font-size:15px;padding-top:3px}
+.c .row dd{font-size:19px;line-height:1.38;letter-spacing:-0.02em;max-width:680px}
+.c .row.small dd{font-size:15px;letter-spacing:-0.01em}
+.c .row.key dt{color:var(--accent);font-weight:600}
+
+/* D */
+.d .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.d .card{background:var(--lift);border-radius:22px;padding:28px 28px 32px;min-height:230px}
+.d .card.after{background:#1d1d1f;color:#fff}
+.d .card .k{font-size:15px;color:var(--dim)}
+.d .card.after .k{color:#a1a1a6}
+.d .card p{margin-top:12px;font-size:23px;line-height:1.26;letter-spacing:-0.025em;font-weight:500}
+.d .between{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.d .between dt{color:var(--accent);font-weight:600;font-size:15px;padding-top:2px}
+.d .between dd{font-size:17px;max-width:680px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>The brief block, four ways</h1>
+  <p>The block under a case study's title: role and stack, then the problem, what I did and where it ended up. Same words in each, from the AI Usage Portal page.</p>
+</header>
+
+<section class="a">
+  <div class="tag"><b>A. Three equal columns</b><span>what the site has now</span></div>
+  <dl class="facts">
+    <div><dt class="meta">Role</dt><dd>Software engineering intern, sole developer</dd></div>
+    <div><dt class="meta">Where</dt><dd>SparkLabs</dd></div>
+    <div><dt class="meta">Year</dt><dd>2026</dd></div>
+    <div><dt class="meta">Built with</dt><dd>Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS 4, Server Actions</dd></div>
+  </dl>
+  <dl class="cols">
+    <div><dt class="k">The problem</dt><dd class="v">The information needed to answer one question about AI spending lived in three or four places, and a monthly report overstated spend by 56% while still looking plausible.</dd></div>
+    <div><dt class="k">What I did</dt><dd class="v">Built the portal as the sole developer. Then rebuilt the public demo's design system on tokens, and wrote scripts that check colour, contrast, responsive layout, worst-case data and layout shift.</dd></div>
+    <div><dt class="k">Where it ended up</dt><dd class="v">A public demo on synthetic records. A total that is missing data now says so, and staff can follow any total down to the rows behind it. The checks I ran are under Verification; loading speed and bundle size were not measured.</dd></div>
+  </dl>
+  <p class="note"><b>Reads as</b> three paragraphs of the same weight. Nothing says which to read first, and each column runs six or seven lines.</p>
+</section>
+
+<section class="b">
+  <div class="tag"><b>B. The problem as the headline</b><span>one large sentence, two notes under it</span></div>
+  <p class="inline"><b>Software engineering intern, sole developer</b> · SparkLabs · 2026 · Next.js 16, React 19, TypeScript 5, Tailwind CSS 4</p>
+  <p class="lead">The information needed to answer one question about AI spending lived in three or four places, and a monthly report <em>overstated spend by 56%</em> while still looking plausible.</p>
+  <dl class="two">
+    <div><dt>What I did</dt><dd>Built the portal as the sole developer. Then rebuilt the public demo's design system on tokens, and wrote scripts that check colour, contrast, responsive layout, worst-case data and layout shift.</dd></div>
+    <div><dt>Where it ended up</dt><dd>A public demo on synthetic records. A total that is missing data now says so, and staff can follow any total down to the rows behind it. The checks I ran are under Verification; loading speed and bundle size were not measured.</dd></div>
+  </dl>
+  <p class="note"><b>Reads as</b> one thing to take away, then detail. The facts shrink to one line. It leans on the problem being a good sentence, which it is on all three SparkLabs pages.</p>
+</section>
+
+<section class="c">
+  <div class="tag"><b>C. A ledger</b><span>label on the left, one row each</span></div>
+  <dl>
+    <div class="row key"><dt>The problem</dt><dd>The information needed to answer one question about AI spending lived in three or four places, and a monthly report overstated spend by 56% while still looking plausible.</dd></div>
+    <div class="row key"><dt>What I did</dt><dd>Built the portal as the sole developer. Then rebuilt the public demo's design system on tokens, and wrote scripts that check colour, contrast, responsive layout, worst-case data and layout shift.</dd></div>
+    <div class="row key"><dt>Where it ended up</dt><dd>A public demo on synthetic records. A total that is missing data now says so, and staff can follow any total down to the rows behind it. The checks I ran are under Verification; loading speed and bundle size were not measured.</dd></div>
+    <div class="row small"><dt>Role</dt><dd>Software engineering intern, sole developer · SparkLabs · 2026</dd></div>
+    <div class="row small"><dt>Built with</dt><dd>Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS 4, Server Actions</dd></div>
+  </dl>
+  <p class="note"><b>Reads as</b> a spec sheet: top to bottom, lines at a comfortable length. The quietest of the four, and the tallest.</p>
+</section>
+
+<section class="d">
+  <div class="tag"><b>D. Before and after</b><span>two panels, the work between them</span></div>
+  <p class="meta" style="font-size:15px">Software engineering intern, sole developer · SparkLabs · 2026 · Next.js 16, React 19, TypeScript 5, Tailwind CSS 4</p>
+  <div class="pair">
+    <div class="card"><div class="k">The problem</div><p>The information needed to answer one question about AI spending lived in three or four places, and a monthly report overstated spend by 56% while still looking plausible.</p></div>
+    <div class="card after"><div class="k">Where it ended up</div><p>A public demo on synthetic records. A total that is missing data now says so, and staff can follow any total down to the rows behind it.</p></div>
+  </div>
+  <dl class="between"><dt>What I did</dt><dd>Built the portal as the sole developer. Then rebuilt the public demo's design system on tokens, and wrote scripts that check colour, contrast, responsive layout, worst-case data and layout shift. The checks I ran are under Verification; loading speed and bundle size were not measured.</dd></dl>
+  <p class="note"><b>Reads as</b> a change. The loudest of the four: two filled panels straight under the title compete with the screenshot beside it, and the site has kept panels for pictures until now.</p>
+</section>
+</div>
+</html>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ASSETS } from "./content";
 import { Film } from "./Film";
 import { Modes } from "./Modes";
+import { Session } from "./Session";
 import { Refocus } from "./Refocus";
 import { Section } from "./Research";
 import { ScrubFilm } from "./ScrubFilm";
@@ -137,64 +138,17 @@ export function Product() {
         />
         <Modes />
 
-        {/* Two behaviours around the modes, each a sentence rather than a
-            section of its own. */}
-        <dl className="mt-16 grid gap-x-10 border-t border-rule md:mt-24 md:grid-cols-2">
-          <div className="ss-rise border-b border-rule py-6">
-            <dt className="text-[1.3125rem] tracking-[-0.02em] text-mist">
-              Tap in. Then put it down.
-            </dt>
-            <dd className="m-0 mt-2 text-mist-dim">
-              Before the session starts, each person taps their phone on the
-              device. It greets them by name, and they are locked in.
-            </dd>
-          </div>
-          <div className="ss-rise border-b border-rule py-6">
-            <dt className="text-[1.3125rem] tracking-[-0.02em] text-mist">
-              The break starts itself.
-            </dt>
-            <dd className="m-0 mt-2 text-mist-dim">
-              When Focus reaches 00:00, the device moves to Break on its own.
-              Nobody has to be the one who calls it.
-            </dd>
-          </div>
-        </dl>
       </Section>
 
-      {/* Break overtime */}
-      <ScrubFilm
-        src={`${ASSETS}/overtime.mp4`}
-        poster={`${ASSETS}/overtime-poster.webp`}
-        alt="The Break timer reaches 00:00 and begins counting up. The ring shifts slowly from sky blue to yellow to red."
-        eyebrow="Break overtime"
+      {/* One session, moment by moment */}
+      <Section
+        accent="break"
+        eyebrow="A session"
         title="Why it is called Signal."
-        screens={2.5}
-        beats={[
-          {
-            title: "The break ends.",
-            body: "The timer reaches 00:00. Nothing rings, and nobody is told off.",
-            accent: "var(--ss-break)",
-            still: {
-              src: `${ASSETS}/dark-break-end.webp`,
-              alt: "The device in Break with 00:03 left, ring sky blue.",
-            },
-          },
-          {
-            title: "If nobody comes back, it counts up.",
-            body: "+00:01, +00:02. The ring warms from blue toward yellow.",
-            accent: "var(--ss-warn)",
-          },
-          {
-            title: "Then it turns red. Slowly.",
-            body: "It does not flash. Lucy told us digital reminders are easy to dismiss; this one is a light the whole table can see, and no one person can swipe it away.",
-            accent: "var(--ss-over)",
-            still: {
-              src: `${ASSETS}/dark-overtime.webp`,
-              alt: "The device in overtime: the screen reads plus 00:04 and the ring runs from yellow to red.",
-            },
-          },
-        ]}
-      />
+        lead="Four moments, from sitting down to a break that has run long. Press one."
+      >
+        <Session />
+      </Section>
 
       <Refocus />
 

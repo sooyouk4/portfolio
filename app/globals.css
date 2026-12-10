@@ -830,34 +830,71 @@ html {
   }
 }
 
-/* The short version at the top of a case study (components/case/Brief). */
+/* The short version at the top of a case study (components/case/Brief):
+   the problem as one large sentence, then two notes under it. */
 @layer components {
-  .brief {
-    display: grid;
-    gap: 1.75rem 2rem;
-  }
-  .brief dt {
+  .brief-label {
+    margin-bottom: 0.6rem;
     color: var(--ss-accent);
     font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: -0.016em;
   }
-  .brief dd {
-    margin: 0.5rem 0 0;
-    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-    line-height: 1.38;
-    letter-spacing: -0.016em;
+  .brief-lead {
+    max-width: 56rem;
+    font-size: clamp(1.5rem, 3.4vw, 2.375rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
     color: var(--mist);
+    text-wrap: balance;
   }
-  .brief > div {
+  .brief-notes {
+    display: grid;
+    gap: 1.5rem 2rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+  .brief-notes > div {
     border-top: 1px solid var(--rule);
     padding-top: 1.1rem;
   }
-  @media (min-width: 900px) {
-    .brief {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 clamp(1.5rem, 3vw, 2.75rem);
+  .brief-notes dt {
+    color: var(--mist-dim);
+    font-size: 0.9375rem;
+    letter-spacing: -0.016em;
+  }
+  .brief-notes dd {
+    margin: 0.5rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+    color: var(--mist);
+  }
+  @media (min-width: 768px) {
+    .brief-notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(1.5rem, 3vw, 3rem);
     }
+  }
+
+  /* Role, place, year and stack on one line above it. */
+  .facts-line {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--mist-dim);
+  }
+  .facts-line > div,
+  .facts-line dt,
+  .facts-line dd {
+    display: inline;
+    margin: 0;
+  }
+  .facts-line > div:first-child dd {
+    color: var(--mist);
+  }
+  .facts-line > div + div::before {
+    content: " · ";
   }
 }
 
@@ -1143,5 +1180,61 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .card:active {
     scale: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The pictures under a case study's brief (components/case/Glance): one at a
+   time at the width of the page, moved through sideways. The track runs to
+   both edges of the window so the next picture shows past the page's margin;
+   its padding puts the first one back on the margin.
+--------------------------------------------------------------------------- */
+.glance-track {
+  --edge: calc(50vw - 50%);
+  display: flex;
+  gap: 0.75rem;
+  margin-inline: calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  padding-block: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline-offset: 4px;
+}
+.glance-track::-webkit-scrollbar {
+  display: none;
+}
+.glance-card {
+  flex: none;
+  width: 88%;
+  aspect-ratio: 16 / 10;
+  /* Centred: the page's column is centred in the window, so this lands each
+     picture on the page's margins. */
+  scroll-snap-align: center;
+}
+@media (min-width: 768px) {
+  .glance-track {
+    gap: 1rem;
+  }
+  .glance-card {
+    width: 100%;
+  }
+}
+
+/* StudySignal's modes: the sentence under the tabs comes in when the mode
+   changes. */
+@keyframes ss-mode-text {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.ss-mode-text {
+  animation: ss-mode-text 400ms var(--ease-out-soft, ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-mode-text {
+    animation: none;
   }
 }

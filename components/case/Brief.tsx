@@ -5,9 +5,10 @@ import type { Tint } from "@/lib/tints";
  * what I did, where it ended up. Most visitors read this and nothing else,
  * so it comes before the long version rather than after it.
  *
- * Three plain columns under one hairline on a wide screen, a list on a
- * narrow one (`.brief` in globals.css). The capsule that opens the page is at
- * its top; the brief itself is only words.
+ * The problem is the one sentence to take away, so it is set large across
+ * the page under its label, in the project's colour; the other two are notes under it, side by side on a wide screen
+ * (`.brief` in globals.css). Three equal columns gave all three the same
+ * weight and nothing said which to read first.
  */
 export function Brief({
   brief,
@@ -20,19 +21,22 @@ export function Brief({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const rows = [
-    ["The problem", brief.problem],
+  const notes = [
     ["What I did", brief.did],
     ["Where it ended up", brief.result],
   ];
   return (
-    <dl className={`brief ${className}`} style={style}>
-      {rows.map(([term, detail]) => (
-        <div key={term}>
-          <dt>{term}</dt>
-          <dd>{detail}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className={`brief ${className}`} style={style}>
+      <p className="brief-label">The problem</p>
+      <p className="brief-lead">{brief.problem}</p>
+      <dl className="brief-notes">
+        {notes.map(([term, detail]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

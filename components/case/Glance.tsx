@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type GlanceItem = {
   src: string;
@@ -23,30 +23,132 @@ const RATIO = 1.6;
 
 /**
  * The case study in pictures, straight under its three-line brief, for the
- * visitor who will not read: one large view and two smaller ones beside it,
- * and, where a project gives five, two more below at different sizes. No
- * explanation, only a label each. The written case studies give three, and
- * none of them repeats the cover or a picture from the body.
+ * visitor who will not read. One picture at a time at the full width of the
+ * page, the next showing at the right edge, moved through sideways: by
+ * swiping, by the dots, or by itself every few seconds until the visitor
+ * touches it. No explanation, only a label each.
  *
- * The pictures are simply there: nothing flies in. Each answers the pointer
- * with a slight lift and that is all the motion it has.
- *
- * The order of `items` is the layout: the first is the large one, the next
- * two stack beside it, the fourth is wide and the fifth narrow.
+ * The track is a native scroller with snap points, so a trackpad, a finger
+ * and the keyboard all work without any code here; the code only reads where
+ * it is and moves it on a timer.
  */
+const EVERY = 4500;
+
 export function Glance({ items, className = "" }: { items: GlanceItem[]; className?: string }) {
-  const [lead, a, b, wide, narrow] = items;
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(false);
+  const seen = useRef(false);
+
+  const go = (i: number) => {
+    const el = track.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    const first = el?.children[0] as HTMLElement | undefined;
+    if (!el || !card || !first) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  // Which picture is at the front, read from the scroller.
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const read = () => {
+      const a = el.children[0] as HTMLElement | undefined;
+      const b = el.children[1] as HTMLElement | undefined;
+      const step = a && b ? b.offsetLeft - a.offsetLeft : el.clientWidth;
+      setActive(Math.max(0, Math.min(items.length - 1, Math.round(el.scrollLeft / step))));
+    };
+    el.addEventListener("scroll", read, { passive: true });
+    return () => el.removeEventListener("scroll", read);
+  }, [items.length]);
+
+  // It starts moving by itself the first time it is on screen, and stops
+  // for good at the first touch. Never under reduced motion.
+  useEffect(() => {
+    const el = track.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        seen.current = entry.isIntersecting;
+        if (entry.isIntersecting) setAuto((was) => was || !el.dataset.touched);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!auto) return;
+    const id = setInterval(() => {
+      if (seen.current && !document.hidden) go((active + 1) % items.length);
+    }, EVERY);
+    return () => clearInterval(id);
+  }, [auto, active, items.length]);
+
+  const touched = () => {
+    if (track.current) track.current.dataset.touched = "1";
+    setAuto(false);
+  };
+
   return (
-    <div className={`grid gap-3 md:grid-cols-12 md:gap-4 ${className}`}>
-      {lead && <Tile item={lead} className="aspect-[16/10] md:col-span-8" sizes="(max-width: 767px) 100vw, 680px" />}
-      {(a || b) && (
-        <div className="grid grid-cols-2 gap-3 md:col-span-4 md:grid-cols-1 md:grid-rows-2 md:gap-4">
-          {a && <Tile item={a} className="aspect-[16/10] md:aspect-auto" sizes="(max-width: 767px) 50vw, 340px" />}
-          {b && <Tile item={b} className="aspect-[16/10] md:aspect-auto" sizes="(max-width: 767px) 50vw, 340px" />}
+    <div className={className}>
+      <div
+        ref={track}
+        tabIndex={0}
+        role="group"
+        aria-label="Screens from the project"
+        onPointerDown={touched}
+        onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && touched()}
+        onKeyDown={touched}
+        className="glance-track"
+      >
+        {items.map((item) => (
+          <Tile key={item.src} item={item} className="glance-card" sizes="(max-width: 767px) 88vw, 976px" />
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-center justify-center gap-3 md:mt-6">
+        <div className="flex h-11 items-center gap-1 rounded-full bg-void-lift px-3 ring-1 ring-rule">
+          {items.map((item, i) => (
+            <button
+              key={item.src}
+              type="button"
+              aria-label={`Show ${item.label}`}
+              aria-current={i === active}
+              onClick={() => {
+                touched();
+                go(i);
+              }}
+              className="group flex h-11 items-center px-1.5"
+            >
+              <span
+                className={`block h-2 rounded-full transition-[width,background-color] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
+                  i === active ? "w-8 bg-mist" : "w-2 bg-mist-dim/50 group-hover:bg-mist-dim"
+                }`}
+              />
+            </button>
+          ))}
         </div>
-      )}
-      {narrow && <Tile item={narrow} className="aspect-[16/10] md:col-span-5 md:aspect-auto" sizes="(max-width: 767px) 100vw, 420px" />}
-      {wide && <Tile item={wide} className="aspect-[16/10] md:col-span-7" sizes="(max-width: 767px) 100vw, 600px" />}
+        <button
+          type="button"
+          aria-label={auto ? "Stop moving through the screens" : "Move through the screens"}
+          onClick={() => {
+            if (track.current) track.current.dataset.touched = "1";
+            setAuto((was) => !was);
+          }}
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-void-lift ring-1 ring-rule transition-[scale] duration-150 active:scale-[0.96]"
+        >
+          <span aria-hidden="true" className="relative block h-3 w-3">
+            {auto ? (
+              <span className="absolute inset-0 border-x-[4px] border-mist" />
+            ) : (
+              <span className="absolute inset-0 bg-mist [clip-path:polygon(8%_0,100%_50%,8%_100%)]" />
+            )}
+          </span>
+        </button>
+      </div>
     </div>
   );
 }
