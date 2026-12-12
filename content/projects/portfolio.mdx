@@ -4,18 +4,19 @@ org: "Independent"
 year: "2026"
 role: "Design and build"
 order: 5
-outcome: "The site you are reading"
+outcome: "Scroll and drag interactions"
 also: "/projects/portfolio/case-2.webp"
 tint: "ash"
 layout: "bleed"
-summary: "A portfolio whose home page is a capsule machine: scroll turns the handle, and each project comes out as a capsule."
-hook: "A grid of thumbnails doesn't show how I build an interface"
-tagline: "One object on the home page,"
-taglineAccent: "and plain pages behind it"
+summary: "Scroll or drag the handle to turn the capsule machine. Each capsule opens a project."
+hook: "I wanted visitors to try an interaction I built as soon as they landed on my site"
+tagline: "A portfolio you can browse"
+taglineAccent: "by turning a handle"
 brief:
-  problem: "A grid of thumbnails shows finished work but not how I build an interface."
-  did: "Built the home page as one scroll-driven scene around a capsule machine, and kept every case study a plain page that reads without it."
-  result: "The site you are reading. Each project is one content file, the machine turns by scroll or by dragging its handle, and reduced motion gets a still version. It has been checked in Chromium and in Safari on an iPhone simulator, not yet on a real phone or in desktop Safari."
+  resultLabel: "Current design"
+  problem: "I wanted the first thing visitors tried on my site to be something I had designed and coded."
+  did: "I built a capsule machine that responds to scrolling and dragging. Each project also has its own page that opens directly from Work."
+  result: "Each project has one content file. The site uses it to build the capsule, project card, Work listing and case study. I tested the site in desktop Chromium and in Safari on an iPhone simulator."
 cover: "/projects/portfolio/home-2.webp"
 hero: "/machine/machine-t2.webp"
 repo: "https://github.com/sooyouk4/portfolio"
@@ -32,52 +33,48 @@ stack:
 <Section
   eyebrow="The idea"
   title="The projects come out of a machine"
-  lead="I wanted the home page to be one object a visitor operates, and everything behind it to be as plain as a document."
+  lead="I wanted the home page to feel playful and the case studies to be easy to read."
 >
 
-The home page is a black room with a capsule machine in it. Scrolling turns
-the handle. The first capsule opens on a short introduction. A second turn
-drops one capsule per project, and each opens over its own card. Pressing a card grows it to the full screen and turns the room white.
-
-A case study opens on the project's own screen in the dark, and under that it
-is the opposite of the home page: a white page of text and screenshots. The capsule
-appears there twice, at the top in the project's color and at the bottom as
-the way to the next one.
+The first turn of the handle opens my introduction. The second drops a capsule
+for each project. Select a card to open the case study, then use the capsule at
+the bottom of the page to move to the next project.
 
 <Spec
   rows={[
-    ["Home", "One pinned scene, scrubbed by the scroll position. Scrolling back plays it in reverse"],
-    ["Handle", "Can be dragged with a mouse or pen. The pointer's angle is converted to a scroll position, so the handle and the scrollbar are two controls on the same timeline"],
-    ["Case studies", "One MDX file per project. The file's frontmatter creates the capsule, the card, the row in the list and the page"],
-    ["Reduced motion", "No pinned scene. The machine is a still image and the cards are an ordinary grid"],
+    ["Home", "Scroll down to advance the animation or up to rewind it"],
+    ["Handle", "I mapped the angle of the handle to the scroll position, so dragging and scrolling control the same animation"],
+    ["Case studies", "One MDX file per project. Its frontmatter creates the capsule, the card, the Work listing and the page"],
+    ["Reduced motion", "With reduced motion enabled, visitors see a still image and a grid of project links"],
   ]}
 />
 
 <Note>
-The machine, the capsules and the films of them are AI-generated renders, made
-in Higgsfield. The layout, the motion and the code that plays them are mine.
+I used Higgsfield to generate the machine and capsule images and videos. I
+designed the layout and coded how the animation responds to scrolling and
+dragging.
 </Note>
 
 </Section>
 
 <Section
   eyebrow="Three decisions"
-  title="The motion is data, and the links are real links"
+  title="How scrolling, dragging and keyboard navigation work"
 >
 
 <Cards
   items={[
     [
       "The timing lives in one file",
-      "Every beat of the scene is a pair of numbers between 0 and 1 in a single module. The component that plays it holds wiring and no numbers, so retiming the scene is an edit to that file.",
+      "I store each animation's start and end points as values between 0 and 1. I can adjust the timing in one file without editing the component.",
     ],
     [
-      "The cards are anchors in the document",
-      "The animation only moves the cards. Each is a link that can be reached by tab and works before any script has run.",
+      "The cards are standard links",
+      "Each card is a standard link, so visitors can press Tab to reach it and Enter to open it, even before JavaScript loads.",
     ],
     [
       "The opening video lines up with the still machine",
-      "The machine shifted slightly when the opening video ended and the still image took over: the video's sphere was 1.2% wider and 0.7% shorter. Scaling the two axes separately removed the jump.",
+      "The machine jumped when the opening video switched to a still image. The sphere in the video was 1.2% wider and 0.7% shorter. I adjusted its width and height separately to line up the two frames.",
     ],
   ]}
 />
@@ -85,32 +82,26 @@ in Higgsfield. The layout, the motion and the code that plays them are mine.
 <Figure
   src="/projects/portfolio/case-2.webp"
   alt="The top of a case study: the Bidsight dashboard in dark mode across the whole window, with a clay-colored open capsule, the title Bidsight and one line over it, and two buttons at the foot."
-  caption="A case study. The capsule keeps the project's color; nothing else on the page does."
+  caption="The capsule at the top of the Bidsight case study uses the project's accent color."
 />
 
 </Section>
 
 <Section
   eyebrow="The system"
-  title="One typeface, two rooms, one color per project"
-  lead="The machine is the only loud thing on the site, so the type and color around it are kept to a few fixed values."
+  title="Typography and project colors"
+  lead="I kept the surrounding text and colors simple so the machine would draw attention first."
 >
 
-All text is one sans face: San Francisco on Apple devices and Geist everywhere
-else. Size and weight carry the hierarchy. The title is the largest line on a
-page and a section heading is a step below it. Nothing is set in italics or
-in capitals, and the letter spacing tightens as the type gets larger.
+I used San Francisco on Apple devices and Geist elsewhere. Larger headings
+have tighter letter spacing, and nothing is set in italics or all capitals.
 
 <TypeScale />
 
-The home page is black so that the machine is the brightest thing on it. Its
-tiles are a slightly lighter gray than the page instead of being outlined.
-A case study is white, because it shows light interfaces and long text.
-Anything that can be pressed is the capsules' ivory on the black page and
-near-black on the white one.
-
-Each project has one color. It is muted on the capsule and darkened for type
-on the white page, until the type has a contrast of at least 4.5:1.
+I used black behind the machine and white behind the case study text. Buttons
+and links are the capsules' ivory on black and near-black on white. Each
+project has a muted capsule color and a darker version for text on white, with
+a minimum contrast ratio of 4.5:1.
 
 <Palette />
 
@@ -121,65 +112,50 @@ on the white page, until the type has a contrast of at least 4.5:1.
   title="The first version had the capsule everywhere"
 >
 
-In the first version the capsule appeared in seven places, each case study had
-its own tinted dark ground, and the summary at the top of a page was drawn as
-a capsule that opened as it was scrolled to. It made the site feel younger than
-the work it presents.
+The first version used the capsule in seven places, even around the project
+summaries. It felt too playful for the longer case studies, so I kept the
+capsule at the beginning and end of each one and made those pages white.
 
-I took the capsule out of the case-study bodies and made those pages white.
-The capsule is now only where a visitor enters or leaves a project. The home
-scene changed twice. The introduction used to come out of a capsule of its
-own. I moved it to an About page and put a line of text on the first screen
-instead, then put the capsule back: the first turn of the handle now gives
-the introduction, and the second gives the projects.
+I tried moving my introduction to the About page, then brought it back to the
+first capsule. The second turn reveals the projects.
 
-The tiles changed last. Five in one row left each tile too narrow for its
-title and its screenshot, so I put three arrangements side by side in Figma
-and took the second: two wide tiles above three.
+With five cards in one row, the screenshots were too small to read. I compared
+three layouts in Figma and chose two wide cards above a row of three.
 
 <Figure
   src="/projects/portfolio/layouts.webp"
   height={427}
   alt="Three arrangements of the five project tiles on a black page: five in a row, two above three, and one large tile beside four small ones."
-  caption="The three arrangements compared in Figma. The site uses the middle one."
+  caption="Three card layouts I compared in Figma. The site uses the middle one."
 />
 
-The case studies were rearranged the same way. A page used to open with its
-words stacked and the first screenshot below the fold, so I drew three other
-openings in Figma and built the one with the words on the left and the screen
-beside them. Section headings then came down from 72px to 48px. At 72 each one
-was as large as the page's title.
-
-That opening was replaced in turn. A page now opens on the project's own
-screen across the whole window, with the title over it, and the text under it
-is centered in one narrow column, which I found easier to read.
+For the case studies, I placed the project title over a full-width screenshot
+and kept the text below in a narrow column. I reduced section headings from
+72px to 48px because they competed with the page title.
 
 <Figure
   src="/projects/portfolio/openings.webp"
   height={1234}
   alt="Four layouts for the top of the Bidsight case study: the words stacked above the screenshot, the words beside the screenshot, a short header above the whole screenshot, and everything centered above three screenshots."
-  caption="Four openings for a case study, drawn in Figma: the old one, then three alternatives. The second was built, and later gave way to the full-window opening the pages have now."
+  caption="Four early layouts I explored in Figma for the Bidsight opening."
 />
 
-The pictures under each brief went through the same comparison. They were first
-shown all at once, one large and two small, and the small ones were too small to
-read. I set that beside two alternatives and built the second: one picture at a
-time at the width of the page, moved through sideways. Under the title even
-that was too much, so the pictures now sit in the sections they illustrate and
-the page opens on words.
+In the first layout, two of the three screenshots near the top were too small
+to read. I tried a full-width carousel, then moved each screenshot next to the
+decision it illustrates.
 
 <Demo
   src="/projects/portfolio/clip-glance.mp4"
   poster="/projects/portfolio/clip-glance-poster.webp"
   alt="A film switching between three arrangements of three screenshots: all at once in a mosaic, one at a time in a sideways track, and one large with a strip of thumbnails under it."
-  caption="The three arrangements. The second was built, then taken out of the top of the page."
+  caption="Three ways I tested showing multiple screenshots near the top of a case study."
 />
 
 ### What is still open
 
-- The site has been checked in a desktop Chromium browser and in Safari on an
-  iPhone simulator. Desktop Safari and real phones are untested.
-- Dragging the handle is mouse and pen only. On a touch screen the same
-  gesture has to scroll the page.
+- I tested the site in desktop Chromium and in Safari on an iPhone simulator.
+  I still need to check desktop Safari and physical phones.
+- You can drag the handle with a mouse or pen. On touchscreens, swipe to
+  scroll through the animation.
 
 </Section>

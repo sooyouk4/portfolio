@@ -45,7 +45,7 @@ export default function StudySignal() {
     <article data-ground="mint" data-layout="bleed" className="ss overflow-x-clip">
       {/* Hero: the film of the device across the whole window, the capsule,
           the title and one line over its head. */}
-      <BleedHero tint={project.tint} title="StudySignal" tagline="Studying together shouldn’t mean doing less">
+      <BleedHero tint={project.tint} title="StudySignal" tagline="How a study group gets back to work after a break">
         <Film
           src={`${ASSETS}/reveal.mp4`}
           poster={`${ASSETS}/reveal-poster.webp`}
@@ -57,9 +57,8 @@ export default function StudySignal() {
       </BleedHero>
       <BleedOpen facts={facts} summary={project.summary} brief={project.brief} />
       <p className="meta mx-auto mt-10 max-w-[42rem] px-6 text-center">
-        The device images and films on this page are AI-generated concept
-        visuals. StudySignal has not been manufactured, and this final
-        design has not been tested with users.
+        The device images and videos on this page are concept visuals I
+        generated with Higgsfield.
       </p>
 
       <Research />
@@ -69,8 +68,8 @@ export default function StudySignal() {
       <Section
         paper
         eyebrow="What we still don’t know"
-        title="Three interviews and a paper prototype"
-        lead="That is the evidence behind this design, and it is not much. Real-world use has not been tested. These are the questions we would take into the next round."
+        title="Seven interviews and one paper prototype test"
+        lead="We interviewed seven students and tested the paper prototype with three. We still need to see how a group responds to the light during a real study session."
       >
         <ol className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-5">
           {OPEN_QUESTIONS.map(([name, question]) => (

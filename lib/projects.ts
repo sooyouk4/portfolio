@@ -61,7 +61,7 @@ const Frontmatter = z.object({
     )
     .optional(),
   /** The case study in three lines, for someone who will read nothing else. */
-  brief: z.object({ problem: z.string(), did: z.string(), result: z.string() }).optional(),
+  brief: z.object({ problem: z.string(), did: z.string(), result: z.string(), resultLabel: z.string().optional() }).optional(),
   /** Up to four measured results, shown large under the brief. Each must be
       a number the case study's Verification section already reports. */
   results: z.array(z.object({ value: z.string().max(14), label: z.string().max(70) })).max(4).optional(),

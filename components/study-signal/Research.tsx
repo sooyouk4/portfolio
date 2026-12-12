@@ -88,7 +88,7 @@ const METHODS: [string, string][] = [
   ],
   [
     "Card sort",
-    "A deck of things that might affect focus. Students sorted them into helps me focus, depends, and hurts my focus, then ranked their top three in each direction.",
+    "Students sorted cards into three groups based on whether each item helped them focus, distracted them, or depended on the situation. They then ranked the three biggest distractions and the three things that helped most.",
   ],
   [
     "Guided tour",
@@ -110,8 +110,8 @@ export function Research() {
       <Section
         id="research"
         eyebrow="Where it started"
-        title="A wider question than the one we ended up answering"
-        lead="The brief was student life. We began with focus in general, and went to the library to watch it happen before asking anyone about it."
+        title="How students study at Moffitt Library"
+        lead="We started by observing students at Moffitt Library, then asked what helped them focus and what distracted them."
       >
         <div className="mt-16 md:mt-24">
           <Question>
@@ -137,7 +137,7 @@ export function Research() {
         paper
         eyebrow="Interviews"
         title="Seven students, seven study spaces"
-        lead="Each of us wrote up what we heard as a short story with a moral. Three of the seven: one line from each student, and the moral as written."
+        lead="We interviewed seven students. Here are three comments and what our team took away from each conversation."
       >
         <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
           {SHOWN.map((story, i) => (
@@ -171,7 +171,7 @@ export function Research() {
 
               <div className="mt-auto pt-6">
                 <p className="text-[0.9375rem] leading-[1.45] text-mist-dim">
-                  {story.moral}
+                  {story.note ?? story.moral}
                 </p>
                 <p className="meta mt-4">
                   {story.title}. Interview by {story.by}.
@@ -185,8 +185,8 @@ export function Research() {
       {/* 3. Synthesis */}
       <Section
         eyebrow="Synthesis"
-        title="Seven clusters. One of them cut both ways"
-        lead="We put every note on the wall and grouped them. Friends turned up on both sides: they keep people on track, and they pull them off it."
+        title="When friends helped students focus and when they distracted them"
+        lead="We grouped our notes into seven themes. Several students liked reviewing material with friends. When they needed to read or write, some preferred working alone."
       >
         <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5">
           {key.map((cluster) => (
@@ -220,13 +220,9 @@ export function Research() {
         </ul>
 
         <p className="ss-rise mt-12 max-w-[40rem] text-mist-dim md:mt-16">
-          <strong className="font-medium text-mist">
-            One of my own insights from this step:
-          </strong>{" "}
-          phone distractions are not always caused by notifications. Students
-          sometimes check their phones when they feel stuck on their work,
-          which may explain why putting the phone away or turning off
-          notifications does not always prevent it.
+          I noticed that some students checked their phones when they got
+          stuck on an assignment. Turning off notifications might not help in
+          that situation.
         </p>
       </Section>
 
@@ -234,8 +230,8 @@ export function Research() {
       <Section
         paper
         eyebrow="First concept"
-        title="A device that listens for talking"
-        lead="Each insight became a question. We took forward the one about studying with friends, and idea number one was a small round device in the middle of the table, with a ring of light that changed with the noise in the room."
+        title="A timer with a light that responded to noise"
+        lead="We chose the question about studying with friends and sketched a small tabletop timer with a light that changed color as the room got louder."
       >
         <div className="mt-16 md:mt-24">
           <Question>
@@ -272,8 +268,8 @@ export function Research() {
       {/* 5. What the pitch and the prototype did to it */}
       <Section
         eyebrow="Pitch and prototype"
-        title="The class liked the problem and doubted the device"
-        lead="We pitched it and collected the room’s notes. Then a low-fidelity paper prototype: a shared timer, a focus button, noise-based colored lights. Three students used it."
+        title="Testing the paper prototype with three students"
+        lead="After presenting the idea in class, we made a paper prototype with a shared timer, a focus button and colored lights that responded to noise. Three students tried it."
       >
         <figure className="ss-rise m-0 mt-14 md:mt-20">
           <Image
@@ -316,17 +312,12 @@ export function Research() {
           ))}
         </div>
 
-        <p className="ss-rise mt-10 max-w-[40rem] text-mist-dim">
-          <strong className="font-medium text-mist">What stayed the same:</strong>{" "}
-          a physical, shared device was seen as valuable across all three
-          interviews.
-        </p>
       </Section>
 
       {/* 6. The assumption that flipped, and the problem it left */}
       <Section
         eyebrow="What changed our mind"
-        title="Context matters more than volume"
+        title="Why we dropped the noise sensor"
         lead="Our first concept treated conversation noise as the main sign of distraction. Carly challenged that, and Maanya found studying with friends could help her study more productively."
       >
         <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5">
@@ -345,9 +336,8 @@ export function Research() {
         </div>
 
         <p className="ss-rise ss-lead mt-20 md:mt-28">
-          Lucy enjoys the motivation of studying with friends, but
-          conversations can easily take over. By her own estimate, about this
-          much of a typical hour.
+          Lucy estimated that her group spent about 20 minutes of a typical
+          study hour talking.
         </p>
         <div className="ss-rise mt-10 md:mt-12">
           <p className="flex items-baseline gap-3">
@@ -380,7 +370,7 @@ export function Research() {
             <span className="ss-accent">20 min talking</span>
           </div>
           <p className="meta mt-3">
-            Source: Lucy’s interview estimate. One person’s estimate, not a
+            Based on Lucy’s estimate of a typical study session. It is not a
             measurement.
           </p>
         </div>
@@ -394,9 +384,7 @@ export function Research() {
           <p className="meta">Design opportunity</p>
           <div className="mt-3">
             <Question>
-              How might we help groups recognize when they’re getting off
-              track and refocus together, without losing the social benefits
-              of studying with friends?
+              How could we help a group notice when a break runs over?
             </Question>
           </div>
         </div>

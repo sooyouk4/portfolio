@@ -41,10 +41,10 @@ export function Intro({ center = false }: { center?: boolean }) {
           data-intro-part
           className="mt-4 text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.42] text-mist-dim"
         >
-          At SparkLabs, I kept coming back to the same question. If someone saw
-          a mentor match or a spending total that looked off, how could they
-          check it? I designed the tools so staff could see why a mentor ranked
-          highly or which payments added up to a total.
+          At SparkLabs, I wanted staff to be able to check a result that looked
+          off. For a mentor match, that meant showing why someone ranked
+          highly. For a spending total, it meant showing which payments were
+          included.
         </p>
       )}
     </div>

@@ -4,11 +4,11 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 1
-outcome: "Layout shift 0.00101 at 1440px"
+outcome: "40 page loads tested in light and dark mode"
 also: "/projects/ai-usage-portal/v2-sources.webp"
 tint: "plum"
 layout: "bleed"
-summary: "AI and SaaS spend, API-key governance and monthly reconciliation in one place."
+summary: "Staff can track software costs, manage API keys and check monthly reports against billing records."
 hook: "A monthly report overstated spend by 56% and still looked plausible"
 tagline: "A spending portal that shows"
 taglineAccent: "when a total is incomplete"
@@ -20,11 +20,11 @@ results:
   - value: "0.00147"
     label: "layout shift at 390px, on Slow 4G"
   - value: "140KB"
-    label: "off what the app serves, from two font files nothing referenced"
+    label: "size of the two unused font files I removed"
 brief:
-  problem: "The information needed to answer one question about AI spending lived in three or four places, and a monthly report overstated spend by 56% while still looking plausible."
-  did: "Built the portal as the sole developer. Then took the public demo through a design pass: made the dashboard's spend figures name their sources, chose a visual direction by building the same dashboard twice, and checked contrast, motion, worst-case data and layout shift."
-  result: "A public demo on synthetic records, held in memory with no database. Where two totals disagree, the dashboard now says which source each one counts and how large the gap is. It explains the gap; it does not yet offer the action that closes it."
+  problem: "Spending information was spread across provider dashboards, a card spreadsheet and approval messages. One monthly report overstated spending by 56% and still looked reasonable."
+  did: "I built the portal at SparkLabs. For the public demo, I compared two dashboard layouts and added source labels to each spending total. I also tested contrast, motion and layout stability with unusually long or missing data."
+  result: "The demo uses sample records stored in memory. When two totals differ, staff can see the source of each amount and the difference between them. They still have to resolve it outside the dashboard."
 cover: "/projects/ai-usage-portal/v2-dashboard.webp"
 coverDark: "/projects/ai-usage-portal/v2-dashboard-dark.webp"
 coverAlt: "The AI Usage Portal dashboard: API spend so far this month with a forecast to month end, and a notice that some totals are understated."
@@ -40,27 +40,23 @@ stack:
 
 <Section
   eyebrow="The problem"
-  title="A one-minute question took an afternoon"
-  lead="Before the portal, the information needed to answer a single question about AI spending lived in three or four different places."
+  title="Checking a monthly report meant opening several billing systems"
+  lead="Staff had to check provider dashboards, a spreadsheet of company card subscriptions, and approval messages in chat and email."
 >
 
-Each provider's own billing console, a spreadsheet of corporate-card
-subscriptions, and a separate approval process running over chat and email. The
-numbers existed, but assembling them took long enough that nobody did it
-routinely.
+The portal puts the answers to four questions in one place:
 
-- Which team is responsible for this service, and which project should the cost land on?
-- Is this subscription still being used, or is it renewing into an empty seat?
-- Which key requests are waiting on an approval, and how long have they been waiting?
-- Does the monthly report actually match the underlying records?
+- Which team uses this service, and which project should we charge?
+- Are we still paying for a subscription nobody uses?
+- Which API key requests still need approval, and how long have they been pending?
+- Does the monthly report match the underlying records?
 
-I built the portal as the sole developer during my software engineering
-internship at SparkLabs. Most of this case study is about the last question.
+Most of this case study is about the last question.
 
 <Figure
   src="/projects/ai-usage-portal/v2-approvals.webp"
   alt="The approvals queue, with an emergency issue at the top awaiting review."
-  caption="Pending approvals. A request that is waiting is listed here, with the emergency issue first."
+  caption="Urgent requests appear first in the approval queue."
 />
 
 <Spec
@@ -69,13 +65,13 @@ internship at SparkLabs. Most of this case study is about the last question.
     ["Keys", "Request, approval, issuance, revocation and copy history for provider and proxy keys"],
     ["Adoption", "Seat utilization and per-member usage for subscription tools, uploaded from vendor CSV exports"],
     ["Reporting", "Generated monthly reports plus a reconciliation step that checks the report against source records"],
-    ["Hygiene", "Stale-key detection, unregistered-scope detection, and an administrative activity log"],
+    ["Monitoring", "Stale-key detection, unregistered-scope detection, and an administrative activity log"],
   ]}
 />
 
 <Note>
-Everything shown is the public demo: a fictional company, Northwind Labs,
-synthetic records and no production data.
+Everything shown is the public demo. It uses a fictional company, Northwind
+Labs, and sample records. It has no production data.
 </Note>
 
 </Section>
@@ -83,26 +79,22 @@ synthetic records and no production data.
 <Section
   eyebrow="The core problem"
   title="A monthly total was 56% too high"
-  lead="A monthly spending figure was reported that did not match what the team believed it had spent."
+  lead="One monthly report showed a higher total than the team expected."
 >
 
-I traced the report back to its query and found that the filter meant to scope
-payments to the selected month was not doing so. The query was summing historical payments as
-well as the current period's. For the month in question this inflated the
-reported total by 56%.
+I checked the query and found that its month filter was not being applied, so
+it was also counting payments from previous months. That pushed the total up by
+56%. Spending in that category had been growing, so the number still looked
+plausible.
 
-The number had been wrong for a while and had still looked plausible. Spending
-in that category was growing, so a total 56% too high did not stand out.
-Because of that, every headline number in the portal now states what it is
-based on, and the dashboard marks a total as understated when it is.
+I added source labels to the main totals, and the dashboard flags a total that
+is missing charges.
 
-### A provider total wrong by two orders of magnitude
+### The portal counted cents as dollars
 
-A separate discrepancy in one provider's total traced to a units problem in the
-billing data: amounts arriving in cents were being handled as though they were
-dollars. I found it by working backward from the aggregate to the individual
-records behind it, and I kept that drill-down path from a total to its source
-rows in the portal.
+I traced one provider's total back to the individual charges. The portal had
+treated cents as dollars, making the amount 100 times too high. I kept that
+path from a total to each charge in the interface.
 
 <Demo
   src="/projects/ai-usage-portal/film-reports.mp4"
@@ -115,58 +107,54 @@ rows in the portal.
 <Section
   paper
   eyebrow="On the dashboard"
-  title="Three figures, one month, no agreement"
-  lead="The dashboard showed three figures that all claimed to be this month's API spend, and all three disagreed."
+  title="Why the dashboard showed three different totals"
+  lead="The dashboard showed three figures for this month's API spend, and no two of them matched."
 >
 
 <Table
   rows={[
-    ["Where", "Figure", "What it actually counted"],
+    ["Where", "Figure", "What it counted"],
     ["Hero", "$830.42", "The portal's own usage_logs"],
     ["API spend by platform", "$1,165.02", "The provider consoles"],
     ["Top 5 divisions", "$1,078.59", "The provider consoles, top five only"],
   ]}
 />
 
-When I read the code, there was only one real discrepancy. Divisions and platform
-read the same provider sources and differ only by whether a key has a division
-recorded on it; the six divisions summed to exactly the provider total. The
-third number was the top-five slice of the second.
+The portal showed $830.42, while the providers had billed $1,165.02. Some
+charges had not reached the portal's records yet. The third figure, $1,078.59,
+covered only the top five of six divisions. All six added up to the provider
+total.
 
-The gap came from the portal's own records lagging behind what the providers
-had already billed, and the screen did not say so. I added source labels so
-each card names where its figure comes from and how it relates to the other.
+The screen explained none of this. I added source labels so each card names
+where its figure comes from and how it relates to the other.
 
 <Figure
   src="/projects/ai-usage-portal/v2-sources.webp"
   alt="The lower half of the dashboard. Under the spend-by-platform bars a line reads: Provider consoles $1,301.43, portal records $925.44, $376.00 billed by a provider but not yet recorded here, so spend by division is understated."
-  caption="The line under the platform card: both sources, the difference, and what the difference means for the card beside it."
+  caption="The dashboard compares provider charges with the payments recorded in the portal."
 />
 
-The division card carries the matching line: "Top 5 of 6 divisions · $1,301.43
-in API spend across all of them".
-
-Two related finds in the same pass:
+The division card has a matching line: "Top 5 of 6 divisions · $1,301.43 in
+API spend across all of them".
 
 - A tooltip claimed the OpenRouter figures covered "the last 30 days". The code
   reads `Math.max(1, now.getUTCDate())`, which is month to date. I corrected the tooltip.
 - Spend on keys with no division recorded was billed to the company but assigned
-  to no division. It now has its own line, with a link to the screen that fixes it.
+  to no division. I gave it its own line, with a link to the screen where staff can assign one.
 
 <Panel
-  title="An “AI assistant” that called no model"
+  title="Why I renamed the AI assistant"
   src="/projects/ai-usage-portal/v2-quick-answers.webp"
   alt="The Quick answers panel open over the dashboard. Its empty state says answers are looked up in the portal's own price list, credit balances and guide pages, that no model is called and that nothing typed leaves the portal."
-  note="The panel's empty state now says what it does."
+  note="The empty state explains how answers are looked up."
 >
 
-A panel labeled AI assistant answered questions about pricing and credits.
-The code behind it, `app/api/assistant/route.ts`, is four regular expressions
-over the portal's own price list. No model is called and no request leaves the process.
+A panel labeled AI assistant answered questions about pricing and credits. It
+looked up answers in the portal's price list using four regular expressions.
+It did not call a model, and no request left the server.
 
-I renamed it Quick answers and put the behavior in the empty state. An
-orphaned provider-key kind, "Key for the AI assistant", went with it, along
-with the seed account behind it. It configured a model that was never called.
+I renamed it Quick answers and explained the lookup in the empty state. I also
+removed the unused "Key for the AI assistant" option and its sample account.
 
 </Panel>
 
@@ -175,119 +163,116 @@ with the seed account behind it. It configured a model that was never called.
 <Section
   eyebrow="Visual direction"
   title="I built the same dashboard twice"
-  lead="From a library of 134 design-system documents extracted from real products, I shortlisted four that fit a data-dense internal spend tool: Ramp, Mercury, Linear and Vercel."
+  lead="I compared Ramp, Mercury, Linear and Vercel, then built two versions of the dashboard using the same data and copy."
 >
-
-I built two of them out with the same content, figures and copy, so I could
-compare them directly.
 
 <Cards
   items={[
     [
       "A, ledger (after Ramp)",
-      "White canvas, stone panels, no shadows, one typeface at one weight, and color rationed to a single action.",
+      "Light gray panels on white with no shadows, one font weight, and a single accent color for the main action.",
     ],
     [
       "B, instrument (after Linear)",
-      "Dark canvas, a four-step surface ladder, hairlines, mono figures and dense rows. It rendered 13% shorter.",
+      "Four shades of dark gray, thin dividers, monospaced numbers and tighter rows. The same page rendered 13% shorter.",
     ],
   ]}
 />
 
-I chose A. A dark interface reads as a developer tool, like a monitoring
-console or a terminal. The software people use to reconcile money is usually
-light: bank statements, spreadsheets, accounting systems. Reconciliation is the
-hardest content in this product, and Ramp's two-tone split suits it.
+I chose the lighter version. Comparing the portal's totals with billing
+records is the hardest content in this product, and Ramp's two-tone text
+separates a figure from its qualifier.
 
 <Compare
   before="/projects/ai-usage-portal/v2-dashboard-prior.webp"
   after="/projects/ai-usage-portal/v2-dashboard.webp"
-  alt="The dashboard before and after the direction was applied: the earlier version with a blue chart line and blue figures, and the ledger version drawn in ink."
+  alt="The dashboard before and after the redesign: the earlier version with a blue chart line and blue figures, and the lighter version with dark lines and figures."
 />
 
-### What the direction cost
+### How I implemented the design
 
 <Table
   rows={[
-    ["Decision", "How it is held"],
-    ["One weight", "Headings, figures and labels all sit at 400. font-medium is written at 255 call sites, so the Tailwind scale maps --font-weight-medium to 400 instead. Emphasis stops being a weight in one place and can be reverted in one place"],
-    ["Hierarchy by ink", "A line that states a fact and then qualifies it splits into two tones. PageHeader does this for every page by splitting a subtitle at its first turn, and leaves single-statement lines in one tone. No wording changes"],
-    ["No panel shadows", "All four panel shadow tokens are none; depth is a surface step and a 1px hairline. One shadow survives, for the seven things that float: dialog, tooltip, command palette, chart tips"],
-    ["Color rationed", "Single-series chart data is drawn in ink: division bars, platform bars, subscription bars, the spend line. Blue is left for the primary action, selection and links, at 148 call sites, none of them data"],
-    ["Two radii", "6px for every control and 12px for every panel, mapped onto the rounded-lg and rounded-2xl classes the app already wrote"],
+    ["Decision", "How I implemented it"],
+    ["One weight", "Headings, figures and labels all use weight 400. font-medium appears in 255 places, so I mapped --font-weight-medium to 400 in the Tailwind scale. I can revert it in one place"],
+    ["Two text colors", "PageHeader shows the main point of a subtitle in darker text and the qualifier in gray. Short subtitles use one color. I did not change the wording"],
+    ["No panel shadows", "I removed shadows from panels and used a 1px border. The seven floating elements, such as dialogs, tooltips and the command palette, still have a shadow"],
+    ["Blue for actions only", "Single-series charts use dark lines and bars. I reserved blue for primary actions, selected items and links"],
+    ["Two radii", "6px for every control and 12px for every panel, mapped onto the rounded-lg and rounded-2xl classes the app already used"],
   ]}
 />
 
-The forecast used to be more prominent than the actual spend. Now $925.44 spent reads at full
-strength, and the $2,868.85 forecast is a step down with a dashed chart line.
+The forecast used to be more prominent than the actual spend. I made the
+$925.44 already spent more prominent and used a dashed line for the $2,868.85
+forecast.
 
 ### Contrast
 
-The token file states that the faintest text clears 4.5:1 on every surface it
-can appear on. I measured candidates against both the white canvas and the
-stone panel before choosing one.
+I checked the lightest text color on both the white page and the gray panels
+before choosing one.
 
 <Table
   rows={[
-    ["Ink", "On #ffffff", "On #f4f2f0"],
+    ["Text color", "On #ffffff", "On #f4f2f0"],
     ["#5f5e5c", "6.48", "5.80"],
     ["#6d6c6b, used", "5.24", "4.69"],
     ["#767571", "4.61", "4.13, fails"],
   ]}
 />
 
-Ramp's own muted ink, #6d6c6b, passes on both. The step above it does not, so
-I did not use it.
+I chose #6d6c6b, Ramp's own muted gray, because it cleared 4.5:1 on both
+backgrounds. The next lighter gray did not.
 
 </Section>
 
 <Section
   paper
   eyebrow="Motion"
-  title="Four motion fixes, and one thing left alone"
-  lead="I reviewed the motion against a design-engineering checklist."
+  title="Dialog, tooltip and hover behavior"
+  lead="I fixed four things about how dialogs, tooltips and table rows move."
 >
 
 <Table
   rows={[
     ["Before", "After", "Why"],
-    ["Dialog closed with return null", "u-dialog-out, unmounted after 150ms", "A panel that fades in and then vanishes in one frame looks broken"],
-    ["Tooltip used @keyframes", "transition with @starting-style", "Sweeping a row of chart markers restarted the keyframe at every point; a transition retargets from where it is"],
-    ["Tooltip scaled from its center", "transform-origin: var(--tip-origin)", "The position code already knew which side it opened on, so it grows out of the thing it describes"],
-    [".u-row:hover ungated", "@media (hover: hover) and (pointer: fine)", "On touch, a tap leaves hover stuck on the row, which then reads as the current one"],
+    ["Dialog closed with return null", "u-dialog-out, unmounted after 150ms", "The dialog faded in but disappeared in a single frame"],
+    ["Tooltip used @keyframes", "transition with @starting-style", "Moving across a row of chart markers restarted the animation at every point. A transition continues from the current position"],
+    ["Tooltip scaled from its center", "transform-origin: var(--tip-origin)", "The tooltip now scales from the side where it opens, next to its marker"],
+    [".u-row:hover ungated", "@media (hover: hover) and (pointer: fine)", "On a touchscreen, a tap left the hover style on the row, so it looked selected"],
   ]}
 />
 
-Exit is faster than entry: 200ms in, 150ms out.
+Dialogs open in 200ms and close in 150ms.
 
-The ⌘K command palette has no open animation, and I left it alone. It is a
-keyboard action used many times a day, and animating those makes an interface
-feel slow.
+I kept the command palette instant so people can start typing as soon as they
+press ⌘K.
 
-The lint rule `react-hooks/set-state-in-effect` caught my first version of the
-dialog exit. Reworking `leaving` into a derived value instead of stored state
-also made close-then-open cancel cleanly without a second render.
+The lint rule `react-hooks/set-state-in-effect` flagged my first version of the
+dialog exit. I changed `leaving` from stored state to a derived value, which
+also fixed closing and reopening a dialog quickly.
 
 </Section>
 
 <Section
-  eyebrow="Worst-case data"
-  title="Testing with worst-case data"
-  lead="A development-only DEMO_DATASET switch feeds the interface its worst case. It returns null in production."
+  eyebrow="Test data"
+  title="Testing with long, missing and very large values"
+  lead="I tested the layout with long names, missing descriptions, large amounts and lists of up to 1,000 rows."
 >
 
-The worst case is a 69-character division name, a 79-character email, a
+The test set has a 69-character division name, a 79-character email, a
 one-character name, an empty description, 9,876,543,210 tokens, $12,480.50,
-and the boundaries at 0, 1 and 1,000 rows.
+and lists of 0, 1 and 1,000 rows. A development-only `DEMO_DATASET` switch
+loads it. The switch returns null in production.
 
-That pass found a bug I had introduced myself. The visually hidden tables
+The test found a bug I had introduced. The visually hidden tables
 behind each chart laid out at 565px of content width: `display: table` treats
 `width: 1px` as a minimum and ignores `overflow: hidden`, so four pages
 scrolled sideways on a phone. Wrapping each table in a block element fixed it.
 
-It also found a sidebar that overflowed its own viewport. Narrowing it from
-248px to 224px wrapped a nav item onto two lines, and the scroll region could
-not shrink because a `flex-1 overflow-y-auto` child had no `min-h-0`.
+It also found a sidebar that ran past the bottom of the screen. When I
+narrowed it from 248px to 224px, one nav item wrapped onto two lines, and the
+scroll area could not shrink because a `flex-1 overflow-y-auto` child had no
+`min-h-0`.
 
 <Demo
   src="/projects/ai-usage-portal/clip-divisions.mp4"
@@ -300,7 +285,7 @@ not shrink because a `flex-1 overflow-y-auto` child had no `min-h-0`.
 <Section
   paper
   eyebrow="Verification"
-  title="Ten pages, four combinations, every run"
+  title="Testing 10 pages in light and dark mode"
   lead="I ran the checks in headless Chrome over the DevTools Protocol, with no added dependencies."
 >
 
@@ -315,42 +300,37 @@ not shrink because a `flex-1 overflow-y-auto` child had no `min-h-0`.
   ]}
 />
 
-Standing checks that hold at zero: `transition: all`, entries from `scale(0)`,
-`ease-in` on interface motion, transitions over 300ms outside dialogs,
-hard-coded hex in components, uppercase tracked labels, and any weight other
-than 400.
+I also check the code for hard-coded colors, font weights other than 400,
+`transition: all`, and transitions longer than 300ms outside dialogs. None
+appear.
 
-Deleting two font files nothing referenced took 140KB off what the app serves.
+I removed two unused font files totaling 140KB.
 
 </Section>
 
 <Section
   eyebrow="What I learned"
   title="Numbers from different sources need labels"
-  lead="The 56% report and the three disagreeing dashboard figures had the same cause: numbers from different sources were shown as if they came from one."
+  lead="The monthly report included older payments. On the dashboard, the totals differed because they covered different records."
 >
 
-In both cases the fix was to show where a figure comes from: the query's date
-scope in the report, and a source label on each dashboard card so staff can see
-why two totals differ.
+These were two different problems. I wanted staff to be able to check both the
+date range and the source of a total.
 
 ### What I would do next
 
-- The two-tone split is mechanical where a subtitle has a clear turn. Lines
-  without one stay in a single tone, and a few of those would read better
-  rewritten than left alone.
-- Multi-currency needs more work. Every division row carries dollars, won and
-  an estimated conversion, and the conversion is still presented as ordinary
-  meta text.
-- The reconciliation lines explain the gap. They do not yet offer the one
-  action that closes it.
+- I'd rewrite the subtitles where the automatic color split makes the main
+  point hard to find.
+- Every division row shows dollars, won and an estimated conversion. I'd label
+  the conversion more clearly so staff can tell it apart from the original
+  charge.
+- I'd let staff review the missing charges directly from the dashboard.
 
 ### How I used AI
 
-I built the original internal portal during the internship. Later I used
-Claude Code to help convert it into a safe public demo: codebase review,
-repetitive refactoring, translation, synthetic data generation and testing
-support. I defined the requirements, reviewed the changes, tested locally and
-made the final decisions.
+I built the internal tool at SparkLabs. For the public demo, I used Claude
+Code to review and refactor code, translate text, generate sample data and
+help with testing. I set the requirements, reviewed the changes and tested the
+demo locally.
 
 </Section>

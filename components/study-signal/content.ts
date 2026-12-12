@@ -1,10 +1,11 @@
 /**
  * The words and facts of the StudySignal case study.
  *
- * Everything here is taken from the team's own material: the course workbook
+ * The facts here are taken from the team's own material: the course workbook
  * ("Group 2: Student Life") and the three-page design journey poster
- * ("Team 2 Student Life"). Quotes are verbatim. Nothing is rounded up, and
- * where the material does not say something, neither does this file.
+ * ("Team 2 Student Life"). Quotes and morals are verbatim. The interview
+ * notes, the "learned" lines under testing and the open questions are my
+ * plainer restatements, kept to what the material supports.
  */
 
 export const ASSETS = "/projects/study-signal";
@@ -52,6 +53,8 @@ export type Interview = {
   who: string;
   quote: string;
   moral: string;
+  /** Shown in place of the moral where the moral goes past what the quote says. */
+  note?: string;
   sketch?: { src: string; width: number; height: number; alt: string };
 };
 
@@ -85,6 +88,7 @@ export const INTERVIEWS: Interview[] = [
     quote:
       "When I’m with other people who are also doing their work, it makes it a lot easier.",
     moral: "Focus depends on managing energy and knowing when to take a break.",
+    note: "Allison found it easier to work when the people around her were studying too.",
     sketch: {
       src: `${ASSETS}/sketch-allison.webp`,
       width: 840,
@@ -128,6 +132,7 @@ export const INTERVIEWS: Interview[] = [
       "Seeing other people studying helps so I feel like I can focus and mirror them.",
     moral:
       "A space that feels comfortable does not always support focus. The right environment offers motivation while keeping temptations out of reach.",
+    note: "Carly said seeing others study helped her settle into her own work.",
   },
   {
     title: "Leaving Home to Focus, Only to Get Pulled Back by a Phone",
@@ -212,7 +217,7 @@ export const HMW_CHOSEN =
 export const FIRST_CONCEPT: [string, string][] = [
   [
     "Smart conversation tracker",
-    "A built-in sound sensor detects sustained noise during focus periods and uses a subtle LED light to remind the group when conversations are getting too long.",
+    "In our first sketch, a sound sensor would trigger a light if the room stayed noisy during a focus session.",
   ],
   [
     "Individual focus signals",
@@ -285,19 +290,19 @@ export const TESTING: { who: string; said: string; learned: string; change: stri
   {
     who: "Lucy",
     said: "Prefers physical over digital reminders, which are easy to dismiss.",
-    learned: "Shared, visible reminders may be harder to ignore and thus encourage focus.",
+    learned: "A shared, visible reminder may be harder to dismiss than a notification.",
     change: "Green, yellow and red status cues, paired with a shared Refocus button.",
   },
   {
     who: "Carly",
     said: "Noise is not an accurate measure of group focus levels.",
-    learned: "Productive discussion in teamwork can be mistaken for distraction.",
+    learned: "A group working through a problem together can be just as loud as a group chatting during a break.",
     change: "Separate Focus, Collaborate and Break modes.",
   },
   {
     who: "Maanya",
     said: "Some indicators and buttons were confusing on the product.",
-    learned: "Product features should fit natural study rhythms, like the Pomodoro technique.",
+    learned: "We needed to make it clearer what each button did and how much time was left.",
     change: "Clearer progress display and interactions, and a customizable timer.",
   },
 ];
@@ -310,7 +315,7 @@ export const JOURNEY: [string, string][] = [
 ];
 
 export const OPEN_QUESTIONS: [string, string][] = [
-  ["Reminders", "Can light and noise reminders help without becoming another distraction?"],
-  ["Context", "Can the device handle background noise and differentiate productive conversation?"],
-  ["Behavior", "Will groups actually refocus and respond to cues during real study sessions?"],
+  ["Reminders", "Will students notice the light without losing focus?"],
+  ["Modes", "When do groups switch between Focus and Collaborate, and who makes that call?"],
+  ["Behavior", "Will groups refocus when the light changes during a real study session?"],
 ];

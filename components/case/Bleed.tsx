@@ -80,7 +80,7 @@ export function BleedOpen({
 }: {
   facts: [string, string][];
   summary: string;
-  brief?: { problem: string; did: string; result: string };
+  brief?: { problem: string; did: string; result: string; resultLabel?: string };
   results?: { value: string; label: string }[];
 }) {
   return (
@@ -103,7 +103,7 @@ export function BleedOpen({
             <dd>{brief.did}</dd>
           </div>
           <div>
-            <dt>Where it ended up</dt>
+            <dt>{brief.resultLabel ?? "Public demo"}</dt>
             <dd>{brief.result}</dd>
           </div>
         </dl>

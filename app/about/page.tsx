@@ -17,39 +17,88 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-const EXPERIENCE: [role: string, where: string, when: string, what: string][] = [
+const EXPERIENCE: [role: string, where: string, when: string, what: string[]][] = [
   [
     "Founding intern",
     "Wai",
     "Oct 2026 to present",
-    "Design the templates for the team's Instagram posts in Figma, plan recurring series from how earlier posts performed, and check health claims against primary sources.",
+    [
+      "Designed carousel templates in Figma for the team's Instagram posts, and produced a Reel that earned 443K views in its first 24 hours.",
+      "Analyzed engagement on wellness posts to develop five recurring series on health AI, medical discoveries and nutrition, and verified health claims against primary sources.",
+    ],
   ],
   [
     "Software engineering intern",
     "SparkLabs",
     "Jul to Aug 2026",
-    "Built three internal tools as the sole developer, for mentor matching, AI spending and tender screening, working with the staff who use them to define what each one had to do.",
+    [
+      "Built three internal tools for mentor matching, AI spending tracking and procurement screening in TypeScript, React, Next.js, Supabase and Vercel, working with staff to define requirements and improve the tools through testing and feedback.",
+      "Developed the interface staff used to review mentor matches and schedule meetings across a network of 230+ portfolio companies and 300+ program teams.",
+      "Built an AI spending portal that combined billing data from eight vendors across seven departments, and identified a reporting error that overstated monthly spend by 56%.",
+      "Implemented a procurement screening pipeline that processed 2,000+ postings a week, and compared four language models to reduce false positives from four to zero across six test cases.",
+    ],
   ],
   [
     "Art intern",
     "ISEA2025",
     "Mar to Jul 2025",
-    "Coordinated exhibition installation and venue operations with artists and organizers across several sites, and was the on-site contact for scheduling and setup.",
+    [
+      "Coordinated exhibition installation and venue operations with artists and organizers across multiple sites.",
+    ],
   ],
   [
     "Website designer and board member",
     "Hwarang Youth Foundation",
     "Jan 2022 to Sep 2025",
-    "Redesigned the site's visuals and navigation so program information was easier to find, and mentored high school students leading community projects.",
+    [
+      "Redesigned the website's visuals and navigation to make program information easier to find.",
+      "Mentored high school students leading community projects, and coordinated sustainability initiatives including Earth Hour campaigns, beach cleanups and carbon-reduction activities.",
+    ],
+  ],
+];
+
+const PROJECTS: [name: string, kind: string, when: string, href: string, what: string[]][] = [
+  [
+    "Capsule",
+    "Interactive portfolio website",
+    "Nov to Dec 2026",
+    "/work/portfolio",
+    [
+      "Built this site in Next.js, React, TypeScript and GSAP. Visitors browse projects by scrolling or by dragging the handle of a capsule machine.",
+      "Standardized typography, spacing and animation across eight pages, and wrote scripts to test page layouts and navigation at desktop and mobile widths.",
+    ],
+  ],
+  [
+    "StudySignal",
+    "Product design and user research, UC Berkeley Haas",
+    "Aug to Dec 2026",
+    "/work/study-signal",
+    [
+      "Designed a shared study device with four classmates to help students manage study sessions and breaks.",
+      "We redesigned the device around separate focus, collaboration and break modes after prototype testing showed that noise level alone could not tell a productive discussion from a distraction.",
+      "Created product renders and animations in Higgsfield to show how the device and its companion app would work.",
+    ],
   ],
 ];
 
 const TOOLS: [string, string][] = [
-  ["Design", "Figma, Illustrator, Photoshop, InDesign, Blender, SketchUp"],
-  ["Code", "TypeScript, JavaScript, Python, SQL, R"],
-  ["Frameworks and data", "React, Next.js, PostgreSQL, Supabase"],
-  ["Languages", "Korean (native), English (fluent)"],
+  ["Programming", "TypeScript, JavaScript, Python, SQL, Xojo, R"],
+  ["Frameworks and data", "React, Next.js, PostgreSQL, Supabase, Tailwind CSS, GSAP"],
+  ["AI and tools", "OpenAI API, Anthropic API, Gemini API, Vercel, Google Cloud, Git, GitHub, Claude Code"],
+  ["Design", "Figma, InDesign, Illustrator, Photoshop, SketchUp, Blender, Higgsfield"],
+  ["Languages", "English (fluent), Korean (native)"],
 ];
+
+/** The points under one role or project, one line each. */
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-2 max-w-[38rem] space-y-2 leading-[1.5] text-mist-dim">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * Who made the site. On the home page this used to come out of a capsule;
@@ -70,10 +119,10 @@ export default function About() {
           software engineering intern at SparkLabs.
         </p>
         <p>
-          At SparkLabs, I kept coming back to the same question. If someone
-          saw a mentor match or a spending total that looked off, how could
-          they check it? I designed the tools so staff could see why a mentor
-          ranked highly or which payments added up to a total.
+          At SparkLabs, I wanted staff to be able to check a result that looked
+          off. For a mentor match, that meant showing why someone ranked
+          highly. For a spending total, it meant showing which payments were
+          included.
         </p>
       </div>
 
@@ -88,13 +137,15 @@ export default function About() {
           <ul className="mt-2 space-y-1 leading-[1.5] text-mist-dim">
             <li>B.A. in Art Practice</li>
             <li>Intended second major in Data Science</li>
+            <li>GPA 3.988 / 4.00</li>
             <li>Transferred from UC Irvine</li>
           </ul>
           <p className="mt-4 max-w-[38rem] text-[0.9375rem] leading-[1.5] text-mist-faint">
             Coursework includes Introduction to Data Science, Computational
-            Structures in Data Science, Innovation and Design Thinking in
-            Business, Electro-Crafting, and Advanced Digital Media: Computer
-            Graphics Studio.
+            Structures in Data Science, Statistics, Linear Algebra and
+            Differential Equations, Innovation and Design Thinking in Business,
+            Electro-Crafting, and Advanced Digital Media: Computer Graphics
+            Studio.
           </p>
         </Row>
 
@@ -108,7 +159,25 @@ export default function About() {
                   </p>
                   <p className="meta">{when}</p>
                 </div>
-                <p className="mt-2 max-w-[38rem] leading-[1.5] text-mist-dim">{what}</p>
+                <Points items={what} />
+              </li>
+            ))}
+          </ul>
+        </Row>
+
+        <Row label="Projects">
+          <ul className="space-y-9">
+            {PROJECTS.map(([name, kind, when, href, what]) => (
+              <li key={name}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <p className="text-[1.1875rem] leading-[1.35] text-mist md:text-[1.3125rem]">{name}</p>
+                  <p className="meta">{when}</p>
+                </div>
+                <p className="meta mt-1">{kind}</p>
+                <Points items={what} />
+                <Link href={href} className="link link-bare mt-4 inline-block">
+                  Read the case study
+                </Link>
               </li>
             ))}
           </ul>
@@ -123,11 +192,9 @@ export default function About() {
             <p className="meta">Mar to Nov 2025</p>
           </div>
           <p className="mt-2 max-w-[38rem] leading-[1.5] text-mist-dim">
-            A research paper on how color, signage, architecture and spatial
-            design work as tools of urban branding. It compares the decentralized,
-            neighborhood-led planning of Los Angeles with the centralized,
-            top-down standards of Seoul, using an original online survey of
-            residents and non-residents alongside planning policy.
+            I surveyed residents and nonresidents and reviewed planning
+            policies to compare how Los Angeles and Seoul use color, signage
+            and architecture to shape each city's identity.
           </p>
           <a
             href="/papers/visual-aesthetics-urban-branding.pdf"

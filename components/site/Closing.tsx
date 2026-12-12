@@ -35,8 +35,7 @@ export function Closing() {
         That’s the last capsule
       </h2>
       <p className="mx-auto mt-6 max-w-[30rem] text-[1.1875rem] leading-[1.4] text-mist-dim md:text-[1.3125rem]">
-        If one of these is close to something you are building, I would like to
-        hear about it.
+        If you’re working on something similar, I’d love to hear about it.
       </p>
 
       <a href={`mailto:${CONTACT.email}`} className="pill mt-9">

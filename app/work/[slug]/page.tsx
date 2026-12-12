@@ -225,7 +225,7 @@ export default async function CaseStudy({ params }: Props) {
                 Try it yourself
               </p>
               <p className="mt-3 text-mist-dim">
-                The demo runs in your browser on synthetic records.
+                Try the demo with sample data.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href={project.live} target="_blank" rel="noreferrer" className="pill">

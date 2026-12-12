@@ -19,7 +19,6 @@ import { ScrubFilm } from "./ScrubFilm";
 function From({ children }: { children: React.ReactNode }) {
   return (
     <p className="ss-rise mt-8 max-w-[36rem] border-l border-rule pl-4 text-[0.9375rem] leading-[1.45] text-mist-dim">
-      <span className="text-mist">From the research. </span>
       {children}
     </p>
   );
@@ -29,20 +28,20 @@ const FORM = [
   {
     src: `${ASSETS}/hero.webp`,
     alt: "The device from the front: a rounded pebble in gray knit fabric, with a tilted black glass screen and a green ring of light around it.",
-    title: "A pebble",
-    body: "A rounded square with no front edge to speak of, small enough to sit between laptops.",
+    title: "A rounded body",
+    body: "We designed the rounded body to fit between laptops.",
   },
   {
     src: `${ASSETS}/rear.webp`,
     alt: "The device from behind and to the side, showing the knit fabric body and a single USB-C port near the base.",
-    title: "Knit, and one port",
-    body: "Gray knit fabric all the way around. The only opening is a USB-C port at the back.",
+    title: "Knit fabric and a USB-C port",
+    body: "Gray knit fabric covers the body. The only opening is a USB-C port at the back.",
   },
   {
     src: `${ASSETS}/macro.webp`,
     alt: "Close view of the light ring where it meets the knit fabric and the black glass.",
     title: "The ring",
-    body: "A band of light between the fabric and the glass. It is the part you read from across the table.",
+    body: "A band of light between the fabric and the glass.",
   },
 ];
 
@@ -54,12 +53,12 @@ export function Product() {
         poster={`${ASSETS}/orbit-poster.webp`}
         alt="The camera moves around the device on a black ground. Its ring glows green."
         eyebrow="The product"
-        title="One signal, in the middle of the table"
+        title="A shared timer for the middle of the table"
         screens={3}
         beats={[
           {
-            title: "It belongs to the table, not to a person",
-            body: "Across all three prototype interviews, a physical, shared device was the part people valued. So it is one object the whole group looks at.",
+            title: "One timer for the whole group",
+            body: "The three students who tried the paper prototype all valued having a physical, shared device, so we kept one object for the whole group.",
             accent: "var(--ss-focus)",
             still: {
               src: `${ASSETS}/dark-green.webp`,
@@ -67,13 +66,13 @@ export function Product() {
             },
           },
           {
-            title: "A screen tilted up at everyone",
-            body: "Black glass, leaning back so it reads from any seat. Mode, time left, and one button.",
+            title: "An angled screen",
+            body: "We angled the screen so people around the table could see the mode and time left. It has one button.",
             accent: "var(--ss-focus)",
           },
           {
-            title: "And a ring of light around it",
-            body: "The ring says what the screen says, to people who are not looking at the screen.",
+            title: "A ring of light",
+            body: "The light shows the current mode from across the table.",
             accent: "var(--ss-focus)",
           },
         ]}
@@ -111,7 +110,7 @@ export function Product() {
             className="h-auto w-full rounded-2xl md:rounded-3xl"
           />
           <figcaption className="meta mt-4 leading-[1.45]">
-            From a seat across the table. The ring reads before the screen does.
+            The light ring seen from across the table.
           </figcaption>
         </figure>
       </div>
@@ -120,13 +119,13 @@ export function Product() {
       <Section
         accent="focus"
         eyebrow="Three modes"
-        title="Talking is not the problem"
-        lead="Three ways of working together, each with its own color and its own length of time."
+        title="Focus, Collaborate and Break"
+        lead="Three modes, each with its own color and timer length."
       >
         <From>
-          Carly pointed out that noise is not an accurate measure of focus:
-          productive discussion can be mistaken for distraction. So the device
-          does not listen. The group tells it what kind of time this is.
+          Carly pointed out that a loud conversation could be part of the
+          work. We dropped the sound sensor and let groups choose Focus,
+          Collaborate or Break.
         </From>
         <Film
           src={`${ASSETS}/colors.mp4`}
@@ -144,8 +143,8 @@ export function Product() {
       <Section
         accent="break"
         eyebrow="A session"
-        title="Why it is called Signal"
-        lead="Four moments, from sitting down to a break that has run long. Press one."
+        title="One study session"
+        lead="Choose a moment to see how the timer changes during a session."
       >
         <Session />
       </Section>

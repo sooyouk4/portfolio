@@ -4,27 +4,27 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 3
-outcome: "Worst text contrast 4.80:1"
+outcome: "Minimum text contrast 4.80:1 in light mode"
 also: "/projects/bidsight/v3-rationale.webp"
 tint: "clay"
 layout: "bleed"
-summary: "Bidsight helps staff decide which public tenders to pursue. Each score links back to the passage that supports it."
-hook: "Public tender portals publish far more than any one firm can read"
-tagline: "Screening for public tenders,"
-taglineAccent: "with the passage behind every score"
+summary: "Bidsight helps staff decide which public tenders to pursue. Reviewers can see how each score was calculated."
+hook: "With so many tenders to review, it was hard to keep track of why the team passed on one"
+tagline: "How Bidsight helps staff decide"
+taglineAccent: "which tenders to pursue"
 results:
   - value: "4.80:1"
-    label: "worst text contrast in light mode. WCAG needs 4.5"
+    label: "minimum text contrast in light mode"
   - value: "0.0038"
-    label: "worst layout shift on any page, on Slow 4G"
+    label: "highest layout shift on any page, on Slow 4G"
   - value: "16"
     label: "page loads with no sideways overflow and no console errors"
   - value: "6"
-    label: "defects found by sweeps and worst-case data"
+    label: "issues found during layout and data testing"
 brief:
-  problem: "Public tender portals publish far more than any one firm can read, and discard decisions made by hand are inconsistent and unrecorded."
-  did: "Built the pipeline as the sole developer: collect, parse, score, route to review. Then took the public demo through three passes: one that limited color to a single chart, a restructure based on Ramp's design system, and a motion review."
-  result: "A public demo on fictional data, scored by deterministic rules. Its state is held in memory."
+  problem: "When staff reviewed tenders manually, they did not always record why they passed on one."
+  did: "I built the pipeline that collects tender notices, reads attachments and scores each opportunity. In the public demo, I redesigned the review queue so staff could compare scores and deadlines together."
+  result: "The demo uses fictional tenders and fixed scoring rules. Review decisions can reset when the server restarts or a different instance handles a request."
 cover: "/projects/bidsight/v3-dashboard.webp"
 coverDark: "/projects/bidsight/v3-dashboard-dark.webp"
 coverAlt: "The Bidsight dashboard: a chart of score against closing date, a strip of five counts, and the list of screened tenders as rows on a white page."
@@ -40,79 +40,71 @@ stack:
 
 <Section
   eyebrow="The problem"
-  title="Most tenders have to be discarded quickly"
-  lead="Public tender portals publish far more than any one firm can read. The work is discarding the great majority that is irrelevant fast enough to leave time for the rest."
+  title="Finding the tenders that need a closer look"
+  lead="Staff spent hours reading tender notices to find the few worth pursuing."
 >
 
-Done manually this takes hours, and the discard decisions are
-inconsistent and unrecorded, so nobody can tell later whether a missed
-opportunity was a judgment call or an oversight.
-
-Bidsight automates the pipeline, and I built it as the sole developer during my
-software engineering internship at SparkLabs. Most of the design work went
-into what happens after scoring: a reviewer has to be able to tell when to
-override an automated score.
+If an opportunity was missed, it was hard to tell whether someone had ruled it
+out or simply overlooked it. Bidsight collects and scores the notices. I wanted
+reviewers to see enough evidence to question a score.
 
 <Spec
   rows={[
-    ["Intake", "A whole-range sweep across services tenders in the date window, then a per-keyword title search as a second pass, because the sweep can be truncated by the portal's response limit"],
+    ["Intake", "I search for service tenders by date, then search titles by keyword to catch tenders the portal's result limit may have left out"],
     ["Parsing", "Attached statements of work, cost breakdowns and evaluation criteria are read locally from PDF, XLSX, DOCX, HWPX and ZIP. A legacy .hwp file, which the demo cannot generate, is marked as simulated on screen"],
-    ["Screening", "6 criteria × 5 points = 30, scored against a written rubric, with the supporting quotation captured per criterion"],
+    ["Screening", "6 criteria × 5 points = 30, scored against a written rubric, with the supporting passage saved for each criterion when there is one"],
     ["Review", "Grade and decision state per tender, team comments for and against, and an Excel export"],
     ["Calibration", "Past bids and their published awards are compared against the grade the rubric gave them"],
   ]}
 />
 
 <Note>
-Everything shown is the public demo: fictional agencies, tenders and documents.
-It scores with deterministic rules and no model runs anywhere in it. It keeps
-an in-memory store of fixtures, with no database and no network calls.
+Everything shown is the public demo. It uses fictional agencies, tenders and
+documents. Fixed rules score the tenders, and the server stores decisions in
+memory.
 </Note>
 
 </Section>
 
 <Section
   eyebrow="The core decision"
-  title="A missing attachment is not scored as zero"
-  lead="On-site obligations, KPIs and staff-cost ratios only ever appear in the attachments, and attachments are not always readable."
+  title="How I score a tender when an attachment is missing"
+  lead="Some tenders list on-site requirements, KPIs and staff-cost ratios only in their attachments, and an attachment is not always readable."
 >
 
-The simple options are to score an unreadable criterion as zero or to give it a
-default middle value. Both turn "we don't know" into a number that looks like a
-finding.
-
-Instead an unevidenced criterion is left unscored and **dropped from the
-denominator**. That is why the maximum is not always 30: a tender whose
-documents answered every criterion is graded out of 30, and one with an
-unreadable attachment is graded out of less. The smaller denominator tells the
-reviewer that part of the tender could not be read.
+If I could not verify a requirement, giving it zero would make the tender look
+worse than it might be. I left that criterion unscored and removed it from the
+maximum. If five of six criteria have evidence, the tender is graded out of 25
+instead of 30. The smaller maximum tells the reviewer that part of the tender
+could not be read.
 
 <Demo
   src="/projects/bidsight/film-rationale.mp4"
   poster="/projects/bidsight/film-rationale-poster.webp"
   alt="A film of the demo: a tender is opened in place to where it scores lowest, then its criteria are opened: a score for each with its basis beside it, quoted from the document where there is one, and a note that a criterion with no evidence is left unscored. Then the list is switched to its table view."
-  caption="Every criterion score states its basis, and where that basis is a document, the sentence is quoted."
+  caption="Reviewers can open a score to see the calculation or the passage that supports it."
 />
 
 </Section>
 
 <Section
   paper
-  eyebrow="Two more decisions"
-  title="Staff decide what gets reviewed and what a score means"
-  lead="Two tiers of keyword, a rubric kept as a document, and a calibration screen that reports its own sample size."
+  eyebrow="Screening rules"
+  title="How staff adjust the screening rules"
+  lead="Staff can change the keywords and the scoring rubric from Settings, without a code change."
 >
 
 <Panel
-  title="Two tiers of keyword"
+  title="Core and broad keywords"
   src="/projects/bidsight/v3-keywords.webp"
   alt="The keyword settings: core keywords with their spelling variants and a count of the open tenders each one catches, and the broad tier below."
-  note="A live count shows how many open tenders each keyword is currently catching, so the cost of a keyword is visible before it is added."
+  note="Each keyword shows how many open tenders it currently matches."
 >
 
-Core keywords are always reviewed. Broad ones only guarantee collection, and
-whether the tender is in scope is left to the screener. The net stays wide
-without the review list becoming noise.
+When "global" was a core keyword, school trips and tax filings ended up in the
+review queue. Now a core keyword always sends a tender to review. A broad
+keyword only collects it, and screening decides whether it is in scope. The
+settings screen gives that example as the reason for the two groups.
 
 </Panel>
 
@@ -125,9 +117,8 @@ without the review list becoming noise.
   note="The rubric includes its own rules of evidence: use the attachment first, the metadata second, and record that the attachment was unavailable rather than guessing."
 >
 
-The scoring standard lives in versioned Markdown that the engine reads on every
-run. Changing what a 5 means for contract value is a document edit: no code
-change, no deploy.
+The scoring rules read a versioned Markdown file on each run. Staff can edit
+the contract value threshold there without redeploying the app.
 
 Three of the six criteria (submission window, contract value and headcount) are
 computed exactly in `lib/scoring.ts`, with thresholds taken from the
@@ -139,80 +130,63 @@ source, so the document cannot say 14 days while the code measures 10.
 <Panel
   src="/projects/bidsight/v3-calibration.webp"
   alt="Past tenders listed with their result and who they were awarded to, under the heading What the past results say about the rubric."
-  note="Calibration. Past tenders with their result, and the screen's own statement that the sample is too small."
+  note="Calibration. Past tenders with their result, and a note that the sample is too small."
 >
 
-The calibration screen compares the rubric's grades against real outcomes. When
-the sample is too small it says so instead of drawing a conclusion: only six
-settled results so far, too few to change the rubric on.
+The calibration screen compares the rubric's grades with past results. In the
+demo those are six sample outcomes, and the screen notes that six is too few
+to adjust the rubric.
 
 </Panel>
 
-<Quote>
-Treating a word like "global" as core once filled the review list with school
-trips and tax filings.
-</Quote>
+### What fixed rules cannot judge
 
-That line is recorded in the interface itself, as the reason for the two tiers.
-
-### What a deterministic screener cannot do
-
-I made the screener deterministic so the same tender always gets the same
-score for the same stated reasons. The trade is that it cannot read nuance. It
-can report that a tender closes in nine days and asks for four people on site.
-It cannot know that a buying authority is difficult to work with. So every
-score is shown with its reasons, and every decision to bid is made by a person.
+I used fixed rules so the same tender always gets the same score for the same
+reasons. The rules can check a deadline or count the staff a tender requires.
+They cannot tell whether an agency is difficult to work with. Reviewers make
+the final call.
 
 </Section>
 
 <Section
-  eyebrow="The first design pass"
-  title="Thirty-six colored chips and no emphasis"
-  lead="An earlier pass had already removed the emoji labels and gradients. What was left had no clear emphasis."
+  eyebrow="First redesign"
+  title="Comparing scores and deadlines"
+  lead="I had used a different color for each of the six criteria on every card. With six tenders on screen, that added up to 36 colored labels."
 >
 
-Color was spread across the whole interface. There were thirty-six tinted
-chips, six criteria per card with a different hue each, five stat figures in
-five colors, and a three-band color scale in Portfolio. None of the colors
-carried meaning, and the screen did not answer what a reviewer opens it to find
-out: whether the tenders that score well are the ones about to close.
-
-In this pass I gave color one place to appear, a single chart, and made
-everything else quiet enough for it to read.
+The five summary figures had five colors as well, and Portfolio had a
+three-color scale. None of the colors carried meaning, and I still could not
+tell which high-scoring tenders were due soon. I limited color to a single
+chart.
 
 ### One chart
 
-Each tender in the work queue has two facts that matter together: its score and
-its closing date. They were spread across six chips per card, so neither was
-easy to read. The rail puts them on one axis. Position is the closing date,
-height is the score, and the accent color is used only for tenders worth
-bidding on: 70% or better.
-
-Position already shows urgency, so the week that forces a decision is a shaded
-region instead of a color on every mark inside it.
+Each bar represents a tender. Its position shows the closing date and its
+height shows the score. I highlighted tenders scoring at least 70% and shaded
+the next seven days.
 
 <Figure
   src="/projects/bidsight/v3-rail.webp"
   height={216}
-  alt="The rail: six bars along a four-week axis, each as tall as its score. Three are in the accent color, at 12, 16 and 21 days. The first week is shaded and holds one gray bar."
-  caption="What the rail says without reading a single row: three strong tenders at 12, 16 and 21 days, and nothing good shuts this week."
+  alt="The chart: six bars along a four-week axis, each as tall as its score. Three are in the accent color, at 12, 16 and 21 days. The first week is shaded and holds one gray bar."
+  caption="Three tenders meet the recommendation threshold. They close in 12, 16 and 21 days, so none is due this week."
 />
 
-Of everything in this project, the rail is the part I am most satisfied with,
-because one change answered both the design problem and the product question.
+This is my favorite part of the dashboard. I can see which tenders are worth
+reviewing this week without opening each one.
 
 <Demo
   src="/projects/bidsight/clip-filter.mp4"
   poster="/projects/bidsight/clip-filter-poster.webp"
-  alt="A film of the Tenders screen: the Recommended, Closing soon and Going ahead counts are pressed in turn, and each time the list below and the rail above show only those tenders."
-  caption="Each count is also a filter. Pressing one narrows the list and the rail together."
+  alt="A film of the Tenders screen: the Recommended, Closing soon and Going ahead counts are pressed in turn, and each time the list below and the chart above show only those tenders."
+  caption="Select a count to filter both the chart and the list."
 />
 
 <Compare
   before="/projects/bidsight/dashboard.webp"
   after="/projects/bidsight/v3-dashboard-prior.webp"
-  alt="The dashboard before and after the first pass."
-  caption="Before, each card carried six tinted chips. After the first pass, the tenders are rows under one chart."
+  alt="The dashboard before and after the first redesign."
+  caption="Before, each card had six colored labels. After, the tenders are rows under one chart."
 />
 
 ### Three smaller changes
@@ -220,16 +194,16 @@ because one change answered both the design problem and the product question.
 <Cards
   items={[
     [
-      "Red stopped meaning a low score",
-      "Red was the bottom of the score ramp, which left a real failure with no color of its own. It now means errors and deletion only. I re-routed 24 call sites by hand, classifying each as error, deletion, outcome or status. Lost and suspended are outcomes, so they kept the orange.",
+      "Red is for errors and deletion",
+      "Red used to mark the lowest scores, so an actual error had no color of its own. I reserved red for errors and deletion and updated 24 places by hand. Lost or suspended tenders stay orange.",
     ],
     [
-      "Status stopped looking clickable",
-      "Labels became three kinds with one look each: signal (ink fill), attribute (hairline chip) and status (a dot and a word). Status lost its border and tint, because it looked like a button and nothing happened when it was clicked.",
+      "Status labels no longer look like buttons",
+      "The status labels looked like buttons, and nothing happened when they were clicked. I removed the border and fill and paired each label with a small dot.",
     ],
     [
-      "Lists became rows on one surface",
-      "Each tender was a bordered card with a gap, and the gaps added more height than the content did. Lists are now rows with hairlines between them. A row takes a surface step on hover instead of lifting on a shadow.",
+      "Rows instead of cards",
+      "Each tender was a separate card, and the gaps between cards took more height than the content. I replaced the cards with rows divided by thin lines. Hovering over a row changes its background color.",
     ],
   ]}
 />
@@ -238,30 +212,28 @@ because one change answered both the design problem and the product question.
 
 <Section
   paper
-  eyebrow="The second pass"
+  eyebrow="Second redesign"
   title="I applied Ramp's values and the app still looked the same"
-  lead="I pulled several real design systems as reference, built three directions as standalone mockups, and chose the one derived from Ramp: one typeface at one weight, fills instead of shadows, small fixed radii, and one accent reserved for the primary action."
+  lead="I compared three layouts and chose one based on Ramp: one font weight, fills instead of shadows, small corners, and one accent color for the primary action."
 >
 
-My first attempt applied the system's values: weights, radii, shadow tokens and
-the accent count all matched the mockup's token list. When I put the mockup
-next to the running app, the two did not look alike.
-
-The values were right, but the layout was unchanged. Most of what distinguishes
-the reference is where its boxes are, so I went back and changed the structure.
+Changing the weights, corners, shadows and colors barely affected how the app
+looked next to the mockup, because the layout was unchanged. I changed the
+structure next. I moved the sidebar into the page and combined the five summary
+cards into one row.
 
 <Table
   rows={[
     ["", "Before", "After"],
     ["Page canvas", "Gray, with panels floating on it", "White, the same as the panel surface"],
-    ["Sidebar", "A floating card with margin on four sides", "A column of the page with one hairline on its right"],
+    ["Sidebar", "A floating card with margin on four sides", "A column of the page with one thin line on its right"],
     ["Filter bar", "A bordered panel", "A row with a bottom rule"],
-    ["Stat strip", "Five separate cards", "One panel with hairline cells, figure above label"],
+    ["Stat strip", "Five separate cards", "One panel divided by thin lines, figure above label"],
     ["Score", "A colored ring", "Plain text, 28/30"],
     ["Group header", "A grade-colored dot plus the grade in words", "The words alone"],
     ["Weight", "Two weights across 193 elements", "400 everywhere"],
-    ["Panel shadow", "A token that was always none", "Token deleted; a panel is a hairline"],
-    ["Accent on the dashboard", "25 token uses", "3 call sites"],
+    ["Panel shadow", "A token that was always none", "Token deleted. Panels have a thin border"],
+    ["Accent on the dashboard", "Used in 25 places", "Used in 3 places"],
   ]}
 />
 
@@ -271,9 +243,9 @@ the reference is where its boxes are, so I went back and changed the structure.
   alt="The dashboard before and after the second pass: gray canvas with floating panels and ringed scores, then a white page with a sidebar column, one stat strip and plain-text scores."
 />
 
-Two of those changes fixed defects. The selected stat cell was `#fafbfc` on a
-white canvas, so the selection could not be seen. And a hover rule placed after
-a flat background gave an active cell a lighter fill on hover than at rest.
+Two of those changes also fixed bugs. The selected summary cell was `#fafbfc`
+on a white page, so the selection was not visible. And a hover rule placed
+after a flat background made an active cell lighter on hover than at rest.
 
 <Figure
   size="aside"
@@ -287,33 +259,27 @@ a flat background gave an active cell a lighter fill on hover than at rest.
 <Section
   eyebrow="Motion"
   title="The built stylesheet had two easing curves"
-  lead="I reviewed the motion against a design-engineering checklist. The first finding was about my own earlier work."
+  lead="I thought the app used one easing curve. In the compiled CSS, 59 transitions still used Tailwind's default."
 >
 
-A comment I had written in the stylesheet said the project had one easing
-curve. The built CSS had two: mine, and Tailwind's default
-`cubic-bezier(.4, 0, .2, 1)`, which all 59 untargeted `transition` utilities
-were using. I had checked the claim against the source file and not against
-what ships. I now check the built stylesheet.
+My own comment in the stylesheet said there was one curve. I had checked the
+source file and not the compiled output, where the 59 `transition` utilities
+used `cubic-bezier(.4, 0, .2, 1)`. I updated them, and I now check the
+compiled stylesheet.
 
-### The list entrance restarted on every filter
+### The list animation replayed on every filter
 
-The tender list had a 320ms entrance with a 28ms stagger per row. Filtering
-unmounts and remounts the rows that survive, so I measured it: filtering six
-rows down to three restarted the animation on all three. In a work queue that
-happens many times a day.
+The tender list had a 320ms entrance with a 28ms stagger per row. When I
+filtered six tenders down to three, all three rows replayed it. I replaced the
+staggered movement with a 140ms fade.
 
-It is a 140ms opacity fade now, with no movement and no stagger. That is enough
-to keep content from appearing in a single frame.
+### Closing overlays and panels
 
-### Nothing had an exit
+Elements used to disappear without a transition. Overlays now close in 100ms
+and panels in 140ms, faster than they open. Overlays scale from the control
+that opened them.
 
-Elements disappeared without a transition. Overlays now leave in 100ms and
-panels in 140ms, shorter than their entrances, and overlays scale from the
-control that opened them instead of from their own center.
-
-Adding the exits exposed two bugs with the same cause, one value doing two
-jobs.
+I found two bugs while testing the new transitions.
 
 <Table
   rows={[
@@ -323,7 +289,7 @@ jobs.
   ]}
 />
 
-Two things I left alone. Tailwind 4 already wraps `hover:` in
+I left two things as they were. Tailwind 4 already wraps `hover:` in
 `@media (hover: hover)`, so hover states do not stick on touch. And the chart
 tooltip's timing already fit: 350ms the first time, instant while the pointer
 keeps moving, and delayed again after a pause.
@@ -333,44 +299,41 @@ keeps moving, and delayed again after a pause.
 <Section
   paper
   eyebrow="Verification"
-  title="Six defects, none visible in a normal state"
-  lead="I found each one with a sweep or a worst-case run. Two of them I had introduced during the first design pass."
+  title="Six issues I found with mobile layouts and unusual data"
+  lead="I found each one with a layout check or a test dataset. I had introduced two of them during the first redesign."
 >
 
 <Table
   rows={[
-    ["Defect", "How it was found", "Cause"],
-    ["Document stretched to 860px at a 375px viewport", "Overflow sweep at 390px", "The sr-only table I had just added. sr-only clips a block, but a table box sizes to its content whatever width it is given, so it needed a clipped wrapper"],
+    ["Issue", "How I found it", "Cause"],
+    ["The page was 860px wide on a phone-width screen", "Overflow check at 390px", "The sr-only table I had just added. sr-only clips a block, but a table box sizes to its content whatever width it is given, so it needed a clipped wrapper"],
     ["1px black ring around every filter cell", "Pixel-sampling the screenshot, then reading computed styles", "I used inset-ring as a hook name for a focus rule. It is a real Tailwind 4 utility. Both hooks became data attributes"],
-    ["Horizontal scrollbar at 1,000 rows", "Worst-case data run", "826 tenders shared closing dates and the side-by-side spread pushed bars past the plot. Capped at five marks per date; the caption says how many it could not draw"],
-    ["A tender with no title lost its heading line", "Missing-fields run", "No fallback"],
+    ["Horizontal scrollbar at 1,000 rows", "Test with 1,000 rows", "826 tenders shared closing dates and the side-by-side spread pushed bars past the plot. Capped at five marks per date; the caption says how many it could not draw"],
+    ["A tender with no title lost its heading line", "Test with empty fields", "No fallback"],
     ["$1000M", "A 999,999,999 budget", "The money formatter stopped at millions"],
-    ["Criterion headers cut by 3 to 5px, and a long outcome cut short in a dropdown", "Long-value run", "Columns too narrow. A native select truncates without an ellipsis"],
+    ["Criterion headers cut by 3 to 5px, and a long outcome cut short in a dropdown", "Test with long values", "Columns too narrow. A native select truncates without an ellipsis"],
   ]}
 />
 
-The first two came from the same mistake: I assumed a name did what it sounded
-like it did.
-
-### How the worst-case data was built
+### How I built the test data
 
 Each run temporarily replaced the fixture file with long values, all fields
 empty, one row, zero rows or 1,000 rows. Then it rebuilt, measured and restored
 the file from a backup, and I verified the restore byte for byte with `cmp`.
 
-My first attempt appended the hostile rows and nothing appeared. The store only
-ingests the first ten fixtures and the rest wait in an intake backlog, so I
-prepended them instead.
+The demo loads only the first 10 records, and the rest wait in an intake
+backlog. I moved the test cases to the start of the dataset so they would
+appear on screen.
 
 ### Measurements
 
 <Table
   rows={[
     ["Check", "Result"],
-    ["Text contrast, every step on every surface, both themes", "Worst 4.80 light, 5.46 dark. WCAG needs 4.5"],
+    ["Text contrast, every step on every surface, both themes", "Minimum 4.80 in light, 5.46 in dark. The WCAG AA minimum is 4.5"],
     ["Horizontal overflow, four pages at 390px and 1440px, light and dark", "None"],
     ["Console errors across those 16 loads", "None"],
-    ["Layout shift, Slow 4G, cache disabled", "Worst CLS 0.0038, 0 to 0.0009 elsewhere"],
+    ["Layout shift, Slow 4G, cache disabled", "Highest CLS 0.0038, 0 to 0.0009 elsewhere"],
     ["Easing curves in the built stylesheet", "1, down from 2"],
     ["Untargeted transitions", "0, down from 59"],
     ["Font weights heavier than 400", "0, down from 193 elements"],
@@ -378,35 +341,30 @@ prepended them instead.
   ]}
 />
 
-An earlier pass had set the faint text step by eye at `#6b7484`. Measuring it
-showed 4.28:1, which fails. It is `#646c7b` now. It had not looked wrong on
-screen.
+I had first picked the lightest text color, `#6b7484`, by eye. It measured
+4.28:1, which fails, so I changed it to `#646c7b`.
 
-One stretch of verification had to be thrown away. I rebuilt while the server
-was running. Next content-hashes its CSS chunks, so the served HTML pointed at
-a chunk that no longer existed and every page rendered unstyled. An unstyled
-page has no overflow, so the overflow and layout-shift runs from that stretch
-measured nothing. I restarted the server and re-ran everything; the numbers
-above are from the re-run.
+I discarded one set of results because the test server was serving pages
+without CSS. I had rebuilt the app while it was running. I restarted it and
+repeated the checks with the styles loaded. The numbers above are from the
+repeat.
 
 </Section>
 
 <Section
   eyebrow="Packaging"
-  title="State in memory means one instance"
-  lead="Reviewer decisions live in memory. There is no database, by design: the app installs and runs with two commands and makes no network calls."
+  title="How the demo stores review decisions"
+  lead="Review decisions are stored in memory. There is no database, so the app installs and runs with two commands and makes no network calls."
 >
 
-That means one replica and no scale-to-zero. Two instances would keep two
-different sets of decisions, and a restart loses the session. So I packaged the
-app as a container with a standalone build.
+That means the app has to run as a single instance. Two instances would keep
+two different sets of decisions, and a restart clears them. I packaged the app
+as a container with a standalone build.
 
-The build had a problem I would otherwise have shipped. Next walks up the
-directory tree looking for a workspace root, and here it chose a parent of the
-project, so the standalone bundle came out at
-`.next/standalone/<parent>/<project>/server.js`. A Dockerfile copying the
-documented path would have produced an image that could not start, with no
-error until runtime. I pinned `outputFileTracingRoot`.
+Next.js picked the parent directory as the workspace root, so the server file
+landed in the wrong folder inside the standalone bundle. A Dockerfile copying
+the documented path would have produced an image that could not start. I set
+`outputFileTracingRoot` to the project directory.
 
 The app reads no environment variables, so there is nothing to configure.
 
@@ -415,39 +373,33 @@ The app reads no environment variables, so there is nothing to configure.
 <Section
   paper
   eyebrow="What I learned"
-  title="Missing evidence is shown as missing"
-  lead="The variable denominator, the two keyword tiers, the calibration screen's sample-size note and the basis beside every score do the same job: they show a reviewer what a score rests on."
+  title="How reviewers can spot an incomplete score"
+  lead="A reviewer can see whether a low score reflects a requirement the team cannot meet or a document the tool could not read."
 >
 
-Two corrections to my own process came out of the later passes. Applying a
-reference system's values did not make the app look like the reference until I
-changed the layout as well. And I had audited the source stylesheet when the
-built one is what reaches the browser.
+I also changed two things about how I work. Applying a reference's values did
+not make the app look like the reference until I changed the layout as well.
+And I had checked the source stylesheet when the compiled one is what reaches
+the browser.
 
 ### What is still open
 
-- At 1440×900 the first tender row starts at y=681. The chart and the stat
-  strip take that much height before the list, which leaves about two rows
-  above the fold. Fixing it means collapsing the chart or folding the strip to
-  one line, and I have not made that change yet.
-- The rail stops at 28 days and five marks per date. That suits a work queue
-  but not someone planning further out. The hidden table has every row; the
-  chart does not.
+- At 1440×900, only about two tenders fit on screen below the chart. I'd try
+  a collapsible chart or a shorter summary row.
+- The chart stops at 28 days and five marks per date. That suits a work queue
+  but not someone planning further out. The hidden table has every row.
 - Dark mode follows the system with no in-app override.
 - The column choice lives in `localStorage`: per browser, not per person.
-- State is in memory. The public demo linked here runs on serverless hosting,
-  where each instance has its own copy, so a decision can appear to reset. That
-  is the cost of having no database.
-- I never ran `docker build`. Docker is not installed on the machine I built
-  this on. I verified the bundle contents and that `node server.js` serves the
-  app, but the image itself is untested.
+- Decisions are stored in memory. The public demo runs on serverless hosting,
+  where each instance has its own copy, so a decision can appear to reset.
+- I checked the standalone bundle and ran the app with Node. I have not built
+  or tested the Docker image yet.
 
 ### How I used AI
 
-I built the original internal pipeline during the internship. Later I used
-Claude Code to help convert it into a safe public demo: codebase review,
-repetitive refactoring, translation, synthetic data generation and testing
-support. I defined the requirements, reviewed the changes, tested locally and
-made the final decisions.
+I built the internal tool at SparkLabs. For the public demo, I used Claude
+Code to review and refactor code, translate text, generate sample data and
+help with testing. I set the requirements, reviewed the changes and tested the
+demo locally.
 
 </Section>

@@ -15,7 +15,7 @@ export function Brief({
   className = "",
   style,
 }: {
-  brief: { problem: string; did: string; result: string };
+  brief: { problem: string; did: string; result: string; resultLabel?: string };
   /** Kept for callers; the brief no longer draws the capsule. */
   tint?: Tint;
   className?: string;
@@ -23,7 +23,7 @@ export function Brief({
 }) {
   const notes = [
     ["What I did", brief.did],
-    ["Where it ended up", brief.result],
+    [brief.resultLabel ?? "Public demo", brief.result],
   ];
   return (
     <div className={`brief ${className}`} style={style}>
@@ -66,7 +66,7 @@ export function Results({
           </div>
         ))}
       </dl>
-      <p className="meta mt-4">Measured on the public demo. How is under Verification.</p>
+      <p className="meta mt-4">I tested the public demo. See Verification for the test setup.</p>
     </div>
   );
 }

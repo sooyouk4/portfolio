@@ -32,7 +32,7 @@ const TYPE: { name: string; spec: string; sample: string; className: string }[] 
   {
     name: "Lead",
     spec: "Regular, 18 to 22px, line height 1.4, tracking −0.02em",
-    sample: "Scroll turns the handle, and each project comes out as a capsule.",
+    sample: "Scrolling turns the handle and releases a capsule.",
     className: "text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.4] tracking-[-0.02em] text-mist-dim",
   },
   {

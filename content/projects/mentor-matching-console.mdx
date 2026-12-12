@@ -4,12 +4,12 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 2
-outcome: "Home layout shift 0.120 → 0"
+outcome: "Home layout shift 0.120 → 0 on desktop"
 also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
 layout: "bleed"
-summary: "A console for finding mentors for program companies and keeping track of meetings and follow-ups."
-hook: "Keyword matching gave confident scores to companies in unrelated markets"
+summary: "Staff can match startups with mentors, schedule meetings and track follow-ups."
+hook: "Two companies could score highly just because they both mentioned AI"
 cover: "/projects/mentor-matching-console/v3-home.webp"
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
 results:
@@ -20,13 +20,13 @@ results:
   - value: "3.46 → 5.03"
     label: "contrast of the Same industry label on its gray box"
   - value: "12"
-    label: "breaks found with worst-case data, all fixed"
+    label: "issues found and fixed with test data"
 brief:
-  problem: "Matching by keyword overlap gave confident, high scores to companies in unrelated markets that happened to use the same words."
-  did: "Judged industry from a taxonomy instead of shared vocabulary, rebuilt the rerank step as a deterministic local engine for the public demo, and redesigned Home and the result card so the reason for a match is the first thing read."
-  result: "In the public demo, the look-alike company from another market is kept in the last slot of the top ten on purpose whenever Industry is on, at its corrected score, so it is never silently dropped. Without Industry it climbs as high as third."
-tagline: "Mentor matching by industry,"
-taglineAccent: "not by shared keywords"
+  problem: "The first version ranked some mentors highly because they used the same words as the applicant, even when they worked in different industries."
+  did: "I changed how the console compares industries and moved the explanation to the top of each result. For the public demo, I rewrote the ranking rules in TypeScript so they could run in the browser."
+  result: "In this demo, Lumen Atelier stays visible in 10th place whenever Industry is on, so you can inspect the mismatch. Turn Industry off and it can rank as high as third."
+tagline: "How industry fit changes"
+taglineAccent: "mentor rankings"
 coverDark: "/projects/mentor-matching-console/v3-home-dark.webp"
 live: "https://spark-labs-internship-demo-mentor-maching-console.vercel.app/"
 repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
@@ -40,23 +40,22 @@ stack:
 
 <Section
   eyebrow="The problem"
-  title="Matching by spreadsheet stopped scaling"
-  lead="Mentor matching ran on spreadsheets and manual review. That works while the batch is small."
+  title="Tracking mentor introductions in a spreadsheet"
+  lead="Mentor matching ran on spreadsheets and manual review."
 >
 
-As the number of participating companies grew, three things degraded at once:
-finding a relevant mentor took longer, the reasoning behind a match
-lived only in the head of whoever made it, and introductions, scheduling and
-follow-ups drifted out of anyone's view.
+As the program grew, staff spent more time looking for mentors. The
+spreadsheet did not consistently show why someone had suggested a match or who
+was following up.
 
-I built the console to bring those into one system, as the sole developer on
-the platform during my software engineering internship at SparkLabs.
+I built one place for staff to compare mentors, schedule meetings and follow
+up.
 
 <Spec
   rows={[
     ["Team list", "Divisions, projects and teams. Spreadsheet import with a downloadable template, keyword and help-topic search, and a profile per team"],
-    ["Matching", "Criteria the reviewer can weight, exclusions for conflicts, investment status and mentor capacity, a ranked list with a score per axis and a written reason, CSV export"],
-    ["Requests and meetings", "A request moves through Requested, Times proposed, Scheduled and Completed, with Stuck, Missed and Cancelled as exits. Each state has a short explanation on screen"],
+    ["Matching", "Staff choose the criteria, exclude conflicts, and filter by investment status and mentor capacity. Each result has a score per criterion and a written reason. Results export to CSV"],
+    ["Requests and meetings", "Staff can track a request from the first introduction through scheduling, and see when a meeting stalls, gets canceled or is missed. Each status has a short explanation on screen"],
     ["Mail", "18 email templates, editable by admins and written to a local outbox instead of sent"],
     ["Directory", "Mentor and portfolio-company records, editable, with investment status"],
     ["Admin", "Activity log, cohort backups and restore, mail templates, demo reset"],
@@ -64,8 +63,8 @@ the platform during my software engineering internship at SparkLabs.
 />
 
 <Note>
-Everything shown is the public demo: a fictional company, Northwind Labs,
-synthetic records and deterministic local scoring. It needs no login.
+Everything shown is the public demo. It uses a fictional company, Northwind
+Labs, and sample records. Scoring runs in the browser, and there is no login.
 </Note>
 
 </Section>
@@ -73,17 +72,15 @@ synthetic records and deterministic local scoring. It needs no login.
 <Section
   eyebrow="The core problem"
   title="Keyword overlap ranked the wrong mentors first"
-  lead="The first matching approach scored candidates largely on keyword overlap between the applicant's and the mentor's descriptions. The top results scored high and were often in an unrelated market."
+  lead="The first version scored candidates mostly on the words their descriptions shared with the applicant's. Top results were often in an unrelated market."
 >
 
-Two companies can both describe themselves with "AI", "automation" and "design"
-and serve completely unrelated markets. Keyword overlap cannot tell them apart,
-and the words they share are exactly the words every company in the batch was
-using.
+Kestrel Studio makes marketing videos for consumer brands. Lumen Atelier
+automates jewelry design. Both descriptions mention AI, automation and design,
+so keyword matching treats them as a much closer match than they are.
 
-The demo keeps one such pair on purpose. Kestrel Studio makes marketing video
-for consumer brands. Lumen Atelier automates jewelry design. Their descriptions
-read alike. Turn the Industry criterion off to see how the ranking changes.
+I kept this pair in the demo. Turn the Industry criterion off to see how the
+ranking changes.
 
 <RankingToggle />
 
@@ -93,22 +90,22 @@ read alike. Turn the Industry criterion off to see how the ranking changes.
   eyebrow="What I changed"
   paper
   title="Shared words like “AI” no longer make two companies a match"
-  lead="I separated technology keywords from industry relevance and gave them different jobs."
+  lead="I compare each company's industry and market category. Terms like “AI” and “automation” do not count toward industry fit."
 >
 
 <Cards
   items={[
     [
-      "Industry is judged from a taxonomy, never from shared words",
-      "Both records are resolved to an industry classification and a business vertical, and the relationship between them is classified as same, near, cross or unknown. Shared vocabulary does not enter this decision.",
+      "Industry fit is based on each company's category",
+      "I resolve both companies to an industry category and a market, then label the pair as same, nearby, different or unknown. Shared words play no part in that label.",
     ],
     [
-      "A generic-token list (46 terms) is excluded from industry judgment entirely",
-      "When those terms are 35% or more of the words two records share, there are at least two of them, and the pair is in different markets or cannot be classified, the overlap is penalized instead of ignored: the Solution and Problem scores are cut by up to 35% and the overall score is multiplied by 0.92.",
+      "46 common terms are excluded from the industry comparison",
+      "For companies in different or unknown markets, I check how much of the overlap comes from those terms. If at least two of them account for 35% or more of the shared words, the scoring rules reduce the Solution and Problem scores by up to 35% and multiply the overall score by 0.92.",
     ],
     [
-      "Same-market pairs get a boost; unrelated-market pairs get a penalty",
-      "A missing industry is not treated as a mismatch. At full Industry weight, a pair the engine cannot classify keeps 70% of its score and is flagged for a person to verify, and a pair confirmed to be in different markets keeps half.",
+      "An unknown industry gets a smaller penalty than a mismatch",
+      "When I cannot identify a company's industry, I flag the match for review and apply a smaller penalty than I would for a confirmed mismatch. The table below has the numbers.",
     ],
   ]}
 />
@@ -123,30 +120,30 @@ read alike. Turn the Industry criterion off to see how the ranking changes.
   ]}
 />
 
-"Nearby" means the top-level categories differ but the two share a specific
-market tag, or the categories agree but one side's was only inferred from free
-tags. Method words such as "AI", "SaaS" and "automation" are removed before the
-tags are compared.
+I treat two industries as nearby if they share a specific market tag, or if
+one company's category was inferred from its tags and matches the other's.
+Words such as "AI", "SaaS" and "automation" are removed before the tags are
+compared.
 
-The strength of the adjustment scales with the Industry weight. If the user
-turns Industry off there is no boost and no penalty, which is what the widget
-above shows.
+The adjustment scales with the Industry weight. With Industry off there is no
+boost and no penalty, as the ranking above shows.
 
 <Demo
   src="/projects/mentor-matching-console/clip-lookalike.mp4"
   poster="/projects/mentor-matching-console/clip-lookalike-poster.webp"
   alt="A film of the ranking for Kestrel Studio scrolled from the first result, scored 73, down to Lumen Atelier in tenth place with 17. Its card is opened to the reasoning by axis and a caution about method words."
-  caption="The look-alike stays in the list, in tenth place. Its card explains that the words the two companies share describe method, and that their markets differ."
+  caption="Lumen Atelier stays in the list in 10th place. Both companies use AI. One makes marketing videos and the other designs jewelry."
 />
 
 ### How the score is put together
 
-The five axes are combined with fixed weights, and a free-text "what matters
-here" box can add up to 12 points.
+The scoring rules rate each candidate on five criteria and combine them with
+the fixed weights below to decide who makes the shortlist. Reviewers can also
+describe what matters for a particular match, which can add up to 12 points.
 
 <Table
   rows={[
-    ["Axis", "Weight"],
+    ["Criterion", "Weight"],
     ["Industry", "0.36"],
     ["Solution", "0.18"],
     ["Problem", "0.18"],
@@ -155,41 +152,37 @@ here" box can add up to 12 points.
   ]}
 />
 
-Same-industry and nearby candidates come first. The last three of the ten
-slots are held open for the strongest candidates from other industries, and
-the best look-alike goes first among them. I kept it visible and labeled so a
-reviewer can see why it ranked low.
+Same-industry and nearby candidates come first. Up to three of the ten places
+go to the strongest candidates from other industries, starting with the one
+whose description reads most like the applicant's. I kept that candidate
+visible and labeled so reviewers can inspect why it ranked lower.
 
-Nothing in the engine reads the clock or a random source, and ties break on
-record id. The same team against the same pool always produces the same
-ranking and the same explanation, so the behavior can be tested.
+The score on each card is calculated separately. It weighs only the criteria
+the reviewer has switched on, equally, and then applies the industry factor
+and bonus from the table above. The list is sorted by that score. If the
+labeled candidate falls out of the top ten, it takes the 10th place.
+
+The same inputs produce the same ranking. I use record IDs to break ties so I
+can reproduce each result in a test.
 
 ### Where the penalty is applied
 
-The simplest place to apply the misleading-overlap penalty is the industry
-axis. I applied it to the overall score instead.
+Candidates from other industries already had low industry scores. Subtracting
+more points there would have pushed several of them to the same minimum score.
+I adjusted the overall score instead, with a discount on the Solution and
+Problem scores, so reviewers could still compare them.
 
-For cross-industry candidates the industry axis is already near its floor, so
-subtracting there flattens every one of them to the same number and destroys
-the ordering among them. I wanted to keep that ordering, because it tells a
-reviewer which of the long shots deserves a second look. The penalty is a
-multiplier on the overall score, with a discount on the Solution and Problem
-axes. This cancels the inflation that shared vocabulary produced without
-ranking the candidate below companies that have no connection to the applicant.
-
-The same concern set the industry axis's starting scores: 62 for the same
-industry, 44 for a nearby one, 26 for unknown and 12 for cross. An earlier
-tuning started same-industry candidates at 78, and every one of them saturated
-at the display cap, so the top of the ranking could not be told apart.
-Starting lower leaves room for sub-category and vertical
-agreement to separate candidates within the same industry.
+The starting industry scores are 62 for the same industry, 44 for a nearby
+one, 26 for unknown and 12 for a different one. When I started same-industry
+matches at 78, they all hit the maximum displayed score. Starting at 62 left
+room to distinguish closer matches.
 
 </Section>
 
 <Section
   eyebrow="One match, start to finish"
   title="The reasoning stays on screen"
-  lead="Four screens, from choosing the criteria to a result that says why it ranked where it did."
+  lead="Four screens, from choosing the criteria to opening the explanation for a result."
 >
 
 <Demo
@@ -205,28 +198,28 @@ agreement to separate candidates within the same industry.
       alt: "The matching criteria panel with all five criteria switched on, beside the candidate scope and exclusion conditions.",
       title: "Choose what to match on",
       focus: [0.68, 0.14, 1.75],
-      body: "Five criteria: Industry, Solution, Problem, Target customer and Experience. Each switches on or off, at least one always stays on, and the ones that are on are weighted equally. With Industry alone, same-industry candidates come first regardless of score.",
+      body: "Select at least one of the five criteria: Industry, Solution, Problem, Target customer and Experience. The score on each card weighs the selected criteria equally. Choosing Industry alone puts same-industry and nearby candidates first.",
     },
     {
       src: "/projects/mentor-matching-console/v3-ranked.webp",
       alt: "Ranked results under a line reading 49 candidates, 36 passed filters, 10 ranked.",
-      title: "See the funnel as well as the ten",
+      title: "How 49 candidates became a shortlist of 10",
       focus: [0.68, 0.2, 1.7],
-      body: "49 candidates, 36 passed the filters, 10 ranked, with the reason the rest were dropped. The reason for each match sits at the top of its card.",
+      body: "Of 49 candidates, 36 passed the filters and 10 were ranked. The screen lists why the rest were dropped. The reason for each match is at the top of its card.",
     },
     {
       src: "/projects/mentor-matching-console/v3-why.webp",
       alt: "The first result opened in place, showing a sentence of reasoning per axis next to a score per axis.",
-      title: "Open the reasoning in place",
+      title: "Open 'Why this match'",
       focus: [0.68, 0.46, 1.75],
-      body: "'Why this match' opens the full breakdown inside the card: a sentence per axis beside its score. The copy states only what the engine measured.",
+      body: "Open 'Why this match' to see each score and its explanation inside the card. The text states only what the scoring compared.",
     },
     {
       src: "/projects/mentor-matching-console/v3-stale.webp",
       alt: "A notice under the criteria panel reading 'Matching criteria changed. The results below still use the previous criteria', with a Run again button.",
-      title: "Never mistake old results for new",
+      title: "Results from old criteria stay labeled",
       focus: [0.68, 0.94, 1.75],
-      body: "Change the criteria after a run and the screen says the results still use the previous criteria, with a Run again button beside it.",
+      body: "When the criteria change, the previous results stay labeled until you run the search again.",
     },
   ]}
 />
@@ -237,7 +230,7 @@ agreement to separate candidates within the same industry.
   eyebrow="Going public"
   paper
   title="Making a public demo"
-  lead="The original ran inside the company. To publish it, I replaced everything that touched a real person or a real system."
+  lead="I replaced company records with sample data and moved scoring and storage into the browser."
 >
 
 <Table
@@ -245,62 +238,50 @@ agreement to separate candidates within the same industry.
     ["Original", "Public demo"],
     ["Google login and a company-domain check", "A demo user, no login"],
     ["Hosted database and file storage", "localStorage, with cohort backups and a Reset Demo button"],
-    ["Language-model rerank", "engine.ts, deterministic"],
+    ["Language-model rerank", "Fixed rules in engine.ts"],
     ["Hosted embeddings", "Hashed local vectors"],
     ["Email delivery", "A local outbox"],
     ["Video meeting links", "Fictional example.test links"],
-    ["Real companies and people", "1,900 lines of synthetic data under the fictional company Northwind Labs"],
+    ["Real companies and people", "1,900 lines of sample data under the fictional company Northwind Labs"],
   ]}
 />
 
-The original ran in two stages: a heuristic scorer in the browser, then a
-language-model rerank whose job was to stop companies that share vocabulary
-from outscoring companies that share a market. The demo cannot call a model, so
-`engine.ts` rebuilds the behavior of that rerank in plain TypeScript. Its
-rules are a direct transcription of the instructions the original prompt gave
-the model. Every string that claimed a model had run was rewritten to describe
-local scoring.
+The internal tool scored candidates in the browser, then used a language
+model to rerank them. For the public demo, I translated the reranking
+instructions into TypeScript rules in `engine.ts`. I also rewrote every label
+that said a model had run.
 
-The blended keyword-and-vector code path still needed vectors. `embedText()`
-makes them with a hashing trick: each token is hashed with FNV-1a into one of
-192 buckets, with a sign, and the vector is normalized. A comment in the code
-notes that this is not a semantic embedding. It lets the same path run offline.
+For offline search, `embedText()` uses FNV-1a to map words into a
+192-dimensional vector. It captures shared terms and has no built-in
+understanding of meaning.
 
 ### Two problems from the conversion
 
-**The store kept its async API.** The original talked to a hosted database. The
-demo replaces it with `localStorage`, but `demo-store.js` still exposes the same
-async functions, so no screen had to change when the backend disappeared. The
-cost showed up later: the first render drew empty data and redrew a frame later
-when the promises resolved, which moved the whole Home page (CLS 0.120). The
-fix was `readInitialState()`, which reads the same tables synchronously for the
-first render. When the async load lands, nothing moves.
+**Home jumped after loading.** The demo store kept the async functions the
+hosted database had used, so Home first rendered empty and then jumped when the
+saved data loaded. I added `readInitialState()` to read `localStorage` before
+the first render. In my desktop test, CLS fell from 0.120 to 0.
 
-**One definition of "same industry".** The ranking engine and the screens both
-decide whether two companies share an industry. While they had separate
-implementations, a card could show a Same industry badge while its score
-carried a cross-industry penalty. There is now one implementation in
-`engine.ts`, and the interface re-exports it.
+**A badge that disagreed with the score.** A card could say "Same industry"
+even when the ranking penalized the match for being in a different industry.
+I changed the card and the scorer to use the same function.
 
 </Section>
 
 <Section
   eyebrow="The redesign"
-  title="My first redesign only changed tokens"
-  lead="The first pass changed colors, radii, type and shadows. The layout stayed the same, and the result was hard to tell apart from the original."
+  title="My first redesign changed only colors and type"
+  lead="Changing the colors, type, corners and shadows barely changed how the dashboard looked."
 >
 
-The app was already close to a neutral system of hairlines on white, so new
-tokens alone barely changed how it looked. The design systems I was looking at
-differ mostly in where the strongest color goes and how a page is laid out, so
-I changed those next.
+The app already used thin borders on white, so the new values made little
+visible difference. I changed the layout next and made the next meeting easier
+to find.
 
-### Choosing a reference system
+### Choosing a reference
 
-I worked from a local library of 134 design-system documents extracted from
-real product sites. I shortlisted four that suit a dense operational dashboard
-and rendered the same two screens, Home and a matching result, in each: one
-mockup file, switched by a query parameter.
+I mocked up the home page and a result card using Cal.com, Linear, Notion and
+Ramp as references.
 
 <Cards
   items={[
@@ -311,9 +292,8 @@ mockup file, switched by a query parameter.
   ]}
 />
 
-I compared the four on those two screens and chose Cal.com. I used it as the
-single base instead of blending systems. Cal Sans is proprietary, so Inter at weight 600 with -0.5px
-tracking stands in for display type.
+I chose Cal.com as the reference for the layout. Cal Sans is proprietary, so
+I used Inter at weight 600 with slightly tighter letter spacing for headings.
 
 <Compare
   before="/projects/mentor-matching-console/v3-home-prior.webp"
@@ -326,42 +306,38 @@ tracking stands in for display type.
 <Section
   eyebrow="The decisions"
   paper
-  title="Black for actions, indigo for meaning"
+  title="How I used color for actions and selections"
   lead="Cal.com's primary button is near-black. Adopting it meant the project's indigo could no longer be the main color."
 >
 
-I split the two colors by role. Black, or white in dark mode, marks what you
-can do: Start matching, Request, the logo mark. Indigo stays for what is
-selected or measured: the selected team's avatar, the division chart, the New
-status dot. Red means errors only.
+I use black, or white in dark mode, for actions: Start matching, Request and
+the logo mark. I use indigo for selected items and data: the selected team's
+avatar, the division chart and the New status dot. Red is for errors only.
 
-### Home answers "what needs me today"
+### Upcoming meetings and teams still waiting for a mentor
 
 - **A one-line header.** "Home · 9 teams waiting for a mentor" on the left; on
   the right, a This week / This month / Cohort switch and the one primary
   action.
-- **Four summary cards, not five equal ones.** The first is wide and dark: Next
-  meeting, with the pair's avatars, names and time. It is the only figure on
-  Home that is a person and a moment instead of a count, so it gets the weight.
+- **Four summary cards.** I gave the next meeting the widest card so staff
+  could see who was meeting and when.
 - **Two working panels**, each with its header inside the card: Upcoming
   meetings, and Waiting for a mentor.
 - **The explanatory paragraph** became a one-line note at the foot of the page.
 
 The period switch filters the meeting count, its label and the Upcoming list.
 
-Waiting for a mentor is the one new feature in this pass. The old Home showed
-requests that were already in motion but not the teams that had none. The
-panel lists teams
-with no request and no match yet, with what each wants help with, and clicking
-a team opens Matching with that team selected.
+The old home page only showed teams with requests. I added a list of teams
+still waiting for a mentor, with what each wants help with. Selecting a team
+opens Matching with that team already selected.
 
 ### Team rows show what the team needs
 
 Rows in the Matching team list used to read "CEO · industry" as one gray line.
 Now the company name comes first with the CEO under it, and the team's
 help-wanted topics (Regulatory, B2B Sales, Fundraising) appear as tags. Those
-topics are what a mentor is matched for, so they belong where the choice is
-made. Search matches them too.
+topics are what a mentor is matched on, so I show them in the list where staff
+pick a team. Search covers them too.
 
 ### The result card leads with the reason
 
@@ -373,9 +349,9 @@ made. Search matches them too.
 
 <Spec
   rows={[
-    ["Fits on", "The five scoring axes as pills. Axes scoring 55 or more are solid; the rest are outlined and muted. The reader sees the shape of a match before reading a number"],
-    ["Industry", "The relation, same, adjacent or different, is colored and followed by the sector. This is where the engine's key rule becomes visible"],
-    ["Why", "One sentence, clamped to two lines. It states only what the engine compared"],
+    ["Fits on", "The five criteria as labels. I filled in the labels for criteria scoring 55 or higher so reviewers can scan a mentor's strongest areas"],
+    ["Industry", "The relation (same, adjacent or different) is colored and followed by the sector"],
+    ["Why", "One sentence, limited to two lines. It states only what the scoring compared"],
     ["Footer", "Mentor capacity, then the actions. Request is the only black button on the card"],
   ]}
 />
@@ -385,17 +361,17 @@ rationale sentence, which is the most important text on the card, was cut to a
 fragment, and status text in the footer was clipped. I went back to one card
 per row so the full explanation fits.
 
-### Motion only where something changes
+### Motion
 
 <Table
   rows={[
     ["Before", "After", "Why"],
-    ["The period switch's white chip jumped to the new option", "It slides there in 220ms, on the project's one ease-out curve", "One thing moving reads as one change"],
-    ["Changing the period swapped the numbers instantly", "A 180ms blur cross-fade, only on change, not when Home opens", "Opening Home happens many times a day; a fade on every visit would be noise"],
-    ["Sidebar and list rows shrank when pressed", "Rows take a surface step instead", "A full-width row that shrinks looks like the list jumped"],
+    ["The period switch's white chip jumped to the new option", "It slides there in 220ms, on the project's one ease-out curve", "The chip moves to the option that was pressed"],
+    ["Changing the period swapped the numbers instantly", "A 180ms blur cross-fade, only on change, not when Home opens", "Home is opened often, so the fade runs only when the period changes"],
+    ["Sidebar and list rows shrank when pressed", "Rows take a surface step instead", "When a full-width row shrank, the list looked like it had jumped"],
     ["Result cards gained a shadow on hover", "No hover shadow", "The card as a whole is not clickable, so it should not lift like a button"],
-    ["Results appeared all at once", "They rise in a short cascade, with delays from 0 to 100ms", "Running a match is occasional, so it can carry a small moment. Clicks are never blocked"],
-    ["The new animations had no reduced-motion handling", "Under reduced motion they fade without moving", "No movement for people who turn it off, but changes are still visible"],
+    ["Results appeared all at once", "The cards appear in sequence, within 100ms of each other", "Reviewers can interact with the results during the animation"],
+    ["The new animations had no reduced-motion handling", "Under reduced motion they fade without moving", "People who turn motion off still see that something changed"],
   ]}
 />
 
@@ -409,40 +385,40 @@ per row so the full explanation fits.
 
 <Section
   eyebrow="Verification"
-  title="The reference system's gray fails on its own gray"
-  lead="None of these showed on a normal desktop screen. I found each one by measuring."
+  title="Gray text passed on white but fell below 4.5:1 on the cards"
+  lead="I found these five issues by measuring. None was obvious on a desktop screen."
 >
 
 <Table
   rows={[
-    ["Defect", "How it was found", "Fix"],
+    ["Issue", "How I found it", "Fix"],
     ["At 390px, This week and Start matching wrapped onto two lines and the button ran off the right edge", "Screenshot at 390×844", "Labels never wrap. On phones the switch fills one row and the button takes the next"],
     ["Gray label text on the gray summary cards was 4.43:1, below the 4.5 that WCAG AA needs", "Contrast computed for every text color on every surface", "#6B7280 to #646A76: 4.98 on the gray card, 5.43 on white"],
-    ["The green Same industry label on the gray box was 3.46:1", "The same sweep", "#059669 to #047857: 5.03"],
-    ["The amber need-coordination text on gray was 4.46:1", "The same sweep", "#9A6700 to #865A00: 5.54"],
+    ["The green Same industry label on the gray box was 3.46:1", "The same check", "#059669 to #047857: 5.03"],
+    ["The amber need-coordination text on gray was 4.46:1", "The same check", "#9A6700 to #865A00: 5.54"],
     ["Opening Why this match made the card jump to full width and pushed its neighbor down", "Measuring card width before and after opening", "The panel opens inside the card in one column; the width stays constant"],
   ]}
 />
 
-Cal.com's own gray, #6B7280, passes on white and fails on Cal.com's own gray
-surface. I had assumed the borrowed tokens were safe to combine, and it took
-the contrast sweep to show they were not.
+Cal.com's gray text, #6B7280, passes on white and fails on Cal.com's gray card
+color. I had assumed the two were safe to combine until I measured them.
 
-### The earlier passes still hold
+### Checks I repeated after the redesign
 
-The redesign was built on four earlier passes and had to keep every result.
+I had done four rounds of fixes before the redesign, and I repeated their
+checks afterward.
 
 <Table
   rows={[
-    ["Pass", "What it did"],
+    ["Round", "What I fixed"],
     ["Accessibility", "Keyboard access to rows and cards, contrast on the faint text step, focus-trapped dialogs, a live region for toasts, a skip link. 17 findings, all fixed"],
-    ["Worst-case data", "A development-only data switch for worst, empty, single and huge datasets. 12 breaks found and fixed. One was a ranking bug: a renamed mentor lost their investment status because it was keyed by name, not id"],
+    ["Test data", "A development-only data switch for extreme, empty, single-record and very large datasets. 12 issues found and fixed. One was a ranking bug: a renamed mentor lost their investment status because it was keyed by name, not id"],
     ["Layout shift", "Every page measured on Slow 4G with the cache off, at 390px and 1440px. Home went from 0.120 to 0 on desktop and from 0.077 to 0 on mobile"],
     ["Interaction and motion", "One easing curve, press feedback by shape, tooltips that open instantly after the first. Ten animation findings, all fixed"],
   ]}
 />
 
-After this pass: no horizontal overflow at 390px, no page errors loading Home
+After the redesign: no horizontal overflow at 390px, no page errors loading Home
 and Matching in light, dark and mobile, and faint text between 5.01 and 5.85:1
 across all four dark surfaces. A 1,000-team list opens in about 110ms. The
 stylesheet still defines one easing curve.
@@ -455,33 +431,29 @@ stylesheet still defines one easing curve.
   lead="Keyword overlap gave a wrong match the same high score as a right one, and the score alone gave a reviewer no way to tell them apart."
 >
 
-The fixes that worked all made the console show what a score rests on: industry
-judged from a taxonomy, the full funnel shown along with the final ten, the
-axes a match fits on shown before its number, and a stale result marked as
-stale.
+A reviewer can now open a match and see which criteria raised its score. If
+the criteria have changed since the last search, the console flags the results
+and offers to run it again.
 
 ### What is still open
 
-- The indigo brand mostly gave way. Black carries the actions and indigo
-  survives in selection and charts. I chose that trade, and the console now
-  looks closer to Cal.com than to its original identity.
+- Using black for the main actions left less room for the original indigo.
+  The redesign ended up looking closer to Cal.com.
 - Muted text on the hover state of a gray card is 4.39:1. It lasts only while
   the pointer is over the card, but it is under 4.5.
-- "Waiting for a mentor" means no request and no match. A team whose request
-  was declined counts as in motion. I would want to confirm that rule with
-  the people who run the program.
+- Teams with a declined request still fall outside the waiting list. I'd
+  check with program staff whether those teams should appear there.
 - The period switch filters meetings only. Teams registered and Matches
-  confirmed stay cohort-wide; the labels say so, but a reader may expect every
+  confirmed stay cohort-wide. The labels say so, but someone may expect every
   figure to follow the switch.
 - Not checked in a real environment: VoiceOver or NVDA speech, iOS Safari, and
   200% browser zoom.
 
 ### How I used AI
 
-I built the original internal platform during the internship. Later I used
-Claude Code to help convert it into a safe public demo: codebase review,
-repetitive refactoring, translation, synthetic data generation and testing
-support. I defined the requirements, reviewed the changes, tested locally and
-made the final decisions.
+I built the internal tool at SparkLabs. For the public demo, I used Claude
+Code to review and refactor code, translate text, generate sample data and
+help with testing. I set the requirements, reviewed the changes and tested the
+demo locally.
 
 </Section>
