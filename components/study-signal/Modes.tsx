@@ -63,7 +63,7 @@ export function Modes() {
             aria-hidden={i !== index}
             fill
             sizes="(max-width: 1071px) 100vw, 61rem"
-            className="object-cover transition-opacity duration-700 ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
+            className="object-cover transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
             style={{ opacity: i === index ? 1 : 0 }}
           />
         ))}

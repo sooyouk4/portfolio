@@ -46,16 +46,16 @@ stack:
 
 Each provider's own billing console, a spreadsheet of corporate-card
 subscriptions, and a separate approval process running over chat and email. The
-numbers were not unavailable. Assembling them took long enough that nobody did
-it routinely.
+numbers existed, but assembling them took long enough that nobody did it
+routinely.
 
 - Which team is responsible for this service, and which project should the cost land on?
 - Is this subscription still being used, or is it renewing into an empty seat?
 - Which key requests are waiting on an approval, and how long have they been waiting?
 - Does the monthly report actually match the underlying records?
 
-The last one mattered most. I built the portal as the sole
-developer during my software engineering internship at SparkLabs.
+I built the portal as the sole developer during my software engineering
+internship at SparkLabs. Most of this case study is about the last question.
 
 <Figure
   src="/projects/ai-usage-portal/v2-approvals.webp"
@@ -67,7 +67,7 @@ developer during my software engineering internship at SparkLabs.
   rows={[
     ["Spend", "Token-based API spend and subscription spend by provider, division and project, with an end-of-month forecast"],
     ["Keys", "Request, approval, issuance, revocation and copy history for provider and proxy keys"],
-    ["Adoption", "Seat utilisation and per-member usage for subscription tools, uploaded from vendor CSV exports"],
+    ["Adoption", "Seat utilization and per-member usage for subscription tools, uploaded from vendor CSV exports"],
     ["Reporting", "Generated monthly reports plus a reconciliation step that checks the report against source records"],
     ["Hygiene", "Stale-key detection, unregistered-scope detection, and an administrative activity log"],
   ]}
@@ -86,24 +86,23 @@ synthetic records and no production data.
   lead="A monthly spending figure was reported that did not match what the team believed it had spent."
 >
 
-Tracing the report back to its query, the filter that scoped payments to the
-selected month was not doing so. The query was summing historical payments as
+I traced the report back to its query and found that the filter meant to scope
+payments to the selected month was not doing so. The query was summing historical payments as
 well as the current period's. For the month in question this inflated the
 reported total by 56%.
 
-The number had been wrong for a while and had still looked plausible. A total
-that is 56% too high is not obviously absurd for a category of spending that was
-growing. That shaped how the portal presents figures now: every
-headline number states its own basis, and the dashboard distinguishes a real
-total from an understated one rather than rendering both the same way.
+The number had been wrong for a while and had still looked plausible. Spending
+in that category was growing, so a total 56% too high did not stand out.
+Because of that, every headline number in the portal now states what it is
+based on, and the dashboard marks a total as understated when it is.
 
 ### A provider total wrong by two orders of magnitude
 
 A separate discrepancy in one provider's total traced to a units problem in the
 billing data: amounts arriving in cents were being handled as though they were
-dollars. Finding it required working backwards from an aggregate to the
-individual records that composed it, which is the reason the portal now keeps
-the drill-down path from a total to its source rows intact.
+dollars. I found it by working backward from the aggregate to the individual
+records behind it, and I kept that drill-down path from a total to its source
+rows in the portal.
 
 <Demo
   src="/projects/ai-usage-portal/film-reports.mp4"
@@ -115,7 +114,7 @@ the drill-down path from a total to its source rows intact.
 
 <Section
   paper
-  eyebrow="The screen's own problem"
+  eyebrow="On the dashboard"
   title="Three figures, one month, no agreement"
   lead="The dashboard showed three figures that all claimed to be this month's API spend, and all three disagreed."
 >
@@ -129,14 +128,14 @@ the drill-down path from a total to its source rows intact.
   ]}
 />
 
-Reading the code showed one real discrepancy, not two. Divisions and platform
+When I read the code, there was only one real discrepancy. Divisions and platform
 read the same provider sources and differ only by whether a key has a division
 recorded on it; the six divisions summed to exactly the provider total. The
 third number was the top-five slice of the second.
 
-So the gap was the portal's own records falling behind what the providers had
-already billed, and nothing on the screen said so. I did not hide it. Each card
-now names its source and states how it relates to the other.
+The gap came from the portal's own records lagging behind what the providers
+had already billed, and the screen did not say so. I added source labels so
+each card names where its figure comes from and how it relates to the other.
 
 <Figure
   src="/projects/ai-usage-portal/v2-sources.webp"
@@ -150,22 +149,22 @@ in API spend across all of them".
 Two related finds in the same pass:
 
 - A tooltip claimed the OpenRouter figures covered "the last 30 days". The code
-  reads `Math.max(1, now.getUTCDate())`, which is month to date. Corrected.
-- Spend on keys with no division recorded was billed to the company but landed
-  on nobody. It now has its own line, with a link to the screen that fixes it.
+  reads `Math.max(1, now.getUTCDate())`, which is month to date. I corrected the tooltip.
+- Spend on keys with no division recorded was billed to the company but assigned
+  to no division. It now has its own line, with a link to the screen that fixes it.
 
 <Panel
-  title="The AI assistant that was not one"
+  title="An “AI assistant” that called no model"
   src="/projects/ai-usage-portal/v2-quick-answers.webp"
   alt="The Quick answers panel open over the dashboard. Its empty state says answers are looked up in the portal's own price list, credit balances and guide pages, that no model is called and that nothing typed leaves the portal."
   note="The panel's empty state now says what it does."
 >
 
-A panel labelled AI assistant answered questions about pricing and credits.
-Reading `app/api/assistant/route.ts`, it is four regular expressions over the
-portal's own price list. No model is called and no request leaves the process.
+A panel labeled AI assistant answered questions about pricing and credits.
+The code behind it, `app/api/assistant/route.ts`, is four regular expressions
+over the portal's own price list. No model is called and no request leaves the process.
 
-I renamed it Quick answers and put the behaviour in the empty state. An
+I renamed it Quick answers and put the behavior in the empty state. An
 orphaned provider-key kind, "Key for the AI assistant", went with it, along
 with the seed account behind it. It configured a model that was never called.
 
@@ -179,14 +178,14 @@ with the seed account behind it. It configured a model that was never called.
   lead="From a library of 134 design-system documents extracted from real products, I shortlisted four that fit a data-dense internal spend tool: Ramp, Mercury, Linear and Vercel."
 >
 
-Then I built two of them out instead of arguing about it: the same content, the
-same figures and the same copy in both.
+I built two of them out with the same content, figures and copy, so I could
+compare them directly.
 
 <Cards
   items={[
     [
       "A, ledger (after Ramp)",
-      "White canvas, stone panels, no shadows, one typeface at one weight, and colour rationed to a single action.",
+      "White canvas, stone panels, no shadows, one typeface at one weight, and color rationed to a single action.",
     ],
     [
       "B, instrument (after Linear)",
@@ -195,11 +194,10 @@ same figures and the same copy in both.
   ]}
 />
 
-I recommended A. Dark reads as a developer tool: monitoring consoles,
-terminals, observability. The software people reconcile money in is light:
-bank statements, spreadsheets, accounting systems. This product's hardest
-content is reconciliation, and Ramp's two-tone split is built to carry exactly
-that.
+I chose A. A dark interface reads as a developer tool, like a monitoring
+console or a terminal. The software people use to reconcile money is usually
+light: bank statements, spreadsheets, accounting systems. Reconciliation is the
+hardest content in this product, and Ramp's two-tone split suits it.
 
 <Compare
   before="/projects/ai-usage-portal/v2-dashboard-prior.webp"
@@ -215,24 +213,19 @@ that.
     ["One weight", "Headings, figures and labels all sit at 400. font-medium is written at 255 call sites, so the Tailwind scale maps --font-weight-medium to 400 instead. Emphasis stops being a weight in one place and can be reverted in one place"],
     ["Hierarchy by ink", "A line that states a fact and then qualifies it splits into two tones. PageHeader does this for every page by splitting a subtitle at its first turn, and leaves single-statement lines in one tone. No wording changes"],
     ["No panel shadows", "All four panel shadow tokens are none; depth is a surface step and a 1px hairline. One shadow survives, for the seven things that float: dialog, tooltip, command palette, chart tips"],
-    ["Colour rationed", "Single-series chart data is drawn in ink: division bars, platform bars, subscription bars, the spend line. Blue is left for the primary action, selection and links, at 148 call sites, none of them data"],
+    ["Color rationed", "Single-series chart data is drawn in ink: division bars, platform bars, subscription bars, the spend line. Blue is left for the primary action, selection and links, at 148 call sites, none of them data"],
     ["Two radii", "6px for every control and 12px for every panel, mapped onto the rounded-lg and rounded-2xl classes the app already wrote"],
   ]}
 />
 
-<Statement>
-A projection drawn louder than a measurement is an interface arguing against
-its own data.
-</Statement>
-
-The forecast used to outshout the fact. Now $925.44 spent reads at full
+The forecast used to be more prominent than the actual spend. Now $925.44 spent reads at full
 strength, and the $2,868.85 forecast is a step down with a dashed chart line.
 
-### Contrast was computed
+### Contrast
 
-The token file promises that the faintest text clears 4.5:1 on every surface it
-can land on. Candidates were measured against both the white canvas and the
-stone panel before one was chosen.
+The token file states that the faintest text clears 4.5:1 on every surface it
+can appear on. I measured candidates against both the white canvas and the
+stone panel before choosing one.
 
 <Table
   rows={[
@@ -244,29 +237,28 @@ stone panel before one was chosen.
 />
 
 Ramp's own muted ink, #6d6c6b, passes on both. The step above it does not, so
-it was not used.
+I did not use it.
 
 </Section>
 
 <Section
   paper
   eyebrow="Motion"
-  title="Four things were wrong and one was already right"
+  title="Four motion fixes, and one thing left alone"
   lead="I reviewed the motion against a design-engineering checklist."
 >
 
 <Table
   rows={[
     ["Before", "After", "Why"],
-    ["Dialog closed with return null", "u-dialog-out, unmounted after 150ms", "A panel that fades in and then vanishes in one frame reads as broken, not closed"],
+    ["Dialog closed with return null", "u-dialog-out, unmounted after 150ms", "A panel that fades in and then vanishes in one frame looks broken"],
     ["Tooltip used @keyframes", "transition with @starting-style", "Sweeping a row of chart markers restarted the keyframe at every point; a transition retargets from where it is"],
-    ["Tooltip scaled from its centre", "transform-origin: var(--tip-origin)", "The position code already knew which side it opened on, so it grows out of the thing it describes"],
+    ["Tooltip scaled from its center", "transform-origin: var(--tip-origin)", "The position code already knew which side it opened on, so it grows out of the thing it describes"],
     [".u-row:hover ungated", "@media (hover: hover) and (pointer: fine)", "On touch, a tap leaves hover stuck on the row, which then reads as the current one"],
   ]}
 />
 
-Exit is faster than entry: 200ms in, 150ms out. By the time something closes,
-the reader has already decided.
+Exit is faster than entry: 200ms in, 150ms out.
 
 The ⌘K command palette has no open animation, and I left it alone. It is a
 keyboard action used many times a day, and animating those makes an interface
@@ -280,7 +272,7 @@ also made close-then-open cancel cleanly without a second render.
 
 <Section
   eyebrow="Worst-case data"
-  title="Breaking it on purpose"
+  title="Testing with worst-case data"
   lead="A development-only DEMO_DATASET switch feeds the interface its worst case. It returns null in production."
 >
 
@@ -309,7 +301,7 @@ not shrink because a `flex-1 overflow-y-auto` child had no `min-h-0`.
   paper
   eyebrow="Verification"
   title="Ten pages, four combinations, every run"
-  lead="Headless Chrome over the DevTools Protocol, with no dependencies."
+  lead="I ran the checks in headless Chrome over the DevTools Protocol, with no added dependencies."
 >
 
 <Table
@@ -334,24 +326,31 @@ Deleting two font files nothing referenced took 140KB off what the app serves.
 
 <Section
   eyebrow="What I learned"
-  title="A dashboard has to make a wrong number visible"
-  lead="The 56% report and the three disagreeing figures were the same failure: the interface rendered numbers from different bases as if they were one."
+  title="Numbers from different sources need labels"
+  lead="The 56% report and the three disagreeing dashboard figures had the same cause: numbers from different sources were shown as if they came from one."
 >
 
-<Statement>
-A reader who subtracts two numbers and wonders which one is broken is being
-failed by the interface, not by the data.
-</Statement>
+In both cases the fix was to show where a figure comes from: the query's date
+scope in the report, and a source label on each dashboard card so staff can see
+why two totals differ.
 
 ### What I would do next
 
 - The two-tone split is mechanical where a subtitle has a clear turn. Lines
   without one stay in a single tone, and a few of those would read better
   rewritten than left alone.
-- Multi-currency is this product's most distinctive problem. Every division
-  row carries dollars, won and an estimated conversion, and it is still
-  presented as ordinary meta text, not as the conversion it is.
+- Multi-currency needs more work. Every division row carries dollars, won and
+  an estimated conversion, and the conversion is still presented as ordinary
+  meta text.
 - The reconciliation lines explain the gap. They do not yet offer the one
   action that closes it.
+
+### How I used AI
+
+I built the original internal portal during the internship. Later I used
+Claude Code to help convert it into a safe public demo: codebase review,
+repetitive refactoring, translation, synthetic data generation and testing
+support. I defined the requirements, reviewed the changes, tested locally and
+made the final decisions.
 
 </Section>

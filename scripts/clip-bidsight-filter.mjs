@@ -1,6 +1,7 @@
 // Bidsight, a short loop: the stat cards filter the list.
 //   node scripts/record-demo.mjs scripts/clip-bidsight-filter.mjs
-const card = (label) => `[...document.querySelectorAll('button')].find(e => e.offsetParent && e.textContent.trim().startsWith(${JSON.stringify(label)}))`;
+// The figure now sits above its label, so a cell's text reads "3Recommended".
+const card = (label) => `[...document.querySelectorAll('button')].find(e => e.offsetParent && new RegExp("^\\\\d+\\\\s*" + ${JSON.stringify(label)}).test(e.textContent.trim()))`;
 export default {
   url: "https://spark-labs-internship-demo-bidsight-s5za.vercel.app",
   out: "public/projects/bidsight/clip-filter",

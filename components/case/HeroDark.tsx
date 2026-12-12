@@ -20,12 +20,14 @@ export function HeroDark() {
       else delete root.dataset.hero;
     };
     update();
+    root.dataset.heroReady = "";
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
     return () => {
       removeEventListener("scroll", update);
       removeEventListener("resize", update);
       delete root.dataset.hero;
+      delete root.dataset.heroReady;
     };
   }, []);
   return <span ref={probe} hidden />;

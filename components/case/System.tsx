@@ -13,13 +13,13 @@ import { TINT_HEX, TINT_INK } from "@/lib/tints";
 const TYPE: { name: string; spec: string; sample: string; className: string }[] = [
   {
     name: "Title",
-    spec: "Medium, 40 to 72px, line height 1.05, tracking −0.035em",
+    spec: "Medium, 40 to 80px, line height 1.05, tracking −0.03em",
     sample: "Capsule",
     className: "text-[clamp(2.5rem,7vw,5rem)] font-medium leading-[1.05] tracking-[-0.03em] text-mist",
   },
   {
     name: "Heading",
-    spec: "Medium, 32 to 48px, line height 1.06, tracking −0.034em",
+    spec: "Medium, 32 to 48px, line height 1.06, tracking −0.03em",
     sample: "One object on the home page",
     className: "text-[clamp(2rem,4.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-mist",
   },
@@ -37,13 +37,13 @@ const TYPE: { name: string; spec: string; sample: string; className: string }[] 
   },
   {
     name: "Body",
-    spec: "Regular, 17px, line height 1.47, tracking −0.022em",
+    spec: "Regular, 17px, line height 1.47, no tracking",
     sample: "A case study is a white page of text and screenshots.",
     className: "text-[1.0625rem] leading-[1.47] text-mist-dim",
   },
   {
     name: "Note",
-    spec: "Regular, 14px, line height 1.43, tracking −0.016em, figures of equal width",
+    spec: "Regular, 15px, line height 1.43, no tracking, figures of equal width",
     sample: "Design and build, 2026",
     className: "meta",
   },

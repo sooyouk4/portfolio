@@ -273,7 +273,7 @@ export function Research() {
       <Section
         eyebrow="Pitch and prototype"
         title="The class liked the problem and doubted the device"
-        lead="We pitched it and collected the room’s notes. Then a low-fidelity paper prototype: a shared timer, a focus button, noise-based coloured lights. Three students used it."
+        lead="We pitched it and collected the room’s notes. Then a low-fidelity paper prototype: a shared timer, a focus button, noise-based colored lights. Three students used it."
       >
         <figure className="ss-rise m-0 mt-14 md:mt-20">
           <Image
@@ -339,7 +339,7 @@ export function Research() {
           <div className="ss-tile ss-rise p-6 md:p-9">
             <p className="meta">What we learned</p>
             <p className="ss-accent mt-3 text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em]">
-              Productivity isn’t just silent studying.
+              Studying productively doesn’t have to be silent.
             </p>
           </div>
         </div>

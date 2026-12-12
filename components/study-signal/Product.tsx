@@ -28,7 +28,7 @@ function From({ children }: { children: React.ReactNode }) {
 const FORM = [
   {
     src: `${ASSETS}/hero.webp`,
-    alt: "The device from the front: a rounded pebble in grey knit fabric, with a tilted black glass screen and a green ring of light around it.",
+    alt: "The device from the front: a rounded pebble in gray knit fabric, with a tilted black glass screen and a green ring of light around it.",
     title: "A pebble",
     body: "A rounded square with no front edge to speak of, small enough to sit between laptops.",
   },
@@ -36,7 +36,7 @@ const FORM = [
     src: `${ASSETS}/rear.webp`,
     alt: "The device from behind and to the side, showing the knit fabric body and a single USB-C port near the base.",
     title: "Knit, and one port",
-    body: "Grey knit fabric all the way round. The only opening is a USB-C port at the back.",
+    body: "Gray knit fabric all the way around. The only opening is a USB-C port at the back.",
   },
   {
     src: `${ASSETS}/macro.webp`,
@@ -104,7 +104,7 @@ export function Product() {
         <figure className="ss-rise mt-12 md:mt-16">
           <Image
             src={`${ASSETS}/in-use.webp`}
-            alt="The device on a long wooden library table in the evening, seen from a seat across it, past a laptop. Its green ring is the brightest colour in the room. Two people study on the far side."
+            alt="The device on a long wooden library table in the evening, seen from a seat across it, past a laptop. Its green ring is the brightest color in the room. Two people study on the far side."
             width={1264}
             height={711}
             sizes="(max-width: 1071px) 100vw, 61rem"
@@ -121,7 +121,7 @@ export function Product() {
         accent="focus"
         eyebrow="Three modes"
         title="Talking is not the problem"
-        lead="Three ways of working together, each with its own colour and its own length of time."
+        lead="Three ways of working together, each with its own color and its own length of time."
       >
         <From>
           Carly pointed out that noise is not an accurate measure of focus:

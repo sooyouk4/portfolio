@@ -53,11 +53,12 @@ function openWith(
       { clipPath: from, backgroundColor: start },
       { clipPath: "inset(0px 0px 0px 0px round 0px)", backgroundColor: "#ffffff" },
     ],
-    { duration: 620, easing: "var(--ease-out-soft)", fill: "forwards" },
+    // A script animation takes the curve itself; a CSS variable here throws.
+    { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
   );
 
   const leave = () => {
-    const out = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-out", fill: "forwards" });
+    const out = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
     out.finished.then(() => veil.remove(), () => veil.remove());
   };
   grow.finished.then(() => {
@@ -131,7 +132,7 @@ export function ProjectCard({
               height={1200}
               sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 40vw"
               preload={index === 0}
-              className="h-full w-full object-cover object-left-top brightness-[0.86] transition-[filter,scale] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] group-hover:brightness-100 motion-reduce:transition-none"
+              className="h-full w-full object-cover object-left-top brightness-[0.86] transition-[filter] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] group-hover:brightness-100 motion-reduce:transition-none"
               style={
                 {
                   viewTransitionName: `cover-${project.slug}`,

@@ -8,7 +8,7 @@ outcome: "Home layout shift 0.120 → 0"
 also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
 layout: "bleed"
-summary: "A console for finding mentors for programme companies and keeping track of meetings and follow-ups."
+summary: "A console for finding mentors for program companies and keeping track of meetings and follow-ups."
 hook: "Keyword matching gave confident scores to companies in unrelated markets"
 cover: "/projects/mentor-matching-console/v3-home.webp"
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
@@ -18,7 +18,7 @@ results:
   - value: "0.077 → 0"
     label: "layout shift on Home at 390px"
   - value: "3.46 → 5.03"
-    label: "contrast of the Same industry label on its grey box"
+    label: "contrast of the Same industry label on its gray box"
   - value: "12"
     label: "breaks found with worst-case data, all fixed"
 brief:
@@ -56,7 +56,7 @@ the platform during my software engineering internship at SparkLabs.
   rows={[
     ["Team list", "Divisions, projects and teams. Spreadsheet import with a downloadable template, keyword and help-topic search, and a profile per team"],
     ["Matching", "Criteria the reviewer can weight, exclusions for conflicts, investment status and mentor capacity, a ranked list with a score per axis and a written reason, CSV export"],
-    ["Requests and meetings", "A request moves through Requested, Times proposed, Scheduled and Completed, with Stuck, Missed and Cancelled as exits. Each state explains itself"],
+    ["Requests and meetings", "A request moves through Requested, Times proposed, Scheduled and Completed, with Stuck, Missed and Cancelled as exits. Each state has a short explanation on screen"],
     ["Mail", "18 email templates, editable by admins and written to a local outbox instead of sent"],
     ["Directory", "Mentor and portfolio-company records, editable, with investment status"],
     ["Admin", "Activity log, cohort backups and restore, mail templates, demo reset"],
@@ -83,7 +83,7 @@ using.
 
 The demo keeps one such pair on purpose. Kestrel Studio makes marketing video
 for consumer brands. Lumen Atelier automates jewelry design. Their descriptions
-read alike. Switch the Industry criterion off and see what the ranking does.
+read alike. Turn the Industry criterion off to see how the ranking changes.
 
 <RankingToggle />
 
@@ -103,8 +103,8 @@ read alike. Switch the Industry criterion off and see what the ranking does.
       "Both records are resolved to an industry classification and a business vertical, and the relationship between them is classified as same, near, cross or unknown. Shared vocabulary does not enter this decision.",
     ],
     [
-      "A generic-token list (46 terms) is excluded from industry judgement entirely",
-      "When those terms are 35% or more of the words two records share, there are at least two of them, and the pair is in different markets or cannot be classified, the overlap is penalised instead of ignored: the Solution and Problem scores are cut by up to 35% and the overall score is multiplied by 0.92.",
+      "A generic-token list (46 terms) is excluded from industry judgment entirely",
+      "When those terms are 35% or more of the words two records share, there are at least two of them, and the pair is in different markets or cannot be classified, the overlap is penalized instead of ignored: the Solution and Problem scores are cut by up to 35% and the overall score is multiplied by 0.92.",
     ],
     [
       "Same-market pairs get a boost; unrelated-market pairs get a penalty",
@@ -136,7 +136,7 @@ above shows.
   src="/projects/mentor-matching-console/clip-lookalike.mp4"
   poster="/projects/mentor-matching-console/clip-lookalike-poster.webp"
   alt="A film of the ranking for Kestrel Studio scrolled from the first result, scored 73, down to Lumen Atelier in tenth place with 17. Its card is opened to the reasoning by axis and a caution about method words."
-  caption="The look-alike is not hidden. It is ranked last, and the card says why: it 'reads like a match', the words the two share describe method, not market."
+  caption="The look-alike stays in the list, in tenth place. Its card explains that the words the two companies share describe method, and that their markets differ."
 />
 
 ### How the score is put together
@@ -157,32 +157,31 @@ here" box can add up to 12 points.
 
 Same-industry and nearby candidates come first. The last three of the ten
 slots are held open for the strongest candidates from other industries, and
-the best look-alike goes first among them. A reviewer learns more from seeing
-the trap labelled than from not seeing it.
+the best look-alike goes first among them. I kept it visible and labeled so a
+reviewer can see why it ranked low.
 
 Nothing in the engine reads the clock or a random source, and ties break on
 record id. The same team against the same pool always produces the same
-ranking and the same explanation, which makes the behaviour testable.
+ranking and the same explanation, so the behavior can be tested.
 
-### The judgement call I found hardest
+### Where the penalty is applied
 
-The obvious way to apply the misleading-overlap penalty is to subtract it from
-the industry axis. I deliberately did not.
+The simplest place to apply the misleading-overlap penalty is the industry
+axis. I applied it to the overall score instead.
 
 For cross-industry candidates the industry axis is already near its floor, so
 subtracting there flattens every one of them to the same number and destroys
-the ordering among them. That ordering is the useful part: it is what tells a
-reviewer which of the long shots is worth a second look. So the penalty lands on
-the overall score as a multiplier instead, with a discount on the Solution and
-Problem axes. The goal is to cancel the inflation
-the shared vocabulary produced, not to rank the candidate below companies with
-no connection to the applicant at all.
+the ordering among them. I wanted to keep that ordering, because it tells a
+reviewer which of the long shots deserves a second look. The penalty is a
+multiplier on the overall score, with a discount on the Solution and Problem
+axes. This cancels the inflation that shared vocabulary produced without
+ranking the candidate below companies that have no connection to the applicant.
 
 The same concern set the industry axis's starting scores: 62 for the same
 industry, 44 for a nearby one, 26 for unknown and 12 for cross. An earlier
 tuning started same-industry candidates at 78, and every one of them saturated
-at the display cap, which made the ranking unreadable exactly where a reviewer
-needs it most. Starting lower leaves room for sub-category and vertical
+at the display cap, so the top of the ranking could not be told apart.
+Starting lower leaves room for sub-category and vertical
 agreement to separate candidates within the same industry.
 
 </Section>
@@ -238,7 +237,7 @@ agreement to separate candidates within the same industry.
   eyebrow="Going public"
   paper
   title="Making a public demo"
-  lead="The original ran inside the company. To show it, everything that touched a real person or a real system had to go."
+  lead="The original ran inside the company. To publish it, I replaced everything that touched a real person or a real system."
 >
 
 <Table
@@ -257,17 +256,17 @@ agreement to separate candidates within the same industry.
 The original ran in two stages: a heuristic scorer in the browser, then a
 language-model rerank whose job was to stop companies that share vocabulary
 from outscoring companies that share a market. The demo cannot call a model, so
-`engine.ts` rebuilds the behaviour of that rerank in plain TypeScript. Its
+`engine.ts` rebuilds the behavior of that rerank in plain TypeScript. Its
 rules are a direct transcription of the instructions the original prompt gave
 the model. Every string that claimed a model had run was rewritten to describe
 local scoring.
 
 The blended keyword-and-vector code path still needed vectors. `embedText()`
 makes them with a hashing trick: each token is hashed with FNV-1a into one of
-192 buckets, with a sign, and the vector is normalised. The code says plainly
-that this is not a semantic embedding. It exists so the same path runs offline.
+192 buckets, with a sign, and the vector is normalized. A comment in the code
+notes that this is not a semantic embedding. It lets the same path run offline.
 
-### Two things the conversion taught me
+### Two problems from the conversion
 
 **The store kept its async API.** The original talked to a hosted database. The
 demo replaces it with `localStorage`, but `demo-store.js` still exposes the same
@@ -287,21 +286,16 @@ carried a cross-industry penalty. There is now one implementation in
 
 <Section
   eyebrow="The redesign"
-  title="The first attempt changed nothing"
-  lead="The first redesign touched tokens only: colours, radii, type, shadows. I showed it, and the response was that nothing had changed."
+  title="My first redesign only changed tokens"
+  lead="The first pass changed colors, radii, type and shadows. The layout stayed the same, and the result was hard to tell apart from the original."
 >
 
-That was correct, and it was the most useful feedback in the project. The app
-was already close to a neutral system of hairlines on white, and tokens alone
-could not move it. What makes a reference system recognisable is not its grey
-values. It is where the strongest colour goes and how a page is laid out.
+The app was already close to a neutral system of hairlines on white, so new
+tokens alone barely changed how it looked. The design systems I was looking at
+differ mostly in where the strongest color goes and how a page is laid out, so
+I changed those next.
 
-<Statement>
-A restyle that only touches tokens is invisible when the starting point is
-already quiet.
-</Statement>
-
-### Choosing a system by looking
+### Choosing a reference system
 
 I worked from a local library of 134 design-system documents extracted from
 real product sites. I shortlisted four that suit a dense operational dashboard
@@ -310,22 +304,21 @@ mockup file, switched by a query parameter.
 
 <Cards
   items={[
-    ["Cal.com", "Black primary action, grey summary tiles, panels that carry their own header, pill segmented controls."],
+    ["Cal.com", "Black primary action, gray summary tiles, panels that carry their own header, pill segmented controls."],
     ["Linear", "Dense, dark-first, monochrome with one accent."],
     ["Notion", "Document-like, very soft, few containers."],
     ["Ramp", "Finance-dashboard figures and tables."],
   ]}
 />
 
-The person I was building for chose Cal.com from the rendered examples, not
-from a description. The rule after that was strict: one system as the base,
-never a blend. Cal Sans is proprietary, so Inter at weight 600 with -0.5px
+I compared the four on those two screens and chose Cal.com. I used it as the
+single base instead of blending systems. Cal Sans is proprietary, so Inter at weight 600 with -0.5px
 tracking stands in for display type.
 
 <Compare
   before="/projects/mentor-matching-console/v3-home-prior.webp"
   after="/projects/mentor-matching-console/v3-home.webp"
-  alt="Home before and after the redesign: five equal count cards under a paragraph of explanation, and the new Home with a one-line header, a dark Next meeting card, three grey counts and two working panels."
+  alt="Home before and after the redesign: five equal count cards under a paragraph of explanation, and the new Home with a one-line header, a dark Next meeting card, three gray counts and two working panels."
 />
 
 </Section>
@@ -334,10 +327,10 @@ tracking stands in for display type.
   eyebrow="The decisions"
   paper
   title="Black for actions, indigo for meaning"
-  lead="Cal.com's primary button is near-black. Adopting it meant giving up the project's indigo as the brand colour, and that was a real cost."
+  lead="Cal.com's primary button is near-black. Adopting it meant the project's indigo could no longer be the main color."
 >
 
-The compromise is a split by role. Black, or white in dark mode, marks what you
+I split the two colors by role. Black, or white in dark mode, marks what you
 can do: Start matching, Request, the logo mark. Indigo stays for what is
 selected or measured: the selected team's avatar, the division chart, the New
 status dot. Red means errors only.
@@ -354,18 +347,17 @@ status dot. Red means errors only.
   meetings, and Waiting for a mentor.
 - **The explanatory paragraph** became a one-line note at the foot of the page.
 
-The period switch filters the meeting count, its label and the Upcoming list. A
-control that looks interactive and does nothing is worse than no control.
+The period switch filters the meeting count, its label and the Upcoming list.
 
-Waiting for a mentor is the one product decision in this pass. The old Home
-showed what was already in motion. It never showed who had been left out, which
-is the question a programme manager starts the day with. The panel lists teams
+Waiting for a mentor is the one new feature in this pass. The old Home showed
+requests that were already in motion but not the teams that had none. The
+panel lists teams
 with no request and no match yet, with what each wants help with, and clicking
 a team opens Matching with that team selected.
 
 ### Team rows show what the team needs
 
-Rows in the Matching team list used to read "CEO · industry" as one grey line.
+Rows in the Matching team list used to read "CEO · industry" as one gray line.
 Now the company name comes first with the CEO under it, and the team's
 help-wanted topics (Regulatory, B2B Sales, Fundraising) appear as tags. Those
 topics are what a mentor is matched for, so they belong where the choice is
@@ -376,23 +368,22 @@ made. Search matches them too.
 <Compare
   before="/projects/mentor-matching-console/review-cards-prior.webp"
   after="/projects/mentor-matching-console/review-cards-now.webp"
-  alt="The ranked result cards for Kestrel Studio before and after the redesign. The new card has a grey box with three rows: Fits on, Industry and Why."
+  alt="The ranked result cards for Kestrel Studio before and after the redesign. The new card has a gray box with three rows: Fits on, Industry and Why."
 />
 
 <Spec
   rows={[
     ["Fits on", "The five scoring axes as pills. Axes scoring 55 or more are solid; the rest are outlined and muted. The reader sees the shape of a match before reading a number"],
-    ["Industry", "The relation, same, adjacent or different, is coloured and followed by the sector. This is where the engine's key rule becomes visible"],
+    ["Industry", "The relation, same, adjacent or different, is colored and followed by the sector. This is where the engine's key rule becomes visible"],
     ["Why", "One sentence, clamped to two lines. It states only what the engine compared"],
     ["Footer", "Mentor capacity, then the actions. Request is the only black button on the card"],
   ]}
 />
 
-I first laid the cards out two per row, as in the reference mockup, and was
-asked for one per row, as before. That was right. The rationale sentence is the
-most important text on the card, and at half width it was cut to a fragment;
-status text in the footer was being clipped too. Matching a reference
-screenshot is not the same as serving the content.
+I first tried two cards per row, following my mockup. At half width the
+rationale sentence, which is the most important text on the card, was cut to a
+fragment, and status text in the footer was clipped. I went back to one card
+per row so the full explanation fits.
 
 ### Motion only where something changes
 
@@ -402,7 +393,7 @@ screenshot is not the same as serving the content.
     ["The period switch's white chip jumped to the new option", "It slides there in 220ms, on the project's one ease-out curve", "One thing moving reads as one change"],
     ["Changing the period swapped the numbers instantly", "A 180ms blur cross-fade, only on change, not when Home opens", "Opening Home happens many times a day; a fade on every visit would be noise"],
     ["Sidebar and list rows shrank when pressed", "Rows take a surface step instead", "A full-width row that shrinks looks like the list jumped"],
-    ["Result cards gained a shadow on hover", "No hover shadow", "A card is not a single button; lifting it promises a click that does nothing"],
+    ["Result cards gained a shadow on hover", "No hover shadow", "The card as a whole is not clickable, so it should not lift like a button"],
     ["Results appeared all at once", "They rise in a short cascade, with delays from 0 to 100ms", "Running a match is occasional, so it can carry a small moment. Clicks are never blocked"],
     ["The new animations had no reduced-motion handling", "Under reduced motion they fade without moving", "No movement for people who turn it off, but changes are still visible"],
   ]}
@@ -418,24 +409,24 @@ screenshot is not the same as serving the content.
 
 <Section
   eyebrow="Verification"
-  title="The reference system's grey fails on its own grey"
-  lead="None of these were visible on the normal desktop screen. Each was found by measuring."
+  title="The reference system's gray fails on its own gray"
+  lead="None of these showed on a normal desktop screen. I found each one by measuring."
 >
 
 <Table
   rows={[
     ["Defect", "How it was found", "Fix"],
     ["At 390px, This week and Start matching wrapped onto two lines and the button ran off the right edge", "Screenshot at 390×844", "Labels never wrap. On phones the switch fills one row and the button takes the next"],
-    ["Grey label text on the grey summary cards was 4.43:1, below the 4.5 that WCAG AA needs", "Contrast computed for every text colour on every surface", "#6B7280 to #646A76: 4.98 on the grey card, 5.43 on white"],
-    ["The green Same industry label on the grey box was 3.46:1", "The same sweep", "#059669 to #047857: 5.03"],
-    ["The amber need-coordination text on grey was 4.46:1", "The same sweep", "#9A6700 to #865A00: 5.54"],
-    ["Opening Why this match made the card jump to full width and pushed its neighbour down", "Measuring card width before and after opening", "The panel opens inside the card in one column; the width stays constant"],
+    ["Gray label text on the gray summary cards was 4.43:1, below the 4.5 that WCAG AA needs", "Contrast computed for every text color on every surface", "#6B7280 to #646A76: 4.98 on the gray card, 5.43 on white"],
+    ["The green Same industry label on the gray box was 3.46:1", "The same sweep", "#059669 to #047857: 5.03"],
+    ["The amber need-coordination text on gray was 4.46:1", "The same sweep", "#9A6700 to #865A00: 5.54"],
+    ["Opening Why this match made the card jump to full width and pushed its neighbor down", "Measuring card width before and after opening", "The panel opens inside the card in one column; the width stays constant"],
   ]}
 />
 
-Cal.com's own grey, #6B7280, passes on white and fails on Cal.com's own grey
-surface. A borrowed system's tokens come with the assumptions of the pages they
-were made for. Nothing looked wrong until it was measured.
+Cal.com's own gray, #6B7280, passes on white and fails on Cal.com's own gray
+surface. I had assumed the borrowed tokens were safe to combine, and it took
+the contrast sweep to show they were not.
 
 ### The earlier passes still hold
 
@@ -460,27 +451,25 @@ stylesheet still defines one easing curve.
 
 <Section
   eyebrow="What I learned"
-  title="A wrong match should not look confident"
-  lead="Keyword overlap gave a wrong match the same confident score as a right one."
+  title="Showing what a match is based on"
+  lead="Keyword overlap gave a wrong match the same high score as a right one, and the score alone gave a reviewer no way to tell them apart."
 >
 
-<Statement>
-Every fix that worked involved making the system show its basis.
-</Statement>
-
-Taxonomy over vocabulary, the funnel over the final ten, the axes a match
-stands on before its number, a stale result marked as stale.
+The fixes that worked all made the console show what a score rests on: industry
+judged from a taxonomy, the full funnel shown along with the final ten, the
+axes a match fits on shown before its number, and a stale result marked as
+stale.
 
 ### What is still open
 
 - The indigo brand mostly gave way. Black carries the actions and indigo
-  survives in selection and charts. That trade was deliberate, and it means the
-  console now looks more like its reference than like its own product.
-- Muted text on the hover state of a grey card is 4.39:1. It lasts only while
+  survives in selection and charts. I chose that trade, and the console now
+  looks closer to Cal.com than to its original identity.
+- Muted text on the hover state of a gray card is 4.39:1. It lasts only while
   the pointer is over the card, but it is under 4.5.
 - "Waiting for a mentor" means no request and no match. A team whose request
-  was declined counts as in motion. That rule should be confirmed with the
-  people who run the programme.
+  was declined counts as in motion. I would want to confirm that rule with
+  the people who run the program.
 - The period switch filters meetings only. Teams registered and Matches
   confirmed stay cohort-wide; the labels say so, but a reader may expect every
   figure to follow the switch.

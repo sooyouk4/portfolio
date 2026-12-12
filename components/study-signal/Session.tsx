@@ -13,7 +13,35 @@ type Step = {
   film?: string;
   picture: string;
   alt: string;
+  /**
+   * Where the device sits in the frame, measured: [time 0–1, centre x %,
+   * width %, top %]. The camera is not quite the same from film to film and
+   * drifts a little inside two of them, so each frame is moved and scaled to
+   * put the device in one place (`place`, below).
+   */
+  at: [number, number, number, number][];
 };
+
+/** The one position every moment's device is brought to. */
+const REST = { cx: 48.5, w: 53.23, top: 6.9 };
+
+function place(at: Step["at"], t: number) {
+  let a = at[0];
+  let b = at[at.length - 1];
+  for (let i = 0; i < at.length - 1; i++) {
+    if (t >= at[i][0] && t <= at[i + 1][0]) {
+      a = at[i];
+      b = at[i + 1];
+      break;
+    }
+  }
+  const k = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
+  const cx = a[1] + (b[1] - a[1]) * k;
+  const w = a[2] + (b[2] - a[2]) * k;
+  const top = a[3] + (b[3] - a[3]) * k;
+  const s = REST.w / w;
+  return `translate(${(REST.cx - s * cx).toFixed(3)}%, ${(REST.top - s * top).toFixed(3)}%) scale(${s.toFixed(4)})`;
+}
 
 const STEPS: Step[] = [
   {
@@ -24,6 +52,7 @@ const STEPS: Step[] = [
     film: `${ASSETS}/checkin.mp4`,
     picture: `${ASSETS}/checkin-poster.webp`,
     alt: "The device, dark, lights up green and greets a person by name: Hello, Grace. Checked in.",
+    at: [[0, 48.02, 53.33, 6.7], [0.5, 48.49, 52.6, 7], [1, 48.54, 51.88, 7]],
   },
   {
     key: "focus",
@@ -33,23 +62,26 @@ const STEPS: Step[] = [
     film: `${ASSETS}/focus-to-break.mp4`,
     picture: `${ASSETS}/focus-to-break-poster.webp`,
     alt: "The Focus timer runs down to 00:00 and the ring changes from green to sky blue as Break begins.",
+    at: [[0, 48.59, 51.98, 7.2], [0.5, 48.49, 52.6, 6.9], [1, 48.49, 53.23, 6.9]],
   },
   {
     key: "break",
     name: "Break ends",
     lead: "The break ends.",
-    body: "The timer reaches 00:00. Nothing rings, and nobody is told off.",
+    body: "The timer reaches 00:00. Nothing rings, and nobody is called out.",
     picture: `${ASSETS}/dark-break-end.webp`,
     alt: "The device in Break with 00:03 left, ring sky blue.",
+    at: [[0, 49.38, 53.96, 7.2]],
   },
   {
     key: "over",
     name: "Overtime",
     lead: "If nobody comes back, it counts up.",
-    body: "+00:01, +00:02. The ring warms from blue toward yellow, then turns red. Slowly. It does not flash. Lucy told us digital reminders are easy to dismiss; this one is a light the whole table can see, and no one person can swipe it away.",
+    body: "+00:01, +00:02. The ring warms slowly from blue toward yellow, then turns red, and it never flashes. Lucy told us digital reminders are easy to dismiss; this one is a light the whole table can see, and no one person can swipe it away.",
     film: `${ASSETS}/overtime.mp4`,
     picture: `${ASSETS}/overtime-poster.webp`,
     alt: "The Break timer reaches 00:00 and begins counting up. The ring shifts slowly from sky blue to yellow to red.",
+    at: [[0, 48.49, 53.23, 6.9]],
   },
 ];
 
@@ -69,6 +101,7 @@ export function Session() {
   const [index, setIndex] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const films = useRef<(HTMLVideoElement | null)[]>([]);
+  const frames = useRef<(HTMLDivElement | null)[]>([]);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
@@ -90,12 +123,23 @@ export function Session() {
         film.pause();
       }
     });
+
+    // Hold the device still while the open film plays.
+    let raf = 0;
+    const tick = () => {
+      const film = films.current[index];
+      const frame = frames.current[index];
+      if (film && frame && film.duration) frame.style.transform = place(STEPS[index].at, film.currentTime / film.duration);
+      raf = requestAnimationFrame(tick);
+    };
+    if (films.current[index]) raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [index, seen]);
 
   const move = (step: number) => setIndex((i) => Math.max(0, Math.min(STEPS.length - 1, i + step)));
 
   return (
-    <div ref={panel} className="ss-rise relative mt-10 overflow-hidden rounded-3xl bg-black text-white md:mt-14 md:aspect-[16/9]">
+    <div ref={panel} className="ss-rise relative mt-10 overflow-hidden rounded-3xl bg-black text-left text-white md:mt-14 md:aspect-[16/9]">
       {/* The film */}
       <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:-right-[3%] md:aspect-auto md:w-[78%]">
         {STEPS.map((step, i) => (
@@ -105,6 +149,16 @@ export function Session() {
             className="absolute inset-0 transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
             style={{ opacity: i === index ? 1 : 0 }}
           >
+            <div
+              className="absolute left-1/2 top-0 aspect-video h-full -translate-x-1/2 md:left-0 md:top-1/2 md:h-auto md:w-full md:translate-x-0 md:-translate-y-1/2"
+            >
+              <div
+                ref={(el) => {
+                  frames.current[i] = el;
+                }}
+                className="absolute inset-0 origin-top-left"
+                style={{ transform: place(step.at, 0) }}
+              >
             {step.film ? (
               <video
                 ref={(el) => {
@@ -116,11 +170,13 @@ export function Session() {
                 muted
                 playsInline
                 preload="none"
-                className="h-full w-full object-cover md:object-contain"
+                className="h-full w-full object-contain"
               />
             ) : (
-              <Image src={step.picture} alt={step.alt} fill sizes="(max-width: 767px) 100vw, 48rem" className="object-cover md:object-contain" />
+              <Image src={step.picture} alt={step.alt} fill sizes="(max-width: 767px) 134vw, 48rem" className="object-fill" />
             )}
+              </div>
+            </div>
           </div>
         ))}
         {/* The film's floor meets the panel's black without an edge. */}
@@ -161,7 +217,7 @@ export function Session() {
                   aria-expanded={open}
                   aria-controls={`ss-step-${step.key}`}
                   onClick={() => setIndex(i)}
-                  className={`flex min-h-11 cursor-pointer items-center gap-2.5 py-2 pl-3 pr-5 text-left text-[0.9375rem] font-medium ${open ? "sr-only" : ""}`}
+                  className={`flex min-h-11 cursor-pointer items-center gap-2.5 py-2 pl-3 pr-5 text-left text-[0.9375rem] font-medium transition-[scale] duration-150 active:scale-[0.97] motion-reduce:transition-none ${open ? "sr-only" : ""}`}
                 >
                   <span aria-hidden="true" className="relative block h-5 w-5 rounded-full ring-1 ring-white/60">
                     <span className="absolute left-1/2 top-1/2 h-px w-2.5 -translate-x-1/2 bg-white" />

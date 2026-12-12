@@ -34,13 +34,13 @@ const EXPERIENCE: [role: string, where: string, when: string, what: string][] = 
     "Art intern",
     "ISEA2025",
     "Mar to Jul 2025",
-    "Coordinated exhibition installation and venue operations with artists and organisers across several sites, and was the on-site contact for scheduling and setup.",
+    "Coordinated exhibition installation and venue operations with artists and organizers across several sites, and was the on-site contact for scheduling and setup.",
   ],
   [
     "Website designer and board member",
     "Hwarang Youth Foundation",
     "Jan 2022 to Sep 2025",
-    "Redesigned the site's visuals and navigation so programme information was easier to find, and mentored high school students leading community projects.",
+    "Redesigned the site's visuals and navigation so program information was easier to find, and mentored high school students leading community projects.",
   ],
 ];
 
@@ -123,9 +123,9 @@ export default function About() {
             <p className="meta">Mar to Nov 2025</p>
           </div>
           <p className="mt-2 max-w-[38rem] leading-[1.5] text-mist-dim">
-            A research paper on how colour, signage, architecture and spatial
-            design work as tools of urban branding. It sets the decentralised,
-            neighbourhood-led planning of Los Angeles against the centralised,
+            A research paper on how color, signage, architecture and spatial
+            design work as tools of urban branding. It compares the decentralized,
+            neighborhood-led planning of Los Angeles with the centralized,
             top-down standards of Seoul, using an original online survey of
             residents and non-residents alongside planning policy.
           </p>

@@ -25,12 +25,12 @@ export function Refocus() {
         <p className="ss-eyebrow">Refocus</p>
         {/* Both states keep the same height, so dragging moves nothing. */}
         <h2 className="ss-h min-h-[2.08em] max-w-[14ch]">
-          {back ? "Back in. Together." : "Somebody has to go first."}
+          {back ? "Back in focus, together" : "Somebody has to go first"}
         </h2>
         <p className="ss-lead min-h-[5.6em] md:min-h-[4.2em]" aria-live="polite">
           {back
             ? "One move, and the ring is green for everyone at the table. Nobody had to say it out loud."
-            : "Lucy told us the group only refocuses when one person decides to lock in. The device cannot decide for them. It can make deciding one press."}
+            : "Lucy told us the group only refocuses when one person decides to lock in. The device can’t decide for them, but it can make deciding a single press."}
         </p>
       </div>
 

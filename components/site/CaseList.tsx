@@ -71,7 +71,7 @@ export function CaseList({ projects, className = "" }: { projects: CapsuleProjec
                             fill
                             sizes={i === 0 ? "(max-width: 1023px) 60vw, 17rem" : "(max-width: 1023px) 40vw, 11rem"}
                             priority={index === 0}
-                            className="object-cover object-left-top transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out-soft)] motion-reduce:transition-none"
+                            className="object-cover object-left-top"
                           />
                         </div>
                       ),
