@@ -10,9 +10,9 @@ const MODES = [
     name: "Focus",
     time: "25:00",
     line: "Independent work.",
-    body: "Each person works independently while the ring stays green.",
-    image: `${ASSETS}/mode-focus.webp`,
-    alt: "The device in Focus mode: a green ring, 25:00 on the screen.",
+    body: "Each person works independently while the light stays green.",
+    image: `${ASSETS}/tent-mode-focus.webp`,
+    alt: "The device part way through Focus: a green light on top, 17:30 left on the screen.",
   },
   {
     key: "collab",
@@ -20,8 +20,8 @@ const MODES = [
     time: "15:00",
     line: "Productive discussion.",
     body: "The group works through material together. We added this mode after Carly’s feedback.",
-    image: `${ASSETS}/mode-collaborate.webp`,
-    alt: "The device in Collaborate mode: a purple ring, 15:00 on the screen.",
+    image: `${ASSETS}/tent-mode-collaborate.webp`,
+    alt: "The device in Collaborate mode: a purple light on top, 15:00 on the screen.",
   },
   {
     key: "break",
@@ -29,15 +29,15 @@ const MODES = [
     time: "05:00",
     line: "Intentional social or break time.",
     body: "Everyone can see how much of the break is left.",
-    image: `${ASSETS}/mode-break.webp`,
-    alt: "The device in Break mode: a sky-blue ring, 05:00 on the screen.",
+    image: `${ASSETS}/tent-mode-break.webp`,
+    alt: "The device in Break mode: a sky-blue light on top, 05:00 on the screen.",
   },
 ] as const;
 
 /**
  * The three modes: one large picture, the three names under it as tabs, and
  * a sentence about the chosen one. Choosing a mode changes the render, and
- * with it the colour of everything in the section that takes the ring's
+ * with it the colour of everything in the section that takes the light's
  * colour.
  *
  * The three renders share a camera, so they are stacked and cross-faded: only
@@ -53,7 +53,7 @@ export function Modes() {
         id="ss-mode-panel"
         role="tabpanel"
         aria-labelledby={`ss-mode-${mode.key}`}
-        className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#b9b9bb] md:aspect-[16/9]"
+        className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#4b4b4d] md:aspect-[16/9]"
       >
         {MODES.map((m, i) => (
           <Image

@@ -5,10 +5,14 @@ import { Modes } from "./Modes";
 import { Session } from "./Session";
 import { Refocus } from "./Refocus";
 import { Section } from "./Research";
-import { ScrubFilm } from "./ScrubFilm";
 
 /**
  * Part two: the device, one behaviour per section.
+ *
+ * The team's work ends with the paper prototype in part one. Everything in
+ * this part is the version I made alone after the class: modeled in Fusion,
+ * given materials and rendered in Blender. The copy says "I" for the form and
+ * keeps "we" only where it points back at a decision the team made.
  *
  * Each section opens by naming the finding it answers, so the films read as
  * consequences of the research above them rather than as a product page that
@@ -26,67 +30,63 @@ function From({ children }: { children: React.ReactNode }) {
 
 const FORM = [
   {
-    src: `${ASSETS}/hero.webp`,
-    alt: "The device from the front: a rounded pebble in gray knit fabric, with a tilted black glass screen and a green ring of light around it.",
-    title: "A rounded body",
-    body: "We designed the rounded body to fit between laptops.",
+    src: `${ASSETS}/tent-key.webp`,
+    alt: "Close view of the top edge of the device: a raised bar of light, glowing purple, above the screen in Collaborate mode.",
+    title: "Press the light to switch modes",
+    body: "The light on top is a raised key, so a passing brush does not change the mode.",
   },
   {
-    src: `${ASSETS}/rear.webp`,
-    alt: "The device from behind and to the side, showing the knit fabric body and a single USB-C port near the base.",
-    title: "Knit fabric and a USB-C port",
-    body: "Gray knit fabric covers the body. The only opening is a USB-C port at the back.",
+    src: `${ASSETS}/tent-side.webp`,
+    alt: "The device from the side: a wedge of silver metal with a screen on each sloping face, a round button and a USB-C port on the end, and the light glowing green on top.",
+    title: "The same time on both sides",
+    body: "The front and back screens show one countdown.",
   },
   {
-    src: `${ASSETS}/macro.webp`,
-    alt: "Close view of the light ring where it meets the knit fabric and the black glass.",
-    title: "The ring",
-    body: "A band of light between the fabric and the glass.",
+    src: `${ASSETS}/tent-speaker.webp`,
+    alt: "Close view of the side of the device: a grid of small round speaker ports beside the edge of the screen, which reads Focus, 17:30.",
+    title: "A sound when the mode changes",
+    body: "Sixteen speaker ports on the side.",
   },
 ];
 
 export function Product() {
   return (
     <>
-      <ScrubFilm
-        src={`${ASSETS}/orbit.mp4`}
-        poster={`${ASSETS}/orbit-poster.webp`}
-        alt="The camera moves around the device on a black ground. Its ring glows green."
+      <Section
+        accent="focus"
         eyebrow="The product"
         title="A shared timer for the middle of the table"
-        screens={3}
-        beats={[
-          {
-            title: "One timer for the whole group",
-            body: "The three students who tried the paper prototype all valued having a physical, shared device, so we kept one object for the whole group.",
-            accent: "var(--ss-focus)",
-            still: {
-              src: `${ASSETS}/dark-green.webp`,
-              alt: "The device on a black ground, ring glowing green, 25:00 on the screen.",
-            },
-          },
-          {
-            title: "An angled screen",
-            body: "We angled the screen so people around the table could see the mode and time left. It has one button.",
-            accent: "var(--ss-focus)",
-          },
-          {
-            title: "A ring of light",
-            body: "The light shows the current mode from across the table.",
-            accent: "var(--ss-focus)",
-          },
-        ]}
-      />
+        lead="The team project ended with the paper prototype. After the class I continued on my own. I modeled this version of the device in Fusion, then added materials and rendered it in Blender."
+      >
+        <From>
+          The three students who tried the paper prototype all valued having
+          a physical, shared device, so I kept one object for the whole
+          group.
+        </From>
 
-      <div data-accent="focus" className="mx-auto max-w-[64rem] px-6 pb-12">
-        <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+        <figure className="ss-rise mt-10 md:mt-14">
+          <Image
+            src={`${ASSETS}/tent-light-focus.webp`}
+            alt="The device on a white ground: a low wedge of silver metal with a black screen that reads Focus, 17:30, a green progress bar under the time and a thin green light along the top edge."
+            width={1600}
+            height={900}
+            sizes="(max-width: 1071px) 100vw, 61rem"
+            className="h-auto w-full rounded-2xl md:rounded-3xl"
+          />
+          <figcaption className="meta mt-4 leading-[1.45]">
+            The screen shows the mode, the time left and a progress bar. The
+            light on top shows the mode from across the table.
+          </figcaption>
+        </figure>
+
+        <ul className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3 md:gap-5">
           {FORM.map((item) => (
             <li key={item.title} className="ss-rise">
               <Image
                 src={item.src}
                 alt={item.alt}
                 width={1920}
-                height={1275}
+                height={1280}
                 sizes="(max-width: 767px) 100vw, 21rem"
                 className="h-auto w-full rounded-2xl md:rounded-3xl"
               />
@@ -97,30 +97,14 @@ export function Product() {
             </li>
           ))}
         </ul>
-
-        {/* The one picture of it in use: every other render is the device
-            alone on an empty ground. */}
-        <figure className="ss-rise mt-12 md:mt-16">
-          <Image
-            src={`${ASSETS}/in-use.webp`}
-            alt="The device on a long wooden library table in the evening, seen from a seat across it, past a laptop. Its green ring is the brightest color in the room. Two people study on the far side."
-            width={1264}
-            height={711}
-            sizes="(max-width: 1071px) 100vw, 61rem"
-            className="h-auto w-full rounded-2xl md:rounded-3xl"
-          />
-          <figcaption className="meta mt-4 leading-[1.45]">
-            The light ring seen from across the table.
-          </figcaption>
-        </figure>
-      </div>
+      </Section>
 
       {/* Modes */}
       <Section
         accent="focus"
         eyebrow="Three modes"
         title="Focus, Collaborate and Break"
-        lead="Three modes, each with its own color and timer length."
+        lead="Three modes, each with its own color and timer length. Each press of the light key moves to the next one."
       >
         <From>
           Carly pointed out that a loud conversation could be part of the
@@ -128,15 +112,14 @@ export function Product() {
           Collaborate or Break.
         </From>
         <Film
-          src={`${ASSETS}/colors.mp4`}
-          poster={`${ASSETS}/colors-poster.webp`}
-          still={`${ASSETS}/dark-blue.webp`}
-          alt="The ring changes from green to purple to sky blue."
+          src={`${ASSETS}/tent-switch.mp4`}
+          poster={`${ASSETS}/tent-switch-poster.webp`}
+          still={`${ASSETS}/tent-switch-end.webp`}
+          alt="The light key is pressed twice. The light and the screen change from Focus, green, to Collaborate, purple, and then to Break, blue."
           loop
           className="mt-10"
         />
         <Modes />
-
       </Section>
 
       {/* One session, moment by moment */}
@@ -150,7 +133,6 @@ export function Product() {
       </Section>
 
       <Refocus />
-
     </>
   );
 }

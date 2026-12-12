@@ -13,86 +13,44 @@ type Step = {
   film?: string;
   picture: string;
   alt: string;
-  /**
-   * Where the device sits in the frame, measured: [time 0–1, centre x %,
-   * width %, top %]. The camera is not quite the same from film to film and
-   * drifts a little inside two of them, so each frame is moved and scaled to
-   * put the device in one place (`place`, below).
-   */
-  at: [number, number, number, number][];
 };
-
-/** The one position every moment's device is brought to. */
-const REST = { cx: 48.5, w: 53.23, top: 6.9 };
-
-function place(at: Step["at"], t: number) {
-  let a = at[0];
-  let b = at[at.length - 1];
-  for (let i = 0; i < at.length - 1; i++) {
-    if (t >= at[i][0] && t <= at[i + 1][0]) {
-      a = at[i];
-      b = at[i + 1];
-      break;
-    }
-  }
-  const k = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
-  const cx = a[1] + (b[1] - a[1]) * k;
-  const w = a[2] + (b[2] - a[2]) * k;
-  const top = a[3] + (b[3] - a[3]) * k;
-  const s = REST.w / w;
-  return `translate(${(REST.cx - s * cx).toFixed(3)}%, ${(REST.top - s * top).toFixed(3)}%) scale(${s.toFixed(4)})`;
-}
 
 const STEPS: Step[] = [
   {
-    key: "tap",
-    name: "Tap in",
-    lead: "Check in.",
-    body: "Each student taps their phone on the device to check in. Their name appears on the screen.",
-    film: `${ASSETS}/checkin.mp4`,
-    picture: `${ASSETS}/checkin-poster.webp`,
-    alt: "The device, dark, lights up green and greets a person by name: Hello, Grace. Checked in.",
-    at: [[0, 48.02, 53.33, 6.7], [0.5, 48.49, 52.6, 7], [1, 48.54, 51.88, 7]],
-  },
-  {
-    key: "focus",
-    name: "Focus ends",
-    lead: "Focus ends.",
-    body: "When the focus timer reaches zero, the device switches to Break automatically.",
-    film: `${ASSETS}/focus-to-break.mp4`,
-    picture: `${ASSETS}/focus-to-break-poster.webp`,
-    alt: "The Focus timer runs down to 00:00 and the ring changes from green to sky blue as Break begins.",
-    at: [[0, 48.59, 51.98, 7.2], [0.5, 48.49, 52.6, 6.9], [1, 48.49, 53.23, 6.9]],
+    key: "start",
+    name: "Start",
+    lead: "Start a session.",
+    body: "The screen and the light come on in Focus, with 25:00 on the timer.",
+    film: `${ASSETS}/tent-checkin.mp4`,
+    picture: `${ASSETS}/tent-checkin-poster.webp`,
+    alt: "The device, dark, comes on: the light on top turns green and the screen shows Focus, 25:00.",
   },
   {
     key: "break",
-    name: "Break ends",
-    lead: "The break ends.",
-    body: "The timer reaches 00:00 and starts counting up silently.",
-    picture: `${ASSETS}/dark-break-end.webp`,
-    alt: "The device in Break with 00:03 left, ring sky blue.",
-    at: [[0, 49.38, 53.96, 7.2]],
+    name: "Break",
+    lead: "Take a break.",
+    body: "The light turns blue and both screens count the break down.",
+    picture: `${ASSETS}/tent-break.webp`,
+    alt: "The device in Break, seen from the back: a sky-blue light on top and 03:30 left on the screen.",
   },
   {
     key: "over",
     name: "Overtime",
     lead: "The break runs over.",
-    body: "As the break runs over, the ring gradually shifts from blue to yellow to red. It never flashes.",
-    film: `${ASSETS}/overtime.mp4`,
-    picture: `${ASSETS}/overtime-poster.webp`,
-    alt: "The Break timer reaches 00:00 and begins counting up. The ring shifts slowly from sky blue to yellow to red.",
-    at: [[0, 48.49, 53.23, 6.9]],
+    body: "The timer counts up past the end of the break, and the light and the numbers turn red.",
+    film: `${ASSETS}/tent-overtime.mp4`,
+    picture: `${ASSETS}/tent-overtime-poster.webp`,
+    alt: "The device in overtime: the light on top is red and the screen reads plus 02:00 in red.",
   },
 ];
 
 /**
- * One session in four moments. The moments are a column of buttons over the
+ * One session in three moments. The moments are a column of buttons over the
  * film; pressing one opens its sentence in place, on the site's ivory, and
  * changes what the film shows. One is always open.
  *
- * The films are shot with the device in the middle of a black frame, so each
- * is set whole in the right-hand part of the black panel, at a size that
- * leaves the device room, and the buttons take the left. On a phone the film is on top and the buttons are under it.
+ * The films fill the right-hand part of the panel, cropped around the device,
+ * and fade into the panel's black on the left, where the buttons are. On a phone the film is on top and the buttons are under it.
  *
  * A film plays once when its moment is opened and the panel is on screen.
  * Under reduced motion nothing plays and each moment shows its still.
@@ -101,7 +59,6 @@ export function Session() {
   const [index, setIndex] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const films = useRef<(HTMLVideoElement | null)[]>([]);
-  const frames = useRef<(HTMLDivElement | null)[]>([]);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
@@ -123,17 +80,6 @@ export function Session() {
         film.pause();
       }
     });
-
-    // Hold the device still while the open film plays.
-    let raf = 0;
-    const tick = () => {
-      const film = films.current[index];
-      const frame = frames.current[index];
-      if (film && frame && film.duration) frame.style.transform = place(STEPS[index].at, film.currentTime / film.duration);
-      raf = requestAnimationFrame(tick);
-    };
-    if (films.current[index]) raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, [index, seen]);
 
   const move = (step: number) => setIndex((i) => Math.max(0, Math.min(STEPS.length - 1, i + step)));
@@ -149,16 +95,6 @@ export function Session() {
             className="absolute inset-0 transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
             style={{ opacity: i === index ? 1 : 0 }}
           >
-            <div
-              className="absolute left-1/2 top-0 aspect-video h-full -translate-x-1/2 md:left-0 md:top-1/2 md:h-auto md:w-full md:translate-x-0 md:-translate-y-1/2"
-            >
-              <div
-                ref={(el) => {
-                  frames.current[i] = el;
-                }}
-                className="absolute inset-0 origin-top-left"
-                style={{ transform: place(step.at, 0) }}
-              >
             {step.film ? (
               <video
                 ref={(el) => {
@@ -170,17 +106,15 @@ export function Session() {
                 muted
                 playsInline
                 preload="none"
-                className="h-full w-full object-contain"
+                className="h-full w-full object-cover"
               />
             ) : (
-              <Image src={step.picture} alt={step.alt} fill sizes="(max-width: 767px) 134vw, 48rem" className="object-fill" />
+              <Image src={step.picture} alt={step.alt} fill sizes="(max-width: 767px) 134vw, 48rem" className="object-cover" />
             )}
-              </div>
-            </div>
           </div>
         ))}
         {/* The film's floor meets the panel's black without an edge. */}
-        <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-black to-transparent md:block" />
+        <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-48 bg-gradient-to-r from-black to-transparent md:block" />
       </div>
 
       {/* The moments */}

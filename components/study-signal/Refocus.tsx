@@ -9,7 +9,9 @@ import { ASSETS } from "./content";
  *
  * The research kept arriving at the same sentence: the group refocuses when
  * one person decides to. So there is no film here. The device sits in
- * overtime, red, until whoever is reading drags the green across it. The
+ * overtime, red, until whoever is reading drags the green across it. (The
+ * overtime render is the graphite body and the focus render the silver one:
+ * they are the only pair shot from one camera.) The
  * words follow the divider: past half way, the table is back in.
  *
  * The control is a range input laid over the picture, as in the before/after
@@ -29,29 +31,29 @@ export function Refocus() {
         </h2>
         <p className="ss-lead min-h-[5.6em] md:min-h-[4.2em]" aria-live="polite">
           {back
-            ? "The ring turns green for everyone at the table, and the focus timer starts again."
-            : "In the concept, anyone can press Refocus to restart the timer. In this demo, drag across the device to try it."}
+            ? "The light turns green on both sides of the table, and the focus timer starts again."
+            : "Anyone at the table can press the light key to go back to Focus. In this demo, drag across the device to try it."}
         </p>
       </div>
 
       <div className="mx-auto mt-8 max-w-[64rem] px-6">
       <div className="ss-film relative aspect-[4/3] md:aspect-video">
         <Image
-          src={`${ASSETS}/dark-overtime.webp`}
-          alt={back ? "" : "The device in overtime: the ring runs from yellow to red, and the screen reads plus 00:04."}
+          src={`${ASSETS}/tent-overtime.webp`}
+          alt={back ? "" : "The device in overtime: the light on top is red, and the screen reads plus 02:00 in red."}
           fill
           sizes="100vw"
           className="object-cover"
         />
-        {/* Both pictures are on black, in a black frame; the upper one is
+        {/* Both pictures share a camera and a ground; the upper one is
             simply cut off at the divider. */}
         <div
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - at}% 0 0)` }}
         >
           <Image
-            src={`${ASSETS}/dark-green.webp`}
-            alt={back ? "The device back in Focus: a green ring, 25:00 on the screen." : ""}
+            src={`${ASSETS}/tent-focus.webp`}
+            alt={back ? "The device back in Focus: a green light on top, 17:30 on the screen." : ""}
             fill
             sizes="100vw"
             className="object-cover"

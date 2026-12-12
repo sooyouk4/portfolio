@@ -47,18 +47,20 @@ export default function StudySignal() {
           the title and one line over its head. */}
       <BleedHero tint={project.tint} title="StudySignal" tagline="How a study group gets back to work after a break">
         <Film
-          src={`${ASSETS}/reveal.mp4`}
-          poster={`${ASSETS}/reveal-poster.webp`}
-          still={`${ASSETS}/dark-green.webp`}
-          alt="The device sits dark on a black ground, then its ring lights up green and the screen shows Focus, 25:00."
+          src={`${ASSETS}/tent-reveal.mp4`}
+          poster={`${ASSETS}/tent-reveal-poster.webp`}
+          still={`${ASSETS}/tent-reveal-end.webp`}
+          alt="The device sits dark on a gray ground, then the light on its top edge turns green and the screen shows Focus, 25:00."
           frame="h-full w-full"
           className="bleed-hero-low !rounded-none"
         />
       </BleedHero>
       <BleedOpen facts={facts} summary={project.summary} brief={project.brief} />
       <p className="meta mx-auto mt-10 max-w-[42rem] px-6 text-center">
-        The device images and videos on this page are concept visuals I
-        generated with Higgsfield.
+        The research, the concept and the paper prototype are team work from
+        the class. After the class ended I extended the project on my own: I
+        modeled the device in Fusion, then added materials and rendered it in
+        Blender. The device images and videos on this page are those renders.
       </p>
 
       <Research />
