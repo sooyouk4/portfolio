@@ -9,6 +9,7 @@ import { Brief, Results } from "@/components/case/Brief";
 import { CaseCapsule, Words, out } from "@/components/case/CaseIntro";
 import { Ground } from "@/components/case/Ground";
 import { BleedHero, BleedOpen } from "@/components/case/Bleed";
+import { CaseBar } from "@/components/case/CaseBar";
 import { NextCapsule } from "@/components/case/NextCapsule";
 import { markPending } from "@/lib/case";
 import { getProject, getProjects } from "@/lib/projects";
@@ -218,7 +219,7 @@ export default async function CaseStudy({ params }: Props) {
       </div>
 
       {project.live && (
-        <div className="ss-rise mx-auto mt-20 max-w-[64rem] px-6 md:mt-28">
+        <div data-bar-end className="ss-rise mx-auto mt-20 max-w-[64rem] px-6 md:mt-28">
           <div className={monitor ? (bleed ? "try-bleed" : "grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:gap-12") : undefined}>
             <div>
               <p className="display text-[clamp(1.5rem,3.4vw,2.5rem)]">
@@ -253,6 +254,14 @@ export default async function CaseStudy({ params }: Props) {
             )}
           </div>
         </div>
+      )}
+
+      {(project.live || project.repo) && (
+        <CaseBar
+          title={project.title}
+          href={project.live ?? project.repo ?? ""}
+          action={project.live ? "Open the live demo" : "View the code"}
+        />
       )}
 
       {next.slug !== project.slug && <NextCapsule next={next} />}

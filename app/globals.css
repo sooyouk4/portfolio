@@ -1441,6 +1441,15 @@ html {
       animation-timeline: scroll(root);
       animation-range: 0 60svh;
     }
+    /* And the whole hero draws in from the sides and rounds its foot, so it
+       leaves the window as a framed picture on the white page. The inset
+       stays inside the header's own margin: its words never leave the dark. */
+    .bleed-hero {
+      --frame: clamp(0.75rem, (100vw - 64rem) / 2, 3rem);
+      animation: bleed-frame linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80svh;
+    }
   }
 }
 @keyframes bleed-settle {
@@ -1449,6 +1458,111 @@ html {
 }
 @keyframes bleed-lift {
   to { opacity: 0.62; }
+}
+@keyframes bleed-frame {
+  from { clip-path: inset(0 0 0 0 round 0 0 0 0); }
+  to { clip-path: inset(0 var(--frame) 0 var(--frame) round 0 0 1.5rem 1.5rem); }
+}
+
+/* The problem sentence comes up from grey a word at a time as it is scrolled
+   into the window. Opacity only. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      view-timeline: --reveal block;
+    }
+    .reveal > span {
+      animation: reveal-word linear both;
+      animation-timeline: --reveal;
+      animation-range:
+        cover calc(10% + var(--i) / var(--n) * 28%)
+        cover calc(17% + var(--i) / var(--n) * 28%);
+    }
+  }
+}
+@keyframes reveal-word {
+  from { opacity: 0.2; }
+}
+
+/* The bar at the foot of a case study: the section on screen and the demo. */
+.case-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: fit-content;
+  margin-inline: auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border-radius: 9999px;
+  background: rgb(29 29 31 / 0.86);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 8px 24px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(20px) saturate(1.5);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #f5f5f7;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  visibility: hidden;
+  /* Leaves faster than it arrives. */
+  transition:
+    opacity var(--dur-fast) var(--ease-out-soft),
+    transform var(--dur-fast) var(--ease-out-soft),
+    visibility 0s linear var(--dur-fast);
+}
+.case-bar[data-shown] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+.case-bar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgb(245 245 247 / 0.72);
+}
+.case-bar-label > span {
+  animation: case-bar-label var(--dur-base) var(--ease-out-soft);
+}
+@keyframes case-bar-label {
+  from { opacity: 0; }
+}
+.case-bar a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  background: #fff;
+  font-weight: 500;
+  color: #000;
+  transition:
+    background-color var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-fast) var(--ease-out-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .case-bar a:hover {
+    background: #e9e4d8;
+  }
+}
+.case-bar a:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-bar {
+    transform: none;
+  }
 }
 
 /* The site header over that hero: no ground of its own, words in white. */

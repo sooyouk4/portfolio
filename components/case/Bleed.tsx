@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Results } from "./Brief";
 import { CaseCapsule, Words, out } from "./CaseIntro";
 import { HeroDark } from "./HeroDark";
@@ -94,7 +94,7 @@ export function BleedOpen({
         ))}
       </dl>
       <p className="bleed-summary">{summary}</p>
-      {brief && <p className="brief-lead">{brief.problem}</p>}
+      {brief && <Reveal text={brief.problem} />}
       {results && <Results results={results} />}
       {brief && (
         <dl className="brief-notes">
@@ -109,5 +109,23 @@ export function BleedOpen({
         </dl>
       )}
     </div>
+  );
+}
+
+/**
+ * The problem sentence, one word at a time: each word comes up from grey as
+ * the sentence is scrolled into the window (`.reveal` in globals.css). Where
+ * scroll-driven animation is missing, or motion is reduced, it is plain text.
+ */
+function Reveal({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <p className="brief-lead reveal" style={{ "--n": words.length } as CSSProperties}>
+      {words.map((word, i) => (
+        <span key={i} style={{ "--i": i } as CSSProperties}>
+          {i < words.length - 1 ? `${word} ` : word}
+        </span>
+      ))}
+    </p>
   );
 }

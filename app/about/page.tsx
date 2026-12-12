@@ -85,7 +85,7 @@ const TOOLS: [string, string][] = [
   ["Programming", "TypeScript, JavaScript, Python, SQL, Xojo, R"],
   ["Frameworks and data", "React, Next.js, PostgreSQL, Supabase, Tailwind CSS, GSAP"],
   ["AI and tools", "OpenAI API, Anthropic API, Gemini API, Vercel, Google Cloud, Git, GitHub, Claude Code"],
-  ["Design", "Figma, InDesign, Illustrator, Photoshop, SketchUp, Blender, Higgsfield"],
+  ["Design", "Figma, InDesign, Illustrator, Photoshop, SketchUp, Fusion, Blender, Higgsfield"],
   ["Languages", "English (fluent), Korean (native)"],
 ];
 
