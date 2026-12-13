@@ -13,6 +13,7 @@ export function Header() {
           className="inline-block py-3 text-[0.9375rem] font-medium text-mist"
         >
           Sooyoung Kim
+          <span className="ml-3 hidden text-[0.8125rem] font-normal opacity-60 sm:inline">Design Engineer</span>
         </Link>
 
         <nav aria-label="Sections">

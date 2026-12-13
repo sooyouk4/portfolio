@@ -182,6 +182,8 @@ details are in gray.
   alt="The dashboard before and after the redesign: the earlier version with a blue chart line and blue figures, and the lighter version with dark lines and figures."
 />
 
+<Fold title="Implementation and contrast">
+
 ### How I implemented the design
 
 <Table
@@ -216,11 +218,14 @@ before choosing one.
 I chose #6d6c6b, Ramp's own muted gray, because it cleared 4.5:1 on both
 backgrounds. The next lighter gray did not.
 
+</Fold>
+
 </Section>
 
 <Section
   paper
   eyebrow="Motion"
+  fold="Motion details"
   title="Dialog, tooltip and hover behavior"
   lead="I adjusted how dialogs, tooltips and table rows respond to interaction."
 >
@@ -244,6 +249,7 @@ press ⌘K.
 
 <Section
   eyebrow="Test data"
+  fold="Test data and what it found"
   title="Testing with long, missing and very large values"
   lead="I tested the layout with long names, missing descriptions, large amounts and lists of up to 1,000 rows."
 >
@@ -274,6 +280,7 @@ scroll area could not shrink because a `flex-1 overflow-y-auto` child had no
 <Section
   paper
   eyebrow="Verification"
+  fold="Measurements"
   title="Testing 10 pages in light and dark mode"
   lead="I ran the checks in headless Chrome over the DevTools Protocol, with no added dependencies."
 >

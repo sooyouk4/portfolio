@@ -14,16 +14,36 @@ import { Note, Spec } from "./Spec";
  * table on the right (`.case-beside` in globals.css). Narrower than that they
  * stack in the order they were written.
  */
+/**
+ * Detail a reader can skip: a row with a label and a plus, which opens in
+ * place. The browser's own <details>, so it works without script, opens for
+ * find-in-page and is reachable by keyboard. Styles are `.fold` in globals.css.
+ */
+export function Fold({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <details className="fold case-wide">
+      <summary>
+        <span>{title}</span>
+        <span aria-hidden="true" className="fold-mark" />
+      </summary>
+      <div className="fold-body case case-flush">{children}</div>
+    </details>
+  );
+}
+
 export function Section({
   eyebrow,
   title,
   lead,
   paper = false,
+  fold,
   children,
 }: {
   eyebrow: string;
   title: string;
   lead?: string;
+  /** Keep the detail closed under the headline, behind a row with this label. */
+  fold?: string;
   /** Set on a light panel, when the page takes its ground from the capsule. */
   paper?: boolean;
   children?: ReactNode;
@@ -44,15 +64,27 @@ export function Section({
         <h2 className="ss-h max-w-[24ch]">{title}</h2>
         {lead && <p className="ss-lead">{lead}</p>}
       </div>
-      {beside && (
-        <div className="case-beside mt-12 md:mt-16">
-          <div className="case case-flush">{beside.text}</div>
-          <div className="case-beside-spec">{beside.spec}</div>
-          {beside.note && <div className="case case-flush case-beside-note">{beside.note}</div>}
-        </div>
-      )}
-      {rest.length > 0 && (
-        <div className={`case case-flush ${beside ? "mt-8" : "mt-12 md:mt-16"}`}>{rest}</div>
+      {fold ? (
+        <details className="fold fold-section">
+          <summary>
+            <span>{fold}</span>
+            <span aria-hidden="true" className="fold-mark" />
+          </summary>
+          <div className="fold-body case case-flush">{kids}</div>
+        </details>
+      ) : (
+        <>
+          {beside && (
+            <div className="case-beside mt-12 md:mt-16">
+              <div className="case case-flush">{beside.text}</div>
+              <div className="case-beside-spec">{beside.spec}</div>
+              {beside.note && <div className="case case-flush case-beside-note">{beside.note}</div>}
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className={`case case-flush ${beside ? "mt-8" : "mt-12 md:mt-16"}`}>{rest}</div>
+          )}
+        </>
       )}
     </section>
   );

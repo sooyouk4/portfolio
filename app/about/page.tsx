@@ -119,9 +119,10 @@ export default function About() {
           software engineering intern at SparkLabs.
         </p>
         <p>
-          I study art and plan to add data science because I enjoy both. I
-          like working things out with data, and what I have learned in art
-          helps me show what I find.
+          I like working things out with data, and art has taught me how to
+          show what I find. At SparkLabs, that meant explaining a spending
+          discrepancy and showing why a mentor was recommended. It is part of
+          why I study art and plan to add data science.
         </p>
       </div>
 

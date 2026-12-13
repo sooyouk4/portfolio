@@ -1441,13 +1441,16 @@ html {
 /* The first stretch of scrolling does not move the page. The hero stays
    where it is and shrinks into a frame on the white page, to 64% of its
    size (84% on a phone), while its buttons fade out and the dimming lifts.
-   The title stays and shrinks with the picture.
+   The title and the capsule fade out in the first third.
    When that is done the frame goes up with the page. The header goes back
    to its own colours as soon as the frame has left it (HeroDark). */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     .bleed-hero-track {
       --hold: 80svh;
+      /* The frame ends 18% short of the window's foot (8% on a phone):
+         take most of that back so the page starts close under it. */
+      margin-bottom: -12svh;
     }
     .bleed-hero-track::after {
       content: "";
@@ -1467,6 +1470,27 @@ html {
       animation-timeline: scroll(root);
       animation-range: 0 var(--hold);
     }
+    /* A product screen grows to fill the frame as the words leave, so what
+       stays on the page is the screen alone. */
+    /* Not on a phone: a wide screenshot filling a tall frame is a slice. */
+    @media (min-width: 48rem) {
+      .bleed-hero-ui-screen > .bleed-hero-pic {
+        animation: bleed-fill linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 var(--hold);
+      }
+    }
+    .bleed-hero-ui-screen ~ .bleed-hero-veil {
+      animation-name: bleed-words;
+    }
+    /* The title leaves only where the screen grows to take its place. */
+    @media (min-width: 48rem) {
+      .bleed-hero-top {
+        animation: bleed-words linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--hold) / 3);
+      }
+    }
     .bleed-hero-fade {
       animation: bleed-words linear both;
       animation-timeline: scroll(root);
@@ -1484,6 +1508,9 @@ html {
 }
 @keyframes bleed-lift {
   to { opacity: 0.62; }
+}
+@keyframes bleed-fill {
+  to { inset: 0; }
 }
 @keyframes bleed-words {
   to { opacity: 0; }
@@ -1827,4 +1854,156 @@ html {
 }
 [data-layout="bleed"] .next-capsule {
   margin-top: clamp(2.5rem, 7vw, 5rem);
+}
+
+/* ---------------------------------------------------------------------------
+   The StudySignal product film (components/study-signal/ProductFilm).
+
+   The track runs the full width of the window, out of the text column. Its
+   stage sticks for the stretch the track is taller than the window, and the
+   frame inside is scaled by the script from a picture on the page to the
+   whole window.
+   --------------------------------------------------------------------------- */
+.ss-film-track {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 180svh;
+}
+.ss-film-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.ss-film-frame {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.ss-film-keys {
+  position: absolute;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  display: flex;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out-soft);
+}
+.ss-film-keys[data-shown] {
+  opacity: 1;
+}
+.ss-film-key {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 9999px;
+  /* Dark with a light edge: the film has white scenes and black ones. */
+  background: rgb(29 29 31 / 0.86);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-fast) var(--ease-out-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ss-film-key:hover {
+    background: rgb(58 58 60 / 0.92);
+  }
+}
+.ss-film-key:active {
+  transform: scale(0.97);
+}
+.ss-film-key:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 47.99rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .bleed-hero-track {
+        margin-bottom: -4svh;
+      }
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Detail that opens in place (components/case/Section, Fold).
+
+   A flat row between two hairlines with the label on the left and a plus on
+   the right, after the disclosure rows on Apple's product pages: no fill, no
+   shadow, the plus turns to a cross when open.
+   --------------------------------------------------------------------------- */
+.fold {
+  margin-top: 3rem;
+}
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 1.125rem 0;
+  border-block: 1px solid var(--rule);
+  list-style: none;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--mist);
+  cursor: pointer;
+  text-align: left;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+.fold-mark {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--dur-base) var(--ease-out-soft);
+}
+.fold-mark::before,
+.fold-mark::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+}
+.fold-mark::after {
+  transform: rotate(90deg);
+}
+.fold[open] > summary .fold-mark {
+  transform: rotate(45deg);
+}
+.fold-body {
+  padding-top: 2.5rem;
+}
+.fold[open] > .fold-body {
+  animation: fold-open var(--dur-base) var(--ease-out-soft);
+}
+@keyframes fold-open {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-mark {
+    transition: none;
+  }
+  .fold[open] > .fold-body {
+    animation: none;
+  }
 }

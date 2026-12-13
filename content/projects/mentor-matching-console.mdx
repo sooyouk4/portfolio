@@ -3,7 +3,7 @@ title: "Mentor Matching Console"
 org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
-order: 2
+order: 3
 outcome: "230+ portfolio companies, 300+ program teams"
 also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
@@ -128,6 +128,8 @@ boost and no penalty, as the ranking above shows.
   caption="Lumen Atelier stays in the list in 10th place. Both companies use AI. One makes marketing videos and the other designs jewelry."
 />
 
+<Fold title="Detailed scoring rules">
+
 ### How the score is put together
 
 The scoring rules rate each candidate on five criteria and combine them with
@@ -169,6 +171,8 @@ The starting industry scores are 62 for the same industry, 44 for a nearby
 one, 26 for unknown and 12 for a different one. When I started same-industry
 matches at 78, they all hit the maximum displayed score. Starting at 62 left
 room to distinguish closer matches.
+
+</Fold>
 
 </Section>
 
@@ -221,6 +225,7 @@ room to distinguish closer matches.
 
 <Section
   eyebrow="Going public"
+  fold="Technical implementation"
   paper
   title="Making a public demo"
   lead="I replaced company records with sample data and moved scoring and storage into the browser."
@@ -353,6 +358,8 @@ rationale sentence, which is the most important text on the card, was cut to a
 fragment, and status text in the footer was clipped. I went back to one card
 per row so the full explanation fits.
 
+<Fold title="Motion details">
+
 ### Motion
 
 <Table
@@ -373,10 +380,13 @@ per row so the full explanation fits.
   alt="A film of the Home screen switched from light to dark and back."
 />
 
+</Fold>
+
 </Section>
 
 <Section
   eyebrow="Verification"
+  fold="Accessibility and performance checks"
   title="Gray text passed on white but fell below 4.5:1 on the cards"
   lead="I found these five issues by measuring. None was obvious on a desktop screen."
 >

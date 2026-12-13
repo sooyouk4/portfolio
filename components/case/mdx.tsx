@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Compare } from "./Compare";
 import { Demo } from "./Demo";
 import { RankingToggle } from "./RankingToggle";
-import { Section } from "./Section";
+import { Fold, Section } from "./Section";
 import { Note, Spec } from "./Spec";
 import { Palette, TypeScale } from "./System";
 import { Walkthrough } from "./Walkthrough";
@@ -204,6 +204,7 @@ function Statement({ children }: { children: React.ReactNode }) {
 }
 
 export const mdxComponents = {
+  Fold,
   Deck,
   Note,
   Quote,
