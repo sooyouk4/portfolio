@@ -22,6 +22,7 @@ export function Film({
   alt,
   loop = false,
   frame = "aspect-[4/3] md:aspect-video",
+  fit = "object-cover",
   className = "",
   style,
 }: {
@@ -33,6 +34,8 @@ export function Film({
   loop?: boolean;
   /** The shape of the stage. The clip fills it, cropped around the device. */
   frame?: string;
+  /** How the clip sits in the stage. */
+  fit?: string;
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -73,7 +76,7 @@ export function Film({
           loop={loop}
           preload="metadata"
           aria-label={alt}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full ${fit}`}
         />
       ) : (
         <Image
@@ -81,7 +84,7 @@ export function Film({
           alt={alt}
           fill
           sizes="100vw"
-          className="object-cover"
+          className={fit}
         />
       )}
     </div>

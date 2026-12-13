@@ -13,6 +13,8 @@ type Step = {
   film?: string;
   picture: string;
   alt: string;
+  /** The picture's ground is not the panel's black: fade it out under the buttons. */
+  fade?: boolean;
 };
 
 const STEPS: Step[] = [
@@ -26,12 +28,20 @@ const STEPS: Step[] = [
     alt: "The device, dark, comes on: the light on top turns green and the screen shows Focus, 25:00.",
   },
   {
+    key: "checkin",
+    name: "Check in",
+    lead: "Check in.",
+    body: "Tap a phone on the NFC tag on the side of the device. The mobile app opens and shows your study habits.",
+    picture: `${ASSETS}/tent-tag.webp`,
+    alt: "The device turned to show its end: a rounded gray NFC tag under a small round button, with a USB-C port below. The light on top is green and the screen reads Focus, 17:30.",
+  },
+  {
     key: "break",
     name: "Break",
     lead: "Take a break.",
     body: "The light turns blue and both screens count the break down.",
     picture: `${ASSETS}/tent-break.webp`,
-    alt: "The device in Break, seen from the back: a sky-blue light on top and 03:30 left on the screen.",
+    alt: "The device in Break: a sky-blue light on top and 03:30 left on the screen.",
   },
   {
     key: "over",
@@ -40,17 +50,17 @@ const STEPS: Step[] = [
     body: "The timer counts up past the end of the break, and the light and the numbers turn red.",
     film: `${ASSETS}/tent-overtime.mp4`,
     picture: `${ASSETS}/tent-overtime-poster.webp`,
-    alt: "The device in overtime: the light on top is red and the screen reads plus 02:00 in red.",
+    alt: "The device in overtime: the break timer reaches 00:00, then the light on top turns red and the screen counts up in red.",
   },
 ];
 
 /**
- * One session in three moments. The moments are a column of buttons over the
+ * One session in four moments. The moments are a column of buttons over the
  * film; pressing one opens its sentence in place, on the site's ivory, and
  * changes what the film shows. One is always open.
  *
- * The films fill the right-hand part of the panel, cropped around the device,
- * and fade into the panel's black on the left, where the buttons are. On a phone the film is on top and the buttons are under it.
+ * The films fill the panel. They were rendered with the device right of
+ * centre and the left third empty, which is where the buttons are. On a phone the film is on top and the buttons are under it.
  *
  * A film plays once when its moment is opened and the panel is on screen.
  * Under reduced motion nothing plays and each moment shows its still.
@@ -87,7 +97,7 @@ export function Session() {
   return (
     <div ref={panel} className="ss-rise relative mt-10 overflow-hidden rounded-3xl bg-black text-left text-white md:mt-14 md:aspect-[16/9]">
       {/* The film */}
-      <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:-right-[3%] md:aspect-auto md:w-[78%]">
+      <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
         {STEPS.map((step, i) => (
           <div
             key={step.key}
@@ -109,12 +119,13 @@ export function Session() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <Image src={step.picture} alt={step.alt} fill sizes="(max-width: 767px) 134vw, 48rem" className="object-cover" />
+              <Image src={step.picture} alt={step.alt} fill sizes="(max-width: 767px) 134vw, 61rem" className="object-cover" />
+            )}
+            {step.fade && (
+              <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-black from-40% to-transparent md:block" />
             )}
           </div>
         ))}
-        {/* The film's floor meets the panel's black without an edge. */}
-        <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-48 bg-gradient-to-r from-black to-transparent md:block" />
       </div>
 
       {/* The moments */}

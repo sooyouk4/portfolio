@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ASSETS } from "./content";
-import { Film } from "./Film";
 import { Modes } from "./Modes";
+import { ProductFilm } from "./ProductFilm";
 import { Session } from "./Session";
 import { Refocus } from "./Refocus";
 import { Section } from "./Research";
@@ -37,13 +37,13 @@ const FORM = [
   },
   {
     src: `${ASSETS}/tent-side.webp`,
-    alt: "The device from the side: a wedge of silver metal with a screen on each sloping face, a round button and a USB-C port on the end, and the light glowing green on top.",
+    alt: "The device from above: the light key glows green on the top edge, and the screens on the front and the back both read 17:30.",
     title: "The same time on both sides",
     body: "The front and back screens show one countdown.",
   },
   {
     src: `${ASSETS}/tent-speaker.webp`,
-    alt: "Close view of the side of the device: a grid of small round speaker ports beside the edge of the screen, which reads Focus, 17:30.",
+    alt: "Close view of the side of the device: a grid of small round speaker ports beside the edge of the screen, which reads Focus, 17:30, and the light glowing green on top.",
     title: "A sound when the mode changes",
     body: "Sixteen speaker ports on the side.",
   },
@@ -56,7 +56,7 @@ export function Product() {
         accent="focus"
         eyebrow="The product"
         title="A shared timer for the middle of the table"
-        lead="The team project ended with the paper prototype. After the class I continued on my own. I modeled this version of the device in Fusion, then added materials and rendered it in Blender."
+        lead="The team project ended with the paper prototype. Everything from here on is my own work, made after the class. I designed and modeled the device in Fusion, then added materials and rendered every image and film of it in Blender."
       >
         <From>
           The three students who tried the paper prototype all valued having
@@ -64,12 +64,14 @@ export function Product() {
           group.
         </From>
 
-        <figure className="ss-rise mt-10 md:mt-14">
+        <ProductFilm className="mt-10 md:mt-14" />
+
+        <figure className="ss-rise mt-12 md:mt-16">
           <Image
             src={`${ASSETS}/tent-light-focus.webp`}
-            alt="The device on a white ground: a low wedge of silver metal with a black screen that reads Focus, 17:30, a green progress bar under the time and a thin green light along the top edge."
-            width={1600}
-            height={900}
+            alt="The device on a white ground: a low wedge of silver metal with a black screen that reads Focus, 25:00, a green progress bar under the time and a thin green light along the top edge."
+            width={1920}
+            height={1080}
             sizes="(max-width: 1071px) 100vw, 61rem"
             className="h-auto w-full rounded-2xl md:rounded-3xl"
           />
@@ -111,14 +113,6 @@ export function Product() {
           work. We dropped the sound sensor and let groups choose Focus,
           Collaborate or Break.
         </From>
-        <Film
-          src={`${ASSETS}/tent-switch.mp4`}
-          poster={`${ASSETS}/tent-switch-poster.webp`}
-          still={`${ASSETS}/tent-switch-end.webp`}
-          alt="The light key is pressed twice. The light and the screen change from Focus, green, to Collaborate, purple, and then to Break, blue."
-          loop
-          className="mt-10"
-        />
         <Modes />
       </Section>
 

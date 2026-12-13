@@ -50,17 +50,20 @@ export default function StudySignal() {
           src={`${ASSETS}/tent-reveal.mp4`}
           poster={`${ASSETS}/tent-reveal-poster.webp`}
           still={`${ASSETS}/tent-reveal-end.webp`}
-          alt="The device sits dark on a gray ground, then the light on its top edge turns green and the screen shows Focus, 25:00."
+          alt="The device sits dark on a black ground, then the light on its top edge turns green and the screen shows Focus, 25:00."
           frame="h-full w-full"
-          className="bleed-hero-low !rounded-none"
+          /* On a phone the 16:9 clip is fitted to the width and enlarged around
+             the device, or the device would be wider than the window. */
+          fit="origin-[50%_69%] scale-[1.9] object-contain object-[50%_70%] md:scale-100 md:object-cover md:object-center"
+          className="!rounded-none"
         />
       </BleedHero>
       <BleedOpen facts={facts} summary={project.summary} brief={project.brief} />
       <p className="meta mx-auto mt-10 max-w-[42rem] px-6 text-center">
-        The research, the concept and the paper prototype are team work from
-        the class. After the class ended I extended the project on my own: I
-        modeled the device in Fusion, then added materials and rendered it in
-        Blender. The device images and videos on this page are those renders.
+        The interviews, the research and the paper prototype in the first part
+        of this page are team work from the class. The device is my own work, made after the
+        class ended. I designed and modeled it alone in Fusion, and I added
+        the materials and made every render and film of it alone in Blender.
       </p>
 
       <Research />

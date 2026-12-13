@@ -9,9 +9,7 @@ import { ASSETS } from "./content";
  *
  * The research kept arriving at the same sentence: the group refocuses when
  * one person decides to. So there is no film here. The device sits in
- * overtime, red, until whoever is reading drags the green across it. (The
- * overtime render is the graphite body and the focus render the silver one:
- * they are the only pair shot from one camera.) The
+ * overtime, red, until whoever is reading drags the green across it. The
  * words follow the divider: past half way, the table is back in.
  *
  * The control is a range input laid over the picture, as in the before/after
@@ -53,7 +51,7 @@ export function Refocus() {
         >
           <Image
             src={`${ASSETS}/tent-focus.webp`}
-            alt={back ? "The device back in Focus: a green light on top, 17:30 on the screen." : ""}
+            alt={back ? "The device back in Focus: a green light on top, 25:00 on the screen." : ""}
             fill
             sizes="100vw"
             className="object-cover"

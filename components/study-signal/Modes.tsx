@@ -12,7 +12,7 @@ const MODES = [
     line: "Independent work.",
     body: "Each person works independently while the light stays green.",
     image: `${ASSETS}/tent-mode-focus.webp`,
-    alt: "The device part way through Focus: a green light on top, 17:30 left on the screen.",
+    alt: "The device in Focus: a green light on top, 25:00 on the screen.",
   },
   {
     key: "collab",
@@ -53,7 +53,7 @@ export function Modes() {
         id="ss-mode-panel"
         role="tabpanel"
         aria-labelledby={`ss-mode-${mode.key}`}
-        className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#4b4b4d] md:aspect-[16/9]"
+        className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-black md:aspect-[16/9]"
       >
         {MODES.map((m, i) => (
           <Image
