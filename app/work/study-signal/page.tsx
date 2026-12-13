@@ -59,21 +59,17 @@ export default function StudySignal() {
         />
       </BleedHero>
       <BleedOpen facts={facts} summary={project.summary} brief={project.brief} />
-      <p className="meta mx-auto mt-10 max-w-[42rem] px-6 text-center">
-        The interviews, the research and the paper prototype in the first part
-        of this page are team work from the class. The device is my own work, made after the
-        class ended. I designed and modeled it alone in Fusion, and I added
-        the materials and made every render and film of it alone in Blender.
-      </p>
 
-      <Research />
+      {/* The device and what can be tried come first; how the team got
+          there follows. */}
       <Product />
+      <Research />
 
       {/* Reflection */}
       <Section
         paper
         eyebrow="What we still don’t know"
-        title="Seven interviews and one paper prototype test"
+        title="What I’d test next"
         lead="We interviewed seven students and tested the paper prototype with three. We still need to see how a group responds to the light during a real study session."
       >
         <ol className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-5">

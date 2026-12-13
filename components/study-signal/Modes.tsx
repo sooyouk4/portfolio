@@ -10,7 +10,7 @@ const MODES = [
     name: "Focus",
     time: "25:00",
     line: "Independent work.",
-    body: "Each person works independently while the light stays green.",
+    body: "The light stays green and the timer counts down from 25:00.",
     image: `${ASSETS}/tent-mode-focus.webp`,
     alt: "The device in Focus: a green light on top, 25:00 on the screen.",
   },

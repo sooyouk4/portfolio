@@ -66,7 +66,7 @@ export function Results({
           </div>
         ))}
       </dl>
-      <p className="meta mt-4">I tested the public demo. See Verification for the test setup.</p>
+      <p className="meta mt-4">Figures marked SparkLabs are from the internship. I measured the others in the public demo. See Verification for the test setup.</p>
     </div>
   );
 }

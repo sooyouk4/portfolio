@@ -4,7 +4,7 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 1
-outcome: "40 page loads tested in light and dark mode"
+outcome: "Billing from 8 vendors across 7 departments"
 also: "/projects/ai-usage-portal/v2-sources.webp"
 tint: "plum"
 layout: "bleed"
@@ -12,20 +12,13 @@ summary: "Staff can track software costs, manage API keys and check monthly repo
 hook: "A monthly report overstated spend by 56% and still looked plausible"
 tagline: "A spending portal that shows"
 taglineAccent: "when a total is incomplete"
-results:
-  - value: "40"
-    label: "page loads with no sideways overflow and no console errors"
-  - value: "0.00101"
-    label: "layout shift at 1440px, on Slow 4G"
-  - value: "0.00147"
-    label: "layout shift at 390px, on Slow 4G"
-  - value: "140KB"
-    label: "size of the two unused font files I removed"
 brief:
   problem: "Spending information was spread across provider dashboards, a card spreadsheet and approval messages. One monthly report overstated spending by 56% and still looked reasonable."
-  did: "I built the portal at SparkLabs. For the public demo, I compared two dashboard layouts and added source labels to each spending total. I also tested contrast, motion and layout stability with unusually long or missing data."
+  did: "I built the portal at SparkLabs, where it combined billing data from eight vendors across seven departments. For the public demo, I compared two dashboard layouts and added source labels to each spending total. I also tested contrast, motion and layout stability with unusually long or missing data."
   result: "The demo uses sample records stored in memory. When two totals differ, staff can see the source of each amount and the difference between them. They still have to resolve it outside the dashboard."
 cover: "/projects/ai-usage-portal/v2-dashboard.webp"
+card: "/projects/ai-usage-portal/card.webp"
+cardAlt: "The spend chart on the AI Usage Portal dashboard: $925.44 spent so far this month, a dashed forecast line to $2,868.85, and a notice that some totals are understated."
 coverDark: "/projects/ai-usage-portal/v2-dashboard-dark.webp"
 coverAlt: "The AI Usage Portal dashboard: API spend so far this month with a forecast to month end, and a notice that some totals are understated."
 live: "https://spark-labs-internship-demo-ai-usage-portal-z9lr.vercel.app/"
@@ -37,6 +30,34 @@ stack:
   - "Tailwind CSS 4"
   - "Server Actions"
 ---
+
+<Section
+  eyebrow="The core problem"
+  title="A monthly total was 56% too high"
+  lead="One monthly report showed a higher total than the team expected."
+>
+
+I checked the query and found that its month filter was not being applied, so
+it was also counting payments from previous months. That pushed the total up by
+56%. Spending in that category had been growing, so the number still looked
+plausible.
+
+I added source labels to the main totals, and the dashboard flags a total that
+is missing charges.
+
+### The portal counted cents as dollars
+
+I traced one provider's total back to the individual charges. The portal had
+treated cents as dollars, making the amount 100 times too high. I kept that
+path from a total to each charge in the interface.
+
+<Demo
+  src="/projects/ai-usage-portal/film-reports.mp4"
+  poster="/projects/ai-usage-portal/film-reports-poster.webp"
+  alt="A film of the demo: the dashboard is scrolled from the month's spend down through its charts, then the Reports screen is opened and scrolled to the reconciliation step, which compares the portal's subscription total with the actual statement total."
+/>
+
+</Section>
 
 <Section
   eyebrow="The problem"
@@ -73,34 +94,6 @@ Most of this case study is about the last question.
 Everything shown is the public demo. It uses a fictional company, Northwind
 Labs, and sample records. It has no production data.
 </Note>
-
-</Section>
-
-<Section
-  eyebrow="The core problem"
-  title="A monthly total was 56% too high"
-  lead="One monthly report showed a higher total than the team expected."
->
-
-I checked the query and found that its month filter was not being applied, so
-it was also counting payments from previous months. That pushed the total up by
-56%. Spending in that category had been growing, so the number still looked
-plausible.
-
-I added source labels to the main totals, and the dashboard flags a total that
-is missing charges.
-
-### The portal counted cents as dollars
-
-I traced one provider's total back to the individual charges. The portal had
-treated cents as dollars, making the amount 100 times too high. I kept that
-path from a total to each charge in the interface.
-
-<Demo
-  src="/projects/ai-usage-portal/film-reports.mp4"
-  poster="/projects/ai-usage-portal/film-reports-poster.webp"
-  alt="A film of the demo: the dashboard is scrolled from the month's spend down through its charts, then the Reports screen is opened and scrolled to the reconciliation step, which compares the portal's subscription total with the actual statement total."
-/>
 
 </Section>
 
@@ -179,9 +172,9 @@ removed the unused "Key for the AI assistant" option and its sample account.
   ]}
 />
 
-I chose the lighter version. Comparing the portal's totals with billing
-records is the hardest content in this product, and Ramp's two-tone text
-separates a figure from its qualifier.
+I chose the lighter version because it made the spending totals easier to
+compare with the billing records. Amounts are in darker text and supporting
+details are in gray.
 
 <Compare
   before="/projects/ai-usage-portal/v2-dashboard-prior.webp"
@@ -229,7 +222,7 @@ backgrounds. The next lighter gray did not.
   paper
   eyebrow="Motion"
   title="Dialog, tooltip and hover behavior"
-  lead="I fixed four things about how dialogs, tooltips and table rows move."
+  lead="I adjusted how dialogs, tooltips and table rows respond to interaction."
 >
 
 <Table
@@ -246,10 +239,6 @@ Dialogs open in 200ms and close in 150ms.
 
 I kept the command palette instant so people can start typing as soon as they
 press ⌘K.
-
-The lint rule `react-hooks/set-state-in-effect` flagged my first version of the
-dialog exit. I changed `leaving` from stored state to a derived value, which
-also fixed closing and reopening a dialog quickly.
 
 </Section>
 
@@ -328,9 +317,7 @@ date range and the source of a total.
 
 ### How I used AI
 
-I built the internal tool at SparkLabs. For the public demo, I used Claude
-Code to review and refactor code, translate text, generate sample data and
-help with testing. I set the requirements, reviewed the changes and tested the
-demo locally.
+I used Claude Code while preparing the public demo, for code review,
+refactoring, translation, sample data and testing.
 
 </Section>

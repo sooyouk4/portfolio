@@ -316,7 +316,7 @@ export function Research() {
 
       {/* 6. The assumption that flipped, and the problem it left */}
       <Section
-        eyebrow="What changed our mind"
+        eyebrow="What changed our minds"
         title="Why we dropped the noise sensor"
         lead="Our first concept treated conversation noise as the main sign of distraction. Carly challenged that, and Maanya found studying with friends could help her study more productively."
       >

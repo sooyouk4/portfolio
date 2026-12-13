@@ -4,26 +4,19 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 2
-outcome: "Home layout shift 0.120 → 0 on desktop"
+outcome: "230+ portfolio companies, 300+ program teams"
 also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
 layout: "bleed"
 summary: "Staff can match startups with mentors, schedule meetings and track follow-ups."
 hook: "Two companies could score highly just because they both mentioned AI"
 cover: "/projects/mentor-matching-console/v3-home.webp"
+card: "/projects/mentor-matching-console/card.webp"
+cardAlt: "Ranked mentor matches for Kestrel Studio: each card has a score, the criteria it fits on, the industry relation and one sentence of reasoning."
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
-results:
-  - value: "0.120 → 0"
-    label: "layout shift on Home at 1440px"
-  - value: "0.077 → 0"
-    label: "layout shift on Home at 390px"
-  - value: "3.46 → 5.03"
-    label: "contrast of the Same industry label on its gray box"
-  - value: "12"
-    label: "issues found and fixed with test data"
 brief:
   problem: "The first version ranked some mentors highly because they used the same words as the applicant, even when they worked in different industries."
-  did: "I changed how the console compares industries and moved the explanation to the top of each result. For the public demo, I rewrote the ranking rules in TypeScript so they could run in the browser."
+  did: "At SparkLabs, staff used the console to review mentor matches and schedule meetings across 230+ portfolio companies and 300+ program teams. I changed how it compares industries and moved the explanation to the top of each result. For the public demo, I rewrote the ranking rules in TypeScript so they could run in the browser."
   result: "In this demo, Lumen Atelier stays visible in 10th place whenever Industry is on, so you can inspect the mismatch. Turn Industry off and it can rank as high as third."
 tagline: "How industry fit changes"
 taglineAccent: "mentor rankings"
@@ -37,6 +30,23 @@ stack:
   - "SheetJS"
   - "LocalStorage"
 ---
+
+<Section
+  eyebrow="The core problem"
+  title="Keyword overlap ranked the wrong mentors first"
+  lead="The first version scored candidates mostly on the words their descriptions shared with the applicant's. Top results were often in an unrelated market."
+>
+
+Kestrel Studio makes marketing videos for consumer brands. Lumen Atelier
+automates jewelry design. Both descriptions mention AI, automation and design,
+so keyword matching treats them as a much closer match than they are.
+
+I kept this pair in the demo. Turn the Industry criterion off to see how the
+ranking changes.
+
+<RankingToggle />
+
+</Section>
 
 <Section
   eyebrow="The problem"
@@ -66,23 +76,6 @@ up.
 Everything shown is the public demo. It uses a fictional company, Northwind
 Labs, and sample records. Scoring runs in the browser, and there is no login.
 </Note>
-
-</Section>
-
-<Section
-  eyebrow="The core problem"
-  title="Keyword overlap ranked the wrong mentors first"
-  lead="The first version scored candidates mostly on the words their descriptions shared with the applicant's. Top results were often in an unrelated market."
->
-
-Kestrel Studio makes marketing videos for consumer brands. Lumen Atelier
-automates jewelry design. Both descriptions mention AI, automation and design,
-so keyword matching treats them as a much closer match than they are.
-
-I kept this pair in the demo. Turn the Industry criterion off to see how the
-ranking changes.
-
-<RankingToggle />
 
 </Section>
 
@@ -270,13 +263,12 @@ I changed the card and the scorer to use the same function.
 
 <Section
   eyebrow="The redesign"
-  title="My first redesign changed only colors and type"
-  lead="Changing the colors, type, corners and shadows barely changed how the dashboard looked."
+  title="Rethinking the dashboard layout"
+  lead="My first redesign changed the colors, type, corners and shadows. The dashboard still looked much the same, so I reorganized the layout around upcoming meetings and teams waiting for a mentor."
 >
 
 The app already used thin borders on white, so the new values made little
-visible difference. I changed the layout next and made the next meeting easier
-to find.
+visible difference.
 
 ### Choosing a reference
 
@@ -307,12 +299,12 @@ I used Inter at weight 600 with slightly tighter letter spacing for headings.
   eyebrow="The decisions"
   paper
   title="How I used color for actions and selections"
-  lead="Cal.com's primary button is near-black. Adopting it meant the project's indigo could no longer be the main color."
+  lead="I used black for primary actions and kept indigo for selections and data."
 >
 
-I use black, or white in dark mode, for actions: Start matching, Request and
-the logo mark. I use indigo for selected items and data: the selected team's
-avatar, the division chart and the New status dot. Red is for errors only.
+Black, or white in dark mode, marks actions: Start matching, Request and the
+logo mark. Indigo marks selected items and data: the selected team's avatar,
+the division chart and the New status dot. Red is for errors only.
 
 ### Upcoming meetings and teams still waiting for a mentor
 
@@ -438,7 +430,6 @@ and offers to run it again.
 ### What is still open
 
 - Using black for the main actions left less room for the original indigo.
-  The redesign ended up looking closer to Cal.com.
 - Muted text on the hover state of a gray card is 4.39:1. It lasts only while
   the pointer is over the card, but it is under 4.5.
 - Teams with a declined request still fall outside the waiting list. I'd
@@ -451,9 +442,7 @@ and offers to run it again.
 
 ### How I used AI
 
-I built the internal tool at SparkLabs. For the public demo, I used Claude
-Code to review and refactor code, translate text, generate sample data and
-help with testing. I set the requirements, reviewed the changes and tested the
-demo locally.
+I used Claude Code while preparing the public demo, for code review,
+refactoring, translation, sample data and testing.
 
 </Section>

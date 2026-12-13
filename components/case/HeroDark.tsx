@@ -15,9 +15,20 @@ export function HeroDark() {
     if (!hero) return;
     const root = document.documentElement;
     // The header is 3rem tall: the hero counts until its foot passes that line.
-    const update = () => {
-      if (hero.getBoundingClientRect().bottom > 48) root.dataset.hero = "";
+    // It also stops counting once it has shrunk away from the header: the
+    // header's words then sit on the white page, at the top and at the sides.
+    const measure = () => {
+      const box = hero.getBoundingClientRect();
+      if (box.bottom > 48 && box.top < 16 && box.left < 16) root.dataset.hero = "";
       else delete root.dataset.hero;
+    };
+    // The shrink is driven by the scroll position and is applied after the
+    // scroll event, so measure on the next frame as well.
+    let frame = 0;
+    const update = () => {
+      measure();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
     };
     update();
     root.dataset.heroReady = "";
@@ -26,6 +37,7 @@ export function HeroDark() {
     return () => {
       removeEventListener("scroll", update);
       removeEventListener("resize", update);
+      cancelAnimationFrame(frame);
       delete root.dataset.hero;
       delete root.dataset.heroReady;
     };

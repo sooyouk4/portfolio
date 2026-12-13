@@ -76,7 +76,7 @@ const PROJECTS: [name: string, kind: string, when: string, href: string, what: s
     [
       "Designed a shared study device with four classmates to help students manage study sessions and breaks.",
       "We redesigned the device around separate focus, collaboration and break modes after prototype testing showed that noise level alone could not tell a productive discussion from a distraction.",
-      "Created product renders and animations in Higgsfield to show how the device and its companion app would work.",
+      "After the course ended, I designed and modeled the device in Fusion and created the materials, renders and animations in Blender.",
     ],
   ],
 ];
@@ -119,10 +119,9 @@ export default function About() {
           software engineering intern at SparkLabs.
         </p>
         <p>
-          At SparkLabs, I wanted staff to be able to check a result that looked
-          off. For a mentor match, that meant showing why someone ranked
-          highly. For a spending total, it meant showing which payments were
-          included.
+          I study art and plan to add data science because I enjoy both. I
+          like working things out with data, and what I have learned in art
+          helps me show what I find.
         </p>
       </div>
 

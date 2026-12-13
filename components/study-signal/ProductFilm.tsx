@@ -19,7 +19,7 @@ export function ProductFilm({ className = "" }: { className?: string }) {
         className="block aspect-video w-full rounded-2xl bg-black md:rounded-3xl"
       />
       <figcaption className="meta mt-4 leading-[1.45]">
-        The product film, one minute, no sound. I made it after the class.
+        The StudySignal product film, one minute, no sound.
       </figcaption>
     </figure>
   );

@@ -26,14 +26,18 @@ const Frontmatter = z.object({
   /** The problem in one line, for the home page's tiles and list. Taken from
       the case study's own words; the summary says what was built instead. */
   hook: z.string().max(90).optional(),
-  /** One outcome for the work list's pill. A status, or a number that is
-      already measured in the case study: nothing new is claimed here. */
+  /** One outcome for the work list's pill. A status, or the scale of the
+      project as Sooyoung has stated it (the About page has the same figures). */
   outcome: z.string().max(44).optional(),
   /** A second picture for the work list, beside the cover. Falls back to the
       first picture of `glance`. */
   also: z.string().startsWith("/").optional(),
   cover: z.string().startsWith("/").optional(),
   coverAlt: z.string().min(1).optional(),
+  /** A closer picture for the home tile and the work list, where a whole
+      dashboard is too small to read. The case study still opens on the cover. */
+  card: z.string().startsWith("/").optional(),
+  cardAlt: z.string().min(1).optional(),
   stack: z.array(z.string()).default([]),
   /** The deployed build, if there is one a visitor can open. */
   live: z.url().optional(),
@@ -62,8 +66,9 @@ const Frontmatter = z.object({
     .optional(),
   /** The case study in three lines, for someone who will read nothing else. */
   brief: z.object({ problem: z.string(), did: z.string(), result: z.string(), resultLabel: z.string().optional() }).optional(),
-  /** Up to four measured results, shown large under the brief. Each must be
-      a number the case study's Verification section already reports. */
+  /** Up to four figures, shown large under the brief: the scale of the
+      internship project first, labelled SparkLabs, then numbers the case
+      study's Verification section reports for the public demo. */
   results: z.array(z.object({ value: z.string().max(14), label: z.string().max(70) })).max(4).optional(),
   /** Set while copy or screenshots are still outstanding. */
   /** "bleed": the case study opens on its dark screen across the whole
@@ -126,7 +131,7 @@ export type CapsuleProject = Pick<
 
 export function getCapsuleProjects(): CapsuleProject[] {
   return getProjects().map(
-    ({ slug, title, org, year, summary, hook, role, stack, tint, cover, coverAlt, outcome, also, glance }) => ({
+    ({ slug, title, org, year, summary, hook, role, stack, tint, cover, coverAlt, card, cardAlt, outcome, also, glance }) => ({
       outcome,
       also: also ?? glance?.find((g) => !g.src.endsWith(".mp4"))?.src,
       slug,
@@ -138,8 +143,8 @@ export function getCapsuleProjects(): CapsuleProject[] {
       role,
       stack,
       tint,
-      cover,
-      coverAlt,
+      cover: card ?? cover,
+      coverAlt: card ? (cardAlt ?? coverAlt) : coverAlt,
     }),
   );
 }

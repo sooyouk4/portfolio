@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SectionLink } from "./SectionLink";
 
 /**
  * A thin bar that stays out of the way: small type, no rule, a little blur so
@@ -29,7 +28,9 @@ export function Header() {
               </Link>
             </li>
             <li>
-              <SectionLink id="contact">Contact</SectionLink>
+              <Link href="/contact" className="inline-block py-3 transition-colors hover:text-mist">
+                Contact
+              </Link>
             </li>
           </ul>
         </nav>

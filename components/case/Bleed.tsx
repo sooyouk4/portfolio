@@ -10,6 +10,10 @@ import type { Tint } from "@/lib/tints";
  * title and one line over its head and the buttons at its foot.
  *
  * `children` is that screen. The styles are `.bleed-hero` in globals.css.
+ *
+ * The hero holds still for the first stretch of scrolling while it shrinks
+ * into a square-cornered frame on black, and only then moves up with the
+ * page. The track is the hero plus that stretch.
  */
 export function BleedHero({
   tint,
@@ -32,10 +36,11 @@ export function BleedHero({
   const titleWords = title.split(" ").length;
   const after = titleWords + (tagline ?? "").split(" ").filter(Boolean).length + 4;
   return (
+    <div className="bleed-hero-track">
     <header className="bleed-hero">
       <HeroDark />
       <div className={`bleed-hero-ui case-fade${screen ? " bleed-hero-ui-screen" : ""}`} style={out(2)}>
-        {children}
+        <div className="bleed-hero-pic">{children}</div>
       </div>
       <div aria-hidden="true" className="bleed-hero-veil" />
       <div className="bleed-hero-top">
@@ -50,6 +55,7 @@ export function BleedHero({
         )}
       </div>
       {(live || repo) && (
+        <div className="bleed-hero-fade">
         <div className="bleed-hero-foot case-out" style={out(after)}>
           {live && (
             <a href={live} target="_blank" rel="noreferrer" className="pill">
@@ -62,8 +68,10 @@ export function BleedHero({
             </a>
           )}
         </div>
+        </div>
       )}
     </header>
+    </div>
   );
 }
 

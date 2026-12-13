@@ -82,7 +82,7 @@ export const RECEDE = { opacity: 0.05, scale: 0.94 } as const;
 export const CARD = { riseY: 34, scaleFrom: 0.97 } as const;
 
 /** Scroll length under the pin, in viewport heights. */
-export const SCENE_VH = { desktop: 6, mobile: 5.4 } as const;
+export const SCENE_VH = { desktop: 4.2, mobile: 3.8 } as const;
 export const MOBILE_MAX = 767;
 
 export const EASE = {

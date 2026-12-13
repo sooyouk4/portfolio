@@ -4,28 +4,21 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 3
-outcome: "Minimum text contrast 4.80:1 in light mode"
-also: "/projects/bidsight/v3-rationale.webp"
+outcome: "2,000+ tender postings processed a week"
+also: "/projects/bidsight/v3-dashboard.webp"
 tint: "clay"
 layout: "bleed"
 summary: "Bidsight helps staff decide which public tenders to pursue. Reviewers can see how each score was calculated."
-hook: "With so many tenders to review, it was hard to keep track of why the team passed on one"
+hook: "Staff did not always have a record of why they passed on a tender"
 tagline: "How Bidsight helps staff decide"
 taglineAccent: "which tenders to pursue"
-results:
-  - value: "4.80:1"
-    label: "minimum text contrast in light mode"
-  - value: "0.0038"
-    label: "highest layout shift on any page, on Slow 4G"
-  - value: "16"
-    label: "page loads with no sideways overflow and no console errors"
-  - value: "6"
-    label: "issues found during layout and data testing"
 brief:
   problem: "When staff reviewed tenders manually, they did not always record why they passed on one."
-  did: "I built the pipeline that collects tender notices, reads attachments and scores each opportunity. In the public demo, I redesigned the review queue so staff could compare scores and deadlines together."
+  did: "At SparkLabs I built the pipeline that collects tender notices, reads attachments and scores each opportunity. It processed 2,000+ postings a week. In the public demo, I redesigned the review queue so staff could compare scores and deadlines together."
   result: "The demo uses fictional tenders and fixed scoring rules. Review decisions can reset when the server restarts or a different instance handles a request."
 cover: "/projects/bidsight/v3-dashboard.webp"
+card: "/projects/bidsight/card.webp"
+cardAlt: "A tender opened to its six scoring criteria in Bidsight, each with its score and the passage from the document that supports it."
 coverDark: "/projects/bidsight/v3-dashboard-dark.webp"
 coverAlt: "The Bidsight dashboard: a chart of score against closing date, a strip of five counts, and the list of screened tenders as rows on a white page."
 live: "https://spark-labs-internship-demo-bidsight-s5za.vercel.app/"
@@ -37,6 +30,27 @@ stack:
   - "Tailwind CSS 4"
   - "Local parsing of PDF, XLSX, DOCX, HWPX and ZIP"
 ---
+
+<Section
+  eyebrow="The core decision"
+  title="How I score a tender when an attachment is missing"
+  lead="Some tenders list on-site requirements, KPIs and staff-cost ratios only in their attachments, and an attachment is not always readable."
+>
+
+If I could not verify a requirement, giving it zero would make the tender look
+worse than it might be. I left that criterion unscored and removed it from the
+maximum. If five of six criteria have evidence, the tender is graded out of 25
+instead of 30. The smaller maximum tells the reviewer that part of the tender
+could not be read.
+
+<Demo
+  src="/projects/bidsight/film-rationale.mp4"
+  poster="/projects/bidsight/film-rationale-poster.webp"
+  alt="A film of the demo: a tender is opened in place to where it scores lowest, then its criteria are opened: a score for each with its basis beside it, quoted from the document where there is one, and a note that a criterion with no evidence is left unscored. Then the list is switched to its table view."
+  caption="Reviewers can open a score to see the calculation or the passage that supports it."
+/>
+
+</Section>
 
 <Section
   eyebrow="The problem"
@@ -63,27 +77,6 @@ Everything shown is the public demo. It uses fictional agencies, tenders and
 documents. Fixed rules score the tenders, and the server stores decisions in
 memory.
 </Note>
-
-</Section>
-
-<Section
-  eyebrow="The core decision"
-  title="How I score a tender when an attachment is missing"
-  lead="Some tenders list on-site requirements, KPIs and staff-cost ratios only in their attachments, and an attachment is not always readable."
->
-
-If I could not verify a requirement, giving it zero would make the tender look
-worse than it might be. I left that criterion unscored and removed it from the
-maximum. If five of six criteria have evidence, the tender is graded out of 25
-instead of 30. The smaller maximum tells the reviewer that part of the tender
-could not be read.
-
-<Demo
-  src="/projects/bidsight/film-rationale.mp4"
-  poster="/projects/bidsight/film-rationale-poster.webp"
-  alt="A film of the demo: a tender is opened in place to where it scores lowest, then its criteria are opened: a score for each with its basis beside it, quoted from the document where there is one, and a note that a criterion with no evidence is left unscored. Then the list is switched to its table view."
-  caption="Reviewers can open a score to see the calculation or the passage that supports it."
-/>
 
 </Section>
 
@@ -213,7 +206,7 @@ reviewing this week without opening each one.
 <Section
   paper
   eyebrow="Second redesign"
-  title="I applied Ramp's values and the app still looked the same"
+  title="Why I changed the layout"
   lead="I compared three layouts and chose one based on Ramp: one font weight, fills instead of shadows, small corners, and one accent color for the primary action."
 >
 
@@ -262,10 +255,9 @@ after a flat background made an active cell lighter on hover than at rest.
   lead="I thought the app used one easing curve. In the compiled CSS, 59 transitions still used Tailwind's default."
 >
 
-My own comment in the stylesheet said there was one curve. I had checked the
-source file and not the compiled output, where the 59 `transition` utilities
-used `cubic-bezier(.4, 0, .2, 1)`. I updated them, and I now check the
-compiled stylesheet.
+I had only looked at the source file. In the compiled output, the 59
+`transition` utilities used `cubic-bezier(.4, 0, .2, 1)`. I changed them to
+the app's own curve.
 
 ### The list animation replayed on every filter
 
@@ -315,15 +307,10 @@ keeps moving, and delayed again after a pause.
   ]}
 />
 
-### How I built the test data
+### Test data
 
-Each run temporarily replaced the fixture file with long values, all fields
-empty, one row, zero rows or 1,000 rows. Then it rebuilt, measured and restored
-the file from a backup, and I verified the restore byte for byte with `cmp`.
-
-The demo loads only the first 10 records, and the rest wait in an intake
-backlog. I moved the test cases to the start of the dataset so they would
-appear on screen.
+I tested the interface with empty fields, unusually long values, a single
+row, no rows and 1,000 tenders.
 
 ### Measurements
 
@@ -343,11 +330,6 @@ appear on screen.
 
 I had first picked the lightest text color, `#6b7484`, by eye. It measured
 4.28:1, which fails, so I changed it to `#646c7b`.
-
-I discarded one set of results because the test server was serving pages
-without CSS. I had rebuilt the app while it was running. I restarted it and
-repeated the checks with the styles loaded. The numbers above are from the
-repeat.
 
 </Section>
 
@@ -377,10 +359,8 @@ The app reads no environment variables, so there is nothing to configure.
   lead="A reviewer can see whether a low score reflects a requirement the team cannot meet or a document the tool could not read."
 >
 
-I also changed two things about how I work. Applying a reference's values did
-not make the app look like the reference until I changed the layout as well.
-And I had checked the source stylesheet when the compiled one is what reaches
-the browser.
+In the second redesign I started with colors and type. Changing the layout
+made the bigger difference to how the app looked.
 
 ### What is still open
 
@@ -397,9 +377,7 @@ the browser.
 
 ### How I used AI
 
-I built the internal tool at SparkLabs. For the public demo, I used Claude
-Code to review and refactor code, translate text, generate sample data and
-help with testing. I set the requirements, reviewed the changes and tested the
-demo locally.
+I used Claude Code while preparing the public demo, for code review,
+refactoring, translation, sample data and testing.
 
 </Section>

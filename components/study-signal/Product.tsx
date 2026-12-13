@@ -33,7 +33,7 @@ const FORM = [
     src: `${ASSETS}/tent-key.webp`,
     alt: "Close view of the top edge of the device: a raised bar of light, glowing purple, above the screen in Collaborate mode.",
     title: "Press the light to switch modes",
-    body: "The light on top is a raised key, so a passing brush does not change the mode.",
+    body: "The raised key helps prevent accidental mode changes.",
   },
   {
     src: `${ASSETS}/tent-side.webp`,
@@ -56,7 +56,7 @@ export function Product() {
         accent="focus"
         eyebrow="The product"
         title="A shared timer for the middle of the table"
-        lead="The team project ended with the paper prototype. Everything from here on is my own work, made after the class. I designed and modeled the device in Fusion, then added materials and rendered every image and film of it in Blender."
+        lead="After the course ended, I developed the paper prototype into a tabletop device with a screen on both sides, so everyone at the table can read it."
       >
         <From>
           The three students who tried the paper prototype all valued having
@@ -109,7 +109,7 @@ export function Product() {
         lead="Three modes, each with its own color and timer length. Each press of the light key moves to the next one."
       >
         <From>
-          Carly pointed out that a loud conversation could be part of the
+          Carly, one of the students who tried the paper prototype, pointed out that a loud conversation could be part of the
           work. We dropped the sound sensor and let groups choose Focus,
           Collaborate or Break.
         </From>
@@ -119,8 +119,8 @@ export function Product() {
       {/* One session, moment by moment */}
       <Section
         accent="break"
-        eyebrow="A session"
-        title="One study session"
+        eyebrow="In use"
+        title="A study session"
         lead="Choose a moment to see how the timer changes during a session."
       >
         <Session />
