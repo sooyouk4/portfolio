@@ -22,7 +22,7 @@ import { Section } from "./Research";
 /** The line that ties a section back to part one. */
 function From({ children }: { children: React.ReactNode }) {
   return (
-    <p className="ss-rise mt-8 max-w-[36rem] border-l border-rule pl-4 text-[0.9375rem] leading-[1.45] text-mist-dim">
+    <p className="mt-8 max-w-[36rem] border-l border-rule pl-4 text-[0.9375rem] leading-[1.45] text-mist-dim">
       {children}
     </p>
   );

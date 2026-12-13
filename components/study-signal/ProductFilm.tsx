@@ -51,9 +51,10 @@ export function ProductFilm({ className = "" }: { className?: string }) {
       setFull(isFull);
       if (isFull && !held.current) {
         if (video.paused && !video.ended) video.play().catch(() => {});
-      } else if (!isFull) {
+      } else if (k < 0.5 || box.bottom <= h * 0.6) {
         // Leaving rewinds it: each visit plays from the beginning, and a
-        // pause the visitor pressed does not carry over.
+        // pause the visitor pressed does not carry over. Only once it is
+        // really away; a small nudge up while it is nearly full is not leaving.
         if (!video.paused) video.pause();
         if (video.currentTime > 0) video.currentTime = 0;
         held.current = false;
@@ -77,10 +78,25 @@ export function ProductFilm({ className = "" }: { className?: string }) {
     if (!el) return;
     // Land on what follows the film, just under the header.
     const next = el.nextElementSibling ?? el;
-    const edge = next === el ? el.getBoundingClientRect().bottom : next.getBoundingClientRect().top;
-    const top = edge + scrollY - 72;
-    if (lenis.current) lenis.current.scrollTo(top, { immediate: true, force: true });
-    else scrollTo(0, top);
+    const land = () => {
+      const edge = next === el ? el.getBoundingClientRect().bottom : next.getBoundingClientRect().top;
+      const off = edge - 72;
+      if (Math.abs(off) < 2) return true;
+      const top = edge + scrollY - 72;
+      if (lenis.current) lenis.current.scrollTo(top, { immediate: true, force: true });
+      else scrollTo(0, top);
+      return false;
+    };
+    land();
+    // The page can still be settling (a smooth scroll in flight, a picture
+    // arriving): look again for a few frames and correct, so the picture is
+    // under the header and none of the film's stretch is left on screen.
+    let frames = 0;
+    const again = () => {
+      land();
+      if (++frames < 12) requestAnimationFrame(again);
+    };
+    requestAnimationFrame(again);
   };
 
   const toggle = () => {

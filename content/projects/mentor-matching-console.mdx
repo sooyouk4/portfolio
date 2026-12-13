@@ -35,7 +35,7 @@ stack:
 <Section
   eyebrow="The core problem"
   title="Keyword overlap ranked the wrong mentors first"
-  lead="The first version scored candidates mostly on the words their descriptions shared with the applicant's. Top results were often in an unrelated market."
+  lead="The first version scored candidates mostly on the words their descriptions shared with the applicant’s. Top results were often in an unrelated market."
 >
 
 Kestrel Studio makes marketing videos for consumer brands. Lumen Atelier
@@ -84,13 +84,13 @@ Labs, and sample records. Scoring runs in the browser, and there is no login.
   eyebrow="What I changed"
   paper
   title="Shared words like “AI” no longer make two companies a match"
-  lead="I compare each company's industry and market category. Terms like “AI” and “automation” do not count toward industry fit."
+  lead="I compare each company’s industry and market category. Terms like “AI” and “automation” do not count toward industry fit."
 >
 
 <Cards
   items={[
     [
-      "Industry fit is based on each company's category",
+      "Industry fit is based on each company’s category",
       "I resolve both companies to an industry category and a market, then label the pair as same, nearby, different or unknown. Shared words play no part in that label.",
     ],
     [
@@ -99,7 +99,7 @@ Labs, and sample records. Scoring runs in the browser, and there is no login.
     ],
     [
       "An unknown industry gets a smaller penalty than a mismatch",
-      "When I cannot identify a company's industry, I flag the match for review and apply a smaller penalty than I would for a confirmed mismatch. The table below has the numbers.",
+      "When I cannot identify a company’s industry, I flag the match for review and apply a smaller penalty than I would for a confirmed mismatch. The table below has the numbers.",
     ],
   ]}
 />
@@ -115,8 +115,8 @@ Labs, and sample records. Scoring runs in the browser, and there is no login.
 />
 
 I treat two industries as nearby if they share a specific market tag, or if
-one company's category was inferred from its tags and matches the other's.
-Words such as "AI", "SaaS" and "automation" are removed before the tags are
+one company’s category was inferred from its tags and matches the other’s.
+Words such as “AI”, “SaaS” and “automation” are removed before the tags are
 compared.
 
 The adjustment scales with the Industry weight. With Industry off there is no
@@ -150,7 +150,7 @@ describe what matters for a particular match, which can add up to 12 points.
 
 Same-industry and nearby candidates come first. Up to three of the ten places
 go to the strongest candidates from other industries, starting with the one
-whose description reads most like the applicant's. I kept that candidate
+whose description reads most like the applicant’s. I kept that candidate
 visible and labeled so reviewers can inspect why it ranked lower.
 
 The score on each card is calculated separately. It weighs only the criteria
@@ -266,7 +266,7 @@ I used Inter at weight 600 with slightly tighter letter spacing for headings.
 >
 
 Black, or white in dark mode, marks actions: Start matching, Request and the
-logo mark. Indigo marks selected items and data: the selected team's avatar,
+logo mark. Indigo marks selected items and data: the selected team’s avatar,
 the division chart and the New status dot. Red is for errors only.
 
 ### Upcoming meetings and teams still waiting for a mentor
@@ -288,8 +288,8 @@ opens Matching with that team already selected.
 
 ### Team rows show what the team needs
 
-Rows in the Matching team list used to read "CEO · industry" as one gray line.
-Now the company name comes first with the CEO under it, and the team's
+Rows in the Matching team list used to read “CEO · industry” as one gray line.
+Now the company name comes first with the CEO under it, and the team’s
 help-wanted topics (Regulatory, B2B Sales, Fundraising) appear as tags. Those
 topics are what a mentor is matched on, so I show them in the list where staff
 pick a team. Search covers them too.
@@ -304,7 +304,7 @@ pick a team. Search covers them too.
 
 <Spec
   rows={[
-    ["Fits on", "The five criteria as labels. I filled in the labels for criteria scoring 55 or higher so reviewers can scan a mentor's strongest areas"],
+    ["Fits on", "The five criteria as labels. I filled in the labels for criteria scoring 55 or higher so reviewers can scan a mentor’s strongest areas"],
     ["Industry", "The relation (same, adjacent or different) is colored and followed by the sector"],
     ["Why", "One sentence, limited to two lines. It states only what the scoring compared"],
     ["Footer", "Mentor capacity, then the actions. Request is the only black button on the card"],
@@ -323,7 +323,7 @@ per row so the full explanation fits.
 <Table
   rows={[
     ["Before", "After", "Why"],
-    ["The period switch's white chip jumped to the new option", "It slides there in 220ms, on the project's one ease-out curve", "The chip moves to the option that was pressed"],
+    ["The period switch’s white chip jumped to the new option", "It slides there in 220ms, on the project’s one ease-out curve", "The chip moves to the option that was pressed"],
     ["Changing the period swapped the numbers instantly", "A 180ms blur cross-fade, only on change, not when Home opens", "Home is opened often, so the fade runs only when the period changes"],
     ["Sidebar and list rows shrank when pressed", "Rows take a surface step instead", "When a full-width row shrank, the list looked like it had jumped"],
     ["Result cards gained a shadow on hover", "No hover shadow", "The card as a whole is not clickable, so it should not lift like a button"],
@@ -343,7 +343,7 @@ per row so the full explanation fits.
 </Section>
 
 <Section
-  eyebrow="Details"
+  eyebrow="Appendix"
   title="Engineering details"
 >
 
@@ -382,7 +382,7 @@ hosted database had used, so Home first rendered empty and then jumped when the
 saved data loaded. I added `readInitialState()` to read `localStorage` before
 the first render. In my desktop test, CLS fell from 0.120 to 0.
 
-**A badge that disagreed with the score.** A card could say "Same industry"
+**A badge that disagreed with the score.** A card could say “Same industry”
 even when the ranking penalized the match for being in a different industry.
 I changed the card and the scorer to use the same function.
 
@@ -405,7 +405,7 @@ I found these five issues by measuring. None was obvious on a desktop screen.
   ]}
 />
 
-Cal.com's gray text, #6B7280, passes on white and fails on Cal.com's gray card
+Cal.com’s gray text, #6B7280, passes on white and fails on Cal.com’s gray card
 color. I had assumed the two were safe to combine until I measured them.
 
 ### Checks I repeated after the redesign
@@ -447,7 +447,7 @@ and offers to run it again.
 - Using black for the main actions left less room for the original indigo.
 - Muted text on the hover state of a gray card is 4.39:1. It lasts only while
   the pointer is over the card, but it is under 4.5.
-- Teams with a declined request still fall outside the waiting list. I'd
+- Teams with a declined request still fall outside the waiting list. I’d
   check with program staff whether those teams should appear there.
 - The period switch filters meetings only. Teams registered and Matches
   confirmed stay cohort-wide. The labels say so, but someone may expect every

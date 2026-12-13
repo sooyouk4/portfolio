@@ -95,15 +95,22 @@ export function Session() {
   const move = (step: number) => setIndex((i) => Math.max(0, Math.min(STEPS.length - 1, i + step)));
 
   return (
-    <div ref={panel} className="ss-rise relative mt-10 overflow-hidden rounded-3xl bg-black text-left text-white md:mt-14 md:aspect-[16/9]">
+    <div ref={panel} className="ss-rise relative mt-10 overflow-hidden rounded-3xl bg-black text-left text-white [--signal:#f5f5f7] md:mt-14 md:aspect-[16/9]">
       {/* The film */}
-      <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
+      <div className="relative isolate aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
         {STEPS.map((step, i) => (
           <div
             key={step.key}
             aria-hidden={i !== index}
-            className="absolute inset-0 transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
-            style={{ opacity: i === index ? 1 : 0 }}
+            className="absolute inset-0 transition-opacity ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
+            // The new moment fades in over the old one, which stays whole
+            // underneath until it is covered: the panel never dips to black.
+            style={{
+              opacity: i === index ? 1 : 0,
+              zIndex: i === index ? 1 : 0,
+              transitionDuration: i === index ? "var(--dur-slow)" : "0s",
+              transitionDelay: i === index ? "0s" : "var(--dur-slow)",
+            }}
           >
             {step.film ? (
               <video
@@ -153,23 +160,35 @@ export function Session() {
             return (
               <li
                 key={step.key}
-                className={`overflow-hidden bg-white/[0.14] backdrop-blur-md transition-[border-radius,background-color] duration-[var(--dur-base)] ${
+                className={`overflow-hidden bg-white/[0.14] backdrop-blur-md transition-[border-radius,background-color] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-2 has-[button:focus-visible]:outline-white ${
                   open ? "w-full rounded-2xl !bg-[#e9e4d8] !backdrop-blur-none" : "rounded-[1.375rem] hover:bg-white/[0.22]"
                 }`}
               >
+                {/* The name closes at the pace the sentence opens, so the row
+                    changes height in one move and nothing below jumps. */}
+                <div
+                  className="grid transition-[grid-template-rows] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none"
+                  style={{ gridTemplateRows: open ? "0fr" : "1fr" }}
+                >
+                <div className="min-h-0 overflow-hidden">
                 <button
                   type="button"
                   aria-expanded={open}
                   aria-controls={`ss-step-${step.key}`}
                   onClick={() => setIndex(i)}
-                  className={`flex min-h-11 cursor-pointer items-center gap-2.5 py-2 pl-3 pr-5 text-left text-[0.9375rem] font-medium transition-[scale] duration-150 active:scale-[0.97] motion-reduce:transition-none ${open ? "sr-only" : ""}`}
+                  // The row carries the focus ring (the <li> above): the name is
+                  // folded away while its row is open, and a ring on it would go too.
+                  style={{ outline: "none" }}
+                  className="flex min-h-11 cursor-pointer items-center gap-2.5 py-2 pl-3 pr-5 text-left text-[0.9375rem] font-medium transition-[scale] duration-150 active:scale-[0.97] motion-reduce:transition-none"
                 >
-                  <span aria-hidden="true" className="relative block h-5 w-5 rounded-full ring-1 ring-white/60">
+                  <span aria-hidden="true" className="relative block h-5 w-5 rounded-full ring-1 ring-[rgb(255_255_255/0.6)]">
                     <span className="absolute left-1/2 top-1/2 h-px w-2.5 -translate-x-1/2 bg-white" />
                     <span className="absolute left-1/2 top-1/2 h-2.5 w-px -translate-y-1/2 bg-white" />
                   </span>
                   {step.name}
                 </button>
+                </div>
+                </div>
                 <div
                   id={`ss-step-${step.key}`}
                   className="grid transition-[grid-template-rows] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none"

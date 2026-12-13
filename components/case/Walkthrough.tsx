@@ -115,17 +115,20 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
         ))}
       </ol>
 
-      <div className="hidden lg:block" aria-hidden="true">
+      {/* The picture on screen carries its description; the others are hidden
+          from assistive technology until their step is the active one. */}
+      <div className="hidden lg:block">
         <div className="sticky top-[calc(50vh-13rem)] aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-white/10">
           {steps.map((step, i) => (
             <div
               key={step.src}
               ref={(el) => { shots.current[i] = el; }}
+              aria-hidden={i !== active}
               className={`absolute inset-0 origin-top-left transition-opacity duration-[var(--dur-slow)] will-change-transform motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-0"}`}
             >
               <Image
                 src={step.src}
-                alt=""
+                alt={i === active ? step.alt : ""}
                 width={1920}
                 height={1200}
                 // Sized for the close view, not the frame.

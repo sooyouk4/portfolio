@@ -51,7 +51,7 @@ export function Compare({
           value={at}
           onChange={(e) => setAt(Number(e.target.value))}
           aria-label="Reveal the earlier version"
-          className="peer absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+          className="peer absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
         />
         <span className="pointer-events-none absolute inset-0 rounded-2xl peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-signal md:rounded-2xl" />
       </div>

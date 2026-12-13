@@ -173,7 +173,6 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
               `+=${window.innerHeight * (narrow ? SCENE_VH.mobile : SCENE_VH.desktop) * (1 + HOLD)}`,
             pin: true,
             scrub: 0.6,
-            anticipatePin: 1,
             onRefresh: () => {
               // A refresh can arrive with the page scrolled anywhere — a
               // resize, or a reload that restores the scroll position. If the
@@ -399,7 +398,8 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
         // The capsules have done their job: each gives way to its tile.
         tl.to(
           capsules.slice(1),
-          { opacity: 0, duration: len(ACT.cards) * 0.45 },
+          // Staggered like the tiles, so capsule n fades as tile n rises.
+          { opacity: 0, duration: len(ACT.cards) * 0.45, stagger: len(ACT.cards) * CARD_STAGGER },
           at(ACT.cards),
         );
         // Whatever is left of the scroll is a hold on the finished page.
@@ -647,7 +647,7 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             tile and opens there; the tile then rises in its place and the
             capsule is gone. Nothing is left floating above the tiles. */}
         <ul
-          className={`cards absolute inset-x-0 top-1/2 mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${
+          className={`cards absolute inset-x-0 top-1/2 max-md:top-[calc(50%+1.5rem)] max-md:grid-rows-[repeat(3,min(12.0625rem,calc((100svh-5.5rem)/3)))] mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${
             // Five tiles are two wide ones above three (cardPlace, below).
             // The first row is the taller one, so the StudySignal device is
             // seen whole; both rows together still fit one screen.

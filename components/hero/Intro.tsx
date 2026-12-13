@@ -11,12 +11,12 @@
 export function Intro({ center = false }: { center?: boolean }) {
   return (
     <div className={center ? "mx-auto max-w-[30rem] text-center text-balance" : "max-w-[32rem]"}>
-      <h2
+      <h1
         data-intro-part
         className="display text-[clamp(2rem,4.4vw,3rem)]"
       >
         Sooyoung Kim
-      </h2>
+      </h1>
 
       <p
         data-intro-part

@@ -47,14 +47,14 @@ is missing charges.
 
 ### The portal counted cents as dollars
 
-I traced one provider's total back to the individual charges. The portal had
+I traced one provider’s total back to the individual charges. The portal had
 treated cents as dollars, making the amount 100 times too high. I kept that
 path from a total to each charge in the interface.
 
 <Demo
   src="/projects/ai-usage-portal/film-reports.mp4"
   poster="/projects/ai-usage-portal/film-reports-poster.webp"
-  alt="A film of the demo: the dashboard is scrolled from the month's spend down through its charts, then the Reports screen is opened and scrolled to the reconciliation step, which compares the portal's subscription total with the actual statement total."
+  alt="A film of the demo: the dashboard is scrolled from the month’s spend down through its charts, then the Reports screen is opened and scrolled to the reconciliation step, which compares the portal’s subscription total with the actual statement total."
 />
 
 </Section>
@@ -101,20 +101,20 @@ Labs, and sample records. It has no production data.
   paper
   eyebrow="On the dashboard"
   title="Why the dashboard showed three different totals"
-  lead="The dashboard showed three figures for this month's API spend, and no two of them matched."
+  lead="The dashboard showed three figures for this month’s API spend, and no two of them matched."
 >
 
 <Table
   rows={[
     ["Where", "Figure", "What it counted"],
-    ["Hero", "$830.42", "The portal's own usage_logs"],
+    ["Hero", "$830.42", "The portal’s own usage_logs"],
     ["API spend by platform", "$1,165.02", "The provider consoles"],
     ["Top 5 divisions", "$1,078.59", "The provider consoles, top five only"],
   ]}
 />
 
 The portal showed $830.42, while the providers had billed $1,165.02. Some
-charges had not reached the portal's records yet. The third figure, $1,078.59,
+charges had not reached the portal’s records yet. The third figure, $1,078.59,
 covered only the top five of six divisions. All six added up to the provider
 total.
 
@@ -127,8 +127,8 @@ where its figure comes from and how it relates to the other.
   caption="The dashboard compares provider charges with the payments recorded in the portal."
 />
 
-The division card has a matching line: "Top 5 of 6 divisions · $1,301.43 in
-API spend across all of them".
+The division card has a matching line: “Top 5 of 6 divisions · $1,301.43 in
+API spend across all of them”.
 
 - A tooltip claimed the OpenRouter figures covered "the last 30 days". The code
   reads `Math.max(1, now.getUTCDate())`, which is month to date. I corrected the tooltip.
@@ -138,16 +138,16 @@ API spend across all of them".
 <Panel
   title="Why I renamed the AI assistant"
   src="/projects/ai-usage-portal/v2-quick-answers.webp"
-  alt="The Quick answers panel open over the dashboard. Its empty state says answers are looked up in the portal's own price list, credit balances and guide pages, that no model is called and that nothing typed leaves the portal."
+  alt="The Quick answers panel open over the dashboard. Its empty state says answers are looked up in the portal’s own price list, credit balances and guide pages, that no model is called and that nothing typed leaves the portal."
   note="The empty state explains how answers are looked up."
 >
 
 A panel labeled AI assistant answered questions about pricing and credits. It
-looked up answers in the portal's price list using four regular expressions.
+looked up answers in the portal’s price list using four regular expressions.
 It did not call a model, and no request left the server.
 
 I renamed it Quick answers and explained the lookup in the empty state. I also
-removed the unused "Key for the AI assistant" option and its sample account.
+removed the unused “Key for the AI assistant” option and its sample account.
 
 </Panel>
 
@@ -215,7 +215,7 @@ before choosing one.
   ]}
 />
 
-I chose #6d6c6b, Ramp's own muted gray, because it cleared 4.5:1 on both
+I chose #6d6c6b, Ramp’s own muted gray, because it cleared 4.5:1 on both
 backgrounds. The next lighter gray did not.
 
 </Fold>
@@ -224,7 +224,7 @@ backgrounds. The next lighter gray did not.
 
 <Section
   paper
-  eyebrow="Details"
+  eyebrow="Appendix"
   title="Engineering details"
 >
 
@@ -275,7 +275,7 @@ scroll area could not shrink because a `flex-1 overflow-y-auto` child had no
 <Demo
   src="/projects/ai-usage-portal/clip-divisions.mp4"
   poster="/projects/ai-usage-portal/clip-divisions-poster.webp"
-  alt="A film of the division overview: the table is sorted by two of its columns, then the page is scrolled through each project's spend by model, with every value also printed as text."
+  alt="A film of the division overview: the table is sorted by two of its columns, then the page is scrolled through each project’s spend by model, with every value also printed as text."
 />
 
 </Fold>
@@ -318,12 +318,12 @@ date range and the source of a total.
 
 ### What I would do next
 
-- I'd rewrite the subtitles where the automatic color split makes the main
+- I’d rewrite the subtitles where the automatic color split makes the main
   point hard to find.
-- Every division row shows dollars, won and an estimated conversion. I'd label
+- Every division row shows dollars, won and an estimated conversion. I’d label
   the conversion more clearly so staff can tell it apart from the original
   charge.
-- I'd let staff review the missing charges directly from the dashboard.
+- I’d let staff review the missing charges directly from the dashboard.
 
 ### How I used AI
 

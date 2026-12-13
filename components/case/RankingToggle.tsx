@@ -19,8 +19,8 @@ type Row = [name: string, score: number, relation: Relation];
 
 const RELATION: Record<Relation, string> = {
   same: "Same industry",
-  near: "Adjacent industry",
-  cross: "Different industry",
+  near: "Nearby industry",
+  cross: "Cross-industry",
 };
 
 const ROW = 3.25; // rem
@@ -55,7 +55,7 @@ export function RankingToggle() {
             <p className="meta mt-1">Marketing video generation, Enterprise Software</p>
           </div>
 
-          <label className="flex shrink-0 cursor-pointer items-center gap-3">
+          <label className="relative flex shrink-0 cursor-pointer items-center gap-3 before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']">
             <span className="text-[0.9375rem] text-mist">Industry</span>
             <input
               type="checkbox"
@@ -67,7 +67,7 @@ export function RankingToggle() {
             />
             <span
               aria-hidden="true"
-              className="relative h-[1.9375rem] w-[3.1875rem] rounded-full bg-mist/25 transition-colors duration-200 peer-checked:bg-signal-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal after:absolute after:left-[2px] after:top-[2px] after:h-[1.6875rem] after:w-[1.6875rem] after:rounded-full after:bg-void after:shadow-[0_1px_3px_rgb(0_0_0/0.25)] after:transition-transform after:duration-200 peer-checked:after:translate-x-5 motion-reduce:transition-none motion-reduce:after:transition-none"
+              className="relative h-[1.9375rem] w-[3.1875rem] rounded-full bg-mist/25 ring-1 ring-inset ring-[var(--mist-faint)] transition-colors duration-[var(--dur-base)] ease-[var(--ease-out-soft)] peer-checked:bg-signal-fill peer-checked:ring-transparent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal after:absolute after:left-[2px] after:top-[2px] after:h-[1.6875rem] after:w-[1.6875rem] after:rounded-full after:bg-void after:shadow-[0_1px_3px_rgb(0_0_0/0.25)] after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-out-soft)] peer-checked:after:translate-x-5 motion-reduce:transition-none motion-reduce:after:transition-none"
             />
           </label>
         </div>
@@ -77,7 +77,7 @@ export function RankingToggle() {
           {data.criteria.slice(1).map((name, k) => {
             const i = k + 1;
             return (
-              <label key={name} className="cursor-pointer">
+              <label key={name} className="relative cursor-pointer before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']">
                 <input
                   type="checkbox"
                   checked={on[i]}
@@ -85,7 +85,7 @@ export function RankingToggle() {
                   onChange={() => toggle(i)}
                   className="peer sr-only"
                 />
-                <span className="block rounded-full px-3 py-1.5 text-[0.8125rem] text-mist-faint ring-1 ring-inset ring-white/10 transition-colors duration-200 peer-checked:bg-mist/[0.1] peer-checked:text-mist peer-checked:ring-transparent peer-disabled:cursor-not-allowed peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
+                <span className="block rounded-full px-3 py-1.5 text-[0.8125rem] text-mist-faint ring-1 ring-inset ring-white/10 transition-colors duration-[var(--dur-base)] ease-[var(--ease-out-soft)] peer-checked:bg-mist/[0.1] peer-checked:text-mist peer-checked:ring-transparent peer-disabled:cursor-not-allowed peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
                   {name}
                 </span>
               </label>
@@ -119,7 +119,7 @@ export function RankingToggle() {
             return (
               <li
                 key={name}
-                className="absolute inset-x-0 top-0 flex items-center gap-3 border-t border-white/[0.07] transition-[transform,opacity] duration-[var(--dur-slow)] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:gap-4"
+                className="absolute inset-x-0 top-0 flex items-center gap-3 border-t border-white/[0.07] transition-[transform,opacity] duration-[var(--dur-slow)] ease-[var(--ease-out-soft)] motion-reduce:transition-none md:gap-4"
                 style={{
                   height: `${ROW}rem`,
                   transform: `translateY(${(shown ? index : 10) * ROW}rem)`,
@@ -144,7 +144,7 @@ export function RankingToggle() {
                 </span>
                 <span className="hidden h-1 w-28 overflow-hidden rounded-full bg-mist/[0.1] sm:block md:w-40">
                   <span
-                    className={`block h-full origin-left rounded-full transition-transform duration-[var(--dur-slow)] motion-reduce:transition-none ${lookalike ? "bg-[#a04a00]" : "bg-mist-dim"}`}
+                    className={`block h-full origin-left rounded-full transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out-soft)] motion-reduce:transition-none ${lookalike ? "bg-[#a04a00]" : "bg-mist-dim"}`}
                     style={{ transform: `scaleX(${score / 100})` }}
                   />
                 </span>

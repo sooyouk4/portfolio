@@ -4,7 +4,7 @@ import { getCapsuleProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Five projects: three internal tools built at SparkLabs, a class project at Berkeley, and this site.",
+  description: "Five projects: three internal tools built at SparkLabs, a class project at Berkeley and this site.",
 };
 
 /**
@@ -20,7 +20,7 @@ export default function Work() {
       <h1 className="display text-[clamp(2.5rem,7vw,5rem)]">Work</h1>
       <p className="mt-5 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.38] text-mist-dim">
         Three internal tools from a summer at SparkLabs, a class project
-        at Berkeley, and this site.
+        at Berkeley and this site.
       </p>
 
       <CaseList projects={projects} className="mt-10 md:mt-16" />

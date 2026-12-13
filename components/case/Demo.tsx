@@ -70,7 +70,7 @@ export function Demo({
         <button
           type="button"
           onClick={toggle}
-          className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/70 py-1.5 pl-3 pr-3.5 text-[0.8125rem] text-white backdrop-blur transition-[background-color,scale] duration-150 hover:bg-black/85 active:scale-[0.97]"
+          className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/70 py-1.5 pl-3 pr-3.5 text-[0.8125rem] text-white backdrop-blur transition-[background-color,scale] duration-150 before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] hover:bg-black/85 active:scale-[0.97]"
         >
           <span aria-hidden="true" className="relative block h-2.5 w-2.5">
             {playing ? (
@@ -79,7 +79,11 @@ export function Demo({
               <span className="absolute inset-0 bg-white [clip-path:polygon(0_0,100%_50%,0_100%)]" />
             )}
           </span>
-          {playing ? "Pause" : "Play the demo"}
+          {/* Both words hold the cell, so the button keeps one width. */}
+          <span className="inline-grid">
+            <span className={`[grid-area:1/1] ${playing ? "" : "invisible"}`} aria-hidden={!playing}>Pause</span>
+            <span className={`[grid-area:1/1] ${playing ? "invisible" : ""}`} aria-hidden={playing}>Play</span>
+          </span>
         </button>
       </div>
       {caption && (

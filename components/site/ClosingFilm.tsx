@@ -39,7 +39,7 @@ export function ClosingFilm() {
       aria-hidden="true"
       onPlaying={() => setShown(true)}
       style={{ maxWidth: "none", opacity: shown ? 1 : 0 }}
-      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-out-soft)]"
     />
   );
 }

@@ -19,6 +19,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  // Only inline code uses it; not worth a request on every page.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -54,7 +56,7 @@ export default function RootLayout({
         <LenisProvider>
           <a
             href="#main"
-            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:bg-body focus-visible:px-4 focus-visible:py-2 focus-visible:text-void"
+            className="skip-link sr-only"
           >
             Skip to content
           </a>

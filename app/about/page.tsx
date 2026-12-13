@@ -23,7 +23,7 @@ const EXPERIENCE: [role: string, where: string, when: string, what: string[]][] 
     "Wai",
     "Oct 2026 to present",
     [
-      "Designed carousel templates in Figma for the team's Instagram posts, and produced a Reel that earned 443K views in its first 24 hours.",
+      "Designed carousel templates in Figma for the team’s Instagram posts, and produced a Reel that earned 443K views in its first 24 hours.",
       "Analyzed engagement on wellness posts to develop five recurring series on health AI, medical discoveries and nutrition, and verified health claims against primary sources.",
     ],
   ],
@@ -51,7 +51,7 @@ const EXPERIENCE: [role: string, where: string, when: string, what: string[]][] 
     "Hwarang Youth Foundation",
     "Jan 2022 to Sep 2025",
     [
-      "Redesigned the website's visuals and navigation to make program information easier to find.",
+      "Redesigned the website’s visuals and navigation to make program information easier to find.",
       "Mentored high school students leading community projects, and coordinated sustainability initiatives including Earth Hour campaigns, beach cleanups and carbon-reduction activities.",
     ],
   ],
@@ -144,7 +144,7 @@ export default function About() {
             Coursework includes Introduction to Data Science, Computational
             Structures in Data Science, Statistics, Linear Algebra and
             Differential Equations, Innovation and Design Thinking in Business,
-            Electro-Crafting, and Advanced Digital Media: Computer Graphics
+            Electro-Crafting and Advanced Digital Media: Computer Graphics
             Studio.
           </p>
         </Row>
@@ -175,7 +175,7 @@ export default function About() {
                 </div>
                 <p className="meta mt-1">{kind}</p>
                 <Points items={what} />
-                <Link href={href} className="link link-bare mt-4 inline-block">
+                <Link href={href} aria-label={`Read the case study: ${name}`} className="link link-bare mt-4 inline-block">
                   Read the case study
                 </Link>
               </li>
@@ -194,7 +194,7 @@ export default function About() {
           <p className="mt-2 max-w-[38rem] leading-[1.5] text-mist-dim">
             I surveyed residents and nonresidents and reviewed planning
             policies to compare how Los Angeles and Seoul use color, signage
-            and architecture to shape each city's identity.
+            and architecture to shape each city’s identity.
           </p>
           <a
             href="/papers/visual-aesthetics-urban-branding.pdf"

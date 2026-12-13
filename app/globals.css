@@ -146,6 +146,13 @@ html.lenis body {
     margin: 0;
     text-wrap: pretty;
   }
+  /* Lists, table cells and captions too: no one-word last lines. */
+  li,
+  dd,
+  td,
+  figcaption {
+    text-wrap: pretty;
+  }
 
 }
 
@@ -277,6 +284,25 @@ video {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+/* The skip link is hidden the same way until the keyboard reaches it. */
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  clip-path: none;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  font-size: 0.9375rem;
+  color: #1d1d1f;
+  outline: 2px solid #1d1d1f;
+  outline-offset: 2px;
 }
 
 /* Once the opening clip's frames are decoded, it takes over from the stills. */
@@ -524,14 +550,14 @@ video {
 /* Open is the resting state; the animations run from closed to it. */
 .case-capsule-closed {
   opacity: 0;
-  animation: case-fade-out var(--dur-base) 900ms both;
+  animation: case-fade-out var(--dur-base) 700ms both;
 }
 .case-capsule-open {
-  animation: case-fade-in var(--dur-base) 900ms both;
+  animation: case-fade-in var(--dur-base) 700ms both;
 }
 .case-capsule-lid {
   transform: translate(-10%, -34%) rotate(-12deg);
-  animation: case-lid 900ms 1000ms var(--ease-out-soft) both;
+  animation: case-lid 900ms 800ms var(--ease-out-soft) both;
 }
 @keyframes case-fade-out {
   from { opacity: 1; }
@@ -549,7 +575,7 @@ video {
    capsule is, and settles into its place, one after another. */
 .case-out {
   animation: case-out var(--dur-slow) cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(1180ms + var(--i, 0) * 42ms);
+  animation-delay: calc(980ms + var(--i, 0) * 42ms);
 }
 @keyframes case-out {
   from {
@@ -562,7 +588,7 @@ video {
 /* The body below is too large to blur and move; it only fades. */
 .case-fade {
   animation: case-fade-in 700ms both;
-  animation-delay: calc(1180ms + var(--i, 0) * 42ms);
+  animation-delay: calc(980ms + var(--i, 0) * 42ms);
 }
 
 /* A cover's dark-mode twin: there when the cover arrives, gone a moment
@@ -570,7 +596,7 @@ video {
 .case-cover-dark {
   opacity: 0;
   animation: case-fade-out 1100ms cubic-bezier(0.65, 0, 0.35, 1) both;
-  animation-delay: calc(1180ms + var(--i, 0) * 42ms + 1500ms);
+  animation-delay: calc(980ms + var(--i, 0) * 42ms + 1500ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -721,7 +747,7 @@ video {
   background: #000;
 }
 html {
-  transition: background-color var(--dur-slow);
+  transition: background-color var(--dur-slow) var(--ease-out-soft);
 }
 
 .case-paper {
@@ -1027,7 +1053,9 @@ html {
     transition:
       width var(--dur-base) var(--ease-out-soft),
       margin-left var(--dur-base) var(--ease-out-soft),
-      opacity var(--dur-base) var(--ease-out-soft),
+      /* A moment's grace before a tile comes back up, so crossing the gap
+         between two tiles does not flash the whole row. */
+      opacity var(--dur-base) var(--ease-out-soft) 80ms,
       box-shadow var(--dur-base) var(--ease-out-soft),
       scale var(--dur-fast) var(--ease-out-soft);
   }
@@ -1048,10 +1076,15 @@ html {
     flex: none;
     width: var(--more);
     background: #19191b;
+    /* The pointer falls through to the tile underneath, so an open tile
+       never stands in front of its neighbour. */
+    pointer-events: none;
+  }
+  /* The surface is there from the first frame (cut off by the tile at rest);
+     only the words wait, so the tile opens as a surface, not as a hole. */
+  .card-more > div {
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-out-soft);
-  }
-  .card-more > div {
     padding: 1.75rem 1.75rem 1.75rem 0.5rem;
     font-size: 0.9375rem;
     line-height: 1.42;
@@ -1084,6 +1117,26 @@ html {
   .card-more dd + dt {
     margin-top: 0.75rem;
   }
+  /* The second row is shorter than the panel's natural height: tighter there,
+     and the summary stops at three lines. */
+  .cards > li:not([data-wide]) .card-more > div {
+    padding-block: 1.25rem;
+  }
+  .cards > li:not([data-wide]) .card-more p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+  .cards > li:not([data-wide]) .card-more dl {
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+  .cards > li:not([data-wide]) .card-more dd + dt {
+    margin-top: 0.5rem;
+  }
 
   .cards > li:has(.card:hover),
   .cards > li:has(.card:focus-visible) {
@@ -1102,20 +1155,33 @@ html {
   .card:focus-visible .card-face {
     translate: none;
   }
-  .card:hover .card-more,
-  .card:focus-visible .card-more {
+  .card:hover .card-more > div,
+  .card:focus-visible .card-more > div {
     opacity: 1;
     transition-delay: 120ms;
   }
   .cards:has(.card:hover) .card:not(:hover),
   .cards:has(.card:focus-visible) .card:not(:focus-visible) {
     opacity: 0.3;
+    transition-delay: 0s;
+  }
+}
+/* A short window: the small tiles give their line of text to the picture. */
+@media (min-width: 64rem) and (max-height: 45rem) {
+  .cards > li:not([data-wide]) .card-hook {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card-face,
-  .card-more {
+  .card-more,
+  .card-more > div,
+  .card h3,
+  .card p,
+  .card dt,
+  .card dd,
+  .card-screen {
     transition: none;
   }
 }
@@ -1145,9 +1211,19 @@ html {
   }
   .card .card-face,
   .card .card-more {
+    transition: background-color var(--dur-base) var(--ease-out-soft);
+  }
+  /* The words and the screen's edge change with the face, not ahead of it. */
+  .card h3,
+  .card p,
+  .card dt,
+  .card dd {
+    transition: color var(--dur-base) var(--ease-out-soft);
+  }
+  .card-screen {
     transition:
       background-color var(--dur-base) var(--ease-out-soft),
-      opacity var(--dur-base) var(--ease-out-soft);
+      box-shadow var(--dur-base) var(--ease-out-soft);
   }
   .card:hover .card-face,
   .card:focus-visible .card-face,
@@ -1242,6 +1318,9 @@ html {
     --cc-scale: 4;
   }
   .case-buttons .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     padding-inline: 1rem;
     font-size: 0.9375rem;
   }
@@ -1301,7 +1380,6 @@ html {
 @keyframes ss-mode-text {
   from {
     opacity: 0;
-    translate: 0 4px;
   }
 }
 .ss-mode-text {
@@ -1428,6 +1506,10 @@ html {
   }
 }
 @media (max-width: 47.99rem) {
+  /* A two-line title on a short phone reached the screenshot: start it lower. */
+  .bleed-hero-ui-screen > .bleed-hero-pic {
+    inset-block-start: clamp(21rem, 44svh, 25rem);
+  }
   .bleed-hero .case-capsule {
     --cc-size: 3.5rem;
     --cc-scale: 3;
@@ -1473,6 +1555,9 @@ html {
     /* A product screen grows to fill the frame as the words leave, so what
        stays on the page is the screen alone. */
     /* Not on a phone: a wide screenshot filling a tall frame is a slice. */
+    /* This one animates inset, not a transform: the picture has to be cut
+       again to the growing box, which a scale cannot do without stretching
+       it. The box holds one picture, so the layout it costs is small. */
     @media (min-width: 48rem) {
       .bleed-hero-ui-screen > .bleed-hero-pic {
         animation: bleed-fill linear both;
@@ -1590,6 +1675,7 @@ html {
   from { opacity: 0; }
 }
 .case-bar a {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -1619,7 +1705,11 @@ html {
 
 /* The site header over that hero: no ground of its own, words in white. */
 .site-header {
-  transition: background-color var(--dur-base);
+  transition: background-color var(--dur-base) var(--ease-out-soft);
+}
+/* The words change with the bar, at the bar's pace. */
+.site-header a {
+  transition: color var(--dur-base) var(--ease-out-soft);
 }
 /* Until the script has measured the hero, a page that opens on one counts as
    being over it: no light bar for the first moment on a dark screen. */
@@ -1628,6 +1718,8 @@ html {
   background: transparent;
   backdrop-filter: none;
   --mist: #f5f5f7;
+  /* The focus ring too: the dark one is invisible on the hero. */
+  --signal: #f5f5f7;
 }
 :root:has(.bleed-hero):not([data-hero-ready]) .site-header a,
 :root[data-hero] .site-header a {
@@ -1824,6 +1916,7 @@ html {
 [data-layout="bleed"] .next-capsule {
   background: #000;
   color: #f5f5f7;
+  --signal: #f5f5f7;
   --mist: #f5f5f7;
   --mist-faint: #98989d;
   --rule: #2c2c2e;
@@ -1895,6 +1988,8 @@ html {
   opacity: 1;
 }
 .ss-film-key {
+  /* Pause and Play are different widths: the button keeps one. */
+  min-width: 5rem;
   min-height: 2.75rem;
   padding: 0 1.125rem;
   border-radius: 9999px;
@@ -1918,9 +2013,10 @@ html {
 .ss-film-key:active {
   transform: scale(0.97);
 }
+/* Inside the dark key, so it shows on the film's white scenes too. */
 .ss-film-key:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline-offset: -4px;
 }
 
 @media (max-width: 47.99rem) {
@@ -1960,6 +2056,21 @@ html {
   cursor: pointer;
   text-align: left;
 }
+/* The row answers a pointer and a press: the plus is quiet until then. */
+.fold > summary .fold-mark {
+  opacity: 0.55;
+}
+.fold[open] > summary .fold-mark {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fold > summary:hover .fold-mark {
+    opacity: 1;
+  }
+}
+.fold > summary:active {
+  opacity: 0.6;
+}
 .fold > summary::-webkit-details-marker {
   display: none;
 }
@@ -1993,7 +2104,9 @@ html {
   flex: none;
   width: 1rem;
   height: 1rem;
-  transition: transform var(--dur-base) var(--ease-out-soft);
+  transition:
+    transform var(--dur-base) var(--ease-out-soft),
+    opacity var(--dur-fast) var(--ease-out-soft);
 }
 .fold-mark::before,
 .fold-mark::after {
@@ -2025,5 +2138,41 @@ html {
   }
   .fold[open] > .fold-body {
     animation: none;
+  }
+}
+
+/* Additions from the accessibility and touch pass. */
+/* The case bar's link: a touch reaches the whole height of the bar, and the
+   keyboard ring sits inside the white pill, not on the bar's own edge. */
+.case-bar a::before {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
+}
+.case-bar a:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: -4px;
+}
+/* The last screen is one link the size of the window: ring it from inside. */
+.next-capsule-stage:focus-visible {
+  outline-offset: -6px;
+}
+/* The problem statement runs to seven lines on a phone, past what balancing
+   covers; there it only avoids a one-word last line. */
+@media (max-width: 47.99rem) {
+  .brief-lead {
+    text-wrap: pretty;
+  }
+}
+@media (max-width: 47.99rem) {
+  /* On a phone tile the origin and year fit on one line a step smaller. */
+  .card .meta {
+    font-size: 0.8125rem;
+  }
+  .bleed-hero-foot .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
   }
 }

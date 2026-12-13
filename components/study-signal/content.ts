@@ -20,7 +20,7 @@ export const TEAM = [
 
 export const OBSERVATIONS = [
   "Students were generally focused, but many of them checked their phones while studying.",
-  "Noise, nearby conversations, and people walking through the space seemed to create small distractions.",
+  "Noise, nearby conversations and people walking through the space seemed to create small distractions.",
   "Some students used headphones to block noise and stay focused.",
   "Limited table space made it harder for some students to find a good place to study.",
   "Even after getting distracted, most of them returned to their work fairly quickly.",
@@ -221,11 +221,11 @@ export const FIRST_CONCEPT: [string, string][] = [
   ],
   [
     "Individual focus signals",
-    "Each student selects a status (Focus, Open to Questions, or Break) so others know when interruptions are welcome.",
+    "Each student selects a status (Focus, Open to Questions or Break) so others know when interruptions are welcome.",
   ],
   [
     "Shared goals and progress",
-    "Students set individual study goals and choose between Focus, Collaboration, and Break modes. The device signals when it’s time for a shared break.",
+    "Students set individual study goals and choose between Focus, Collaboration and Break modes. The device signals when it’s time for a shared break.",
   ],
   [
     "Study Session Wrapped",

@@ -20,7 +20,7 @@ cover: "/projects/bidsight/v3-dashboard.webp"
 card: "/projects/bidsight/card.webp"
 cardAlt: "Three scoring criteria in Bidsight: dedicated headcount, on-site requirement and track record, each with its score and the passage from the document that supports it."
 coverDark: "/projects/bidsight/v3-dashboard-dark.webp"
-coverAlt: "The Bidsight dashboard: a chart of score against closing date, a strip of five counts, and the list of screened tenders as rows on a white page."
+coverAlt: "The Bidsight dashboard: a chart of score against closing date, a strip of five counts and the list of screened tenders as rows on a white page."
 live: "https://spark-labs-internship-demo-bidsight-s5za.vercel.app/"
 repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
 stack:
@@ -64,10 +64,10 @@ reviewers to see enough evidence to question a score.
 
 <Spec
   rows={[
-    ["Intake", "I search for service tenders by date, then search titles by keyword to catch tenders the portal's result limit may have left out"],
+    ["Intake", "I search for service tenders by date, then search titles by keyword to catch tenders the portal’s result limit may have left out"],
     ["Parsing", "Attached statements of work, cost breakdowns and evaluation criteria are read locally from PDF, XLSX, DOCX, HWPX and ZIP. A legacy .hwp file, which the demo cannot generate, is marked as simulated on screen"],
     ["Screening", "6 criteria × 5 points = 30, scored against a written rubric, with the supporting passage saved for each criterion when there is one"],
-    ["Review", "Grade and decision state per tender, team comments for and against, and an Excel export"],
+    ["Review", "Grade and decision state per tender, team comments for and against and an Excel export"],
     ["Calibration", "Past bids and their published awards are compared against the grade the rubric gave them"],
   ]}
 />
@@ -94,7 +94,7 @@ memory.
   note="Each keyword shows how many open tenders it currently matches."
 >
 
-When "global" was a core keyword, school trips and tax filings ended up in the
+When “global” was a core keyword, school trips and tax filings ended up in the
 review queue. Now a core keyword always sends a tender to review. A broad
 keyword only collects it, and screening decides whether it is in scope. The
 settings screen gives that example as the reason for the two groups.
@@ -115,7 +115,7 @@ the contract value threshold there without redeploying the app.
 
 Three of the six criteria (submission window, contract value and headcount) are
 computed exactly in `lib/scoring.ts`, with thresholds taken from the
-workspace's own bands. The rubric file and that code are generated from one
+workspace’s own bands. The rubric file and that code are generated from one
 source, so the document cannot say 14 days while the code measures 10.
 
 </Panel>
@@ -126,7 +126,7 @@ source, so the document cannot say 14 days while the code measures 10.
   note="Calibration. Past tenders with their result, and a note that the sample is too small."
 >
 
-The calibration screen compares the rubric's grades with past results. In the
+The calibration screen compares the rubric’s grades with past results. In the
 demo those are six sample outcomes, and the screen notes that six is too few
 to adjust the rubric.
 
@@ -160,7 +160,7 @@ the next seven days.
 
 <Figure
   src="/projects/bidsight/v3-rail.webp"
-  height={216}
+  height={358}
   alt="The chart: six bars along a four-week axis, each as tall as its score. Three are in the accent color, at 12, 16 and 21 days. The first week is shaded and holds one gray bar."
   caption="Three tenders meet the recommendation threshold. They close in 12, 16 and 21 days, so none is due this week."
 />
@@ -250,7 +250,7 @@ after a flat background made an active cell lighter on hover than at rest.
 </Section>
 
 <Section
-  eyebrow="Details"
+  eyebrow="Appendix"
   title="Engineering details"
 >
 
@@ -258,11 +258,11 @@ after a flat background made an active cell lighter on hover than at rest.
 
 ### The built stylesheet had two easing curves
 
-I thought the app used one easing curve. In the compiled CSS, 59 transitions still used Tailwind's default.
+I thought the app used one easing curve. In the compiled CSS, 59 transitions still used Tailwind’s default.
 
 I had only looked at the source file. In the compiled output, the 59
 `transition` utilities used `cubic-bezier(.4, 0, .2, 1)`. I changed them to
-the app's own curve.
+the app’s own curve.
 
 ### The list animation replayed on every filter
 
@@ -281,14 +281,14 @@ I found two bugs while testing the new transitions.
 <Table
   rows={[
     ["Symptom", "Cause"],
-    ["A tooltip opening upward jumped down over its control on the first frame", "Placement, translateY(-100%), and the animation were on the same element, and the keyframe's transform replaced the placement"],
+    ["A tooltip opening upward jumped down over its control on the first frame", "Placement, translateY(-100%), and the animation were on the same element, and the keyframe’s transform replaced the placement"],
     ["Closing an overlay faded an empty box, or sent it to the top-left corner", "One state value held both whether it was open and what and where it was. Clearing it to close also cleared the content"],
   ]}
 />
 
 I left two things as they were. Tailwind 4 already wraps `hover:` in
 `@media (hover: hover)`, so hover states do not stick on touch. And the chart
-tooltip's timing already fit: 350ms the first time, instant while the pointer
+tooltip’s timing already fit: 350ms the first time, instant while the pointer
 keeps moving, and delayed again after a pause.
 
 </Fold>
@@ -370,7 +370,7 @@ made the bigger difference to how the app looked.
 
 ### What is still open
 
-- At 1440×900, only about two tenders fit on screen below the chart. I'd try
+- At 1440×900, only about two tenders fit on screen below the chart. I’d try
   a collapsible chart or a shorter summary row.
 - The chart stops at 28 days and five marks per date. That suits a work queue
   but not someone planning further out. The hidden table has every row.

@@ -36,7 +36,7 @@ export function CapsuleMark({
             style={{ width: pc(layout.base.w), height: pc(layout.base.h), filter: tintFilter(tint) }}
           />
           <span
-            className="capsule-mark-lid absolute top-0 transition-transform duration-700 ease-[var(--ease-out-soft)] motion-reduce:transition-none"
+            className="capsule-mark-lid absolute top-0 transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out-soft)] motion-reduce:transition-none"
             style={
               {
                 left: pc((1 - layout.lid.w) / 2),

@@ -50,7 +50,7 @@ export function CaseList({ projects, className = "" }: { projects: CapsuleProjec
                   </p>
                 )}
                 {project.outcome && (
-                  <p className="mt-5 inline-block rounded-full border border-rule px-3 py-1.5 text-[0.8125rem] leading-none text-mist-dim">
+                  <p className="mt-5 inline-block max-w-full rounded-2xl border border-rule px-3 py-[0.3125rem] text-[0.8125rem] leading-[1.25] text-mist-dim">
                     {project.outcome}
                   </p>
                 )}

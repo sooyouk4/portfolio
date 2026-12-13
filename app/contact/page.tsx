@@ -32,7 +32,7 @@ export default function Contact() {
     <div className="mx-auto max-w-[64rem] px-6 pb-24 pt-16 md:pb-36 md:pt-24">
       <h1 className="display text-[clamp(2.5rem,7vw,5rem)]">Contact</h1>
       <p className="mt-6 max-w-[34rem] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.42] text-mist-dim">
-        I’m looking for a Summer 2027 internship in design engineering or
+        I’m looking for a Summer{"\u00a0"}2027 internship in design engineering or
         business strategy. I’d love to hear from you.
       </p>
 

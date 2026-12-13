@@ -24,7 +24,7 @@ export function Refocus() {
       <div className="mx-auto max-w-[64rem] px-6">
         <p className="ss-eyebrow">Refocus</p>
         {/* Both states keep the same height, so dragging moves nothing. */}
-        <h2 className="ss-h min-h-[2.08em] max-w-[14ch]">
+        <h2 className="ss-h min-h-[2.12em] max-w-[14ch]">
           {back ? "Back in focus" : "One person can restart the session"}
         </h2>
         <p className="ss-lead min-h-[5.6em] md:min-h-[4.2em]" aria-live="polite">
@@ -59,10 +59,10 @@ export function Refocus() {
         </div>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[var(--ss-accent)] transition-colors duration-700"
+          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[var(--ss-accent)] transition-colors duration-[var(--dur-slow)] ease-[var(--ease-out-soft)]"
           style={{ left: `${at}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--ss-accent)] text-white shadow-[0_1px_8px_rgba(0,0,0,0.5)] transition-colors duration-700">
+          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--ss-accent)] text-white shadow-[0_1px_8px_rgba(0,0,0,0.5)] transition-colors duration-[var(--dur-slow)] ease-[var(--ease-out-soft)]">
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 6l-4 4 4 4M13 6l4 4-4 4" />
             </svg>
@@ -76,7 +76,7 @@ export function Refocus() {
           onChange={(e) => setAt(Number(e.target.value))}
           aria-label="Refocus the table"
           aria-valuetext={back ? "Back in focus" : "Break running over"}
-          className="peer absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+          className="peer absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
         />
         <span className="pointer-events-none absolute inset-0 peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-[var(--ss-accent)]" />
       </div>

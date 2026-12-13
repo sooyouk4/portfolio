@@ -13,11 +13,11 @@ export function Header() {
           className="inline-block py-3 text-[0.9375rem] font-medium text-mist"
         >
           Sooyoung Kim
-          <span className="ml-3 hidden text-[0.8125rem] font-normal opacity-60 sm:inline">Design Engineer</span>
+          <span className="ml-3 hidden text-[0.8125rem] font-normal opacity-70 sm:inline">Design Engineer</span>
         </Link>
 
         <nav aria-label="Sections">
-          <ul className="flex gap-5 md:gap-7 text-[0.9375rem] text-mist/80">
+          <ul className="flex gap-3 min-[22.5rem]:gap-5 md:gap-7 text-[0.9375rem] text-mist/80">
             <li>
               <Link href="/work" className="inline-block py-3 transition-colors hover:text-mist">
                 Work

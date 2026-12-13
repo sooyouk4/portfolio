@@ -53,7 +53,7 @@ export function Modes() {
         id="ss-mode-panel"
         role="tabpanel"
         aria-labelledby={`ss-mode-${mode.key}`}
-        className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-black md:aspect-[16/9]"
+        className="relative isolate aspect-[3/2] overflow-hidden rounded-3xl bg-black md:aspect-[16/9]"
       >
         {MODES.map((m, i) => (
           <Image
@@ -63,12 +63,19 @@ export function Modes() {
             aria-hidden={i !== index}
             fill
             sizes="(max-width: 1071px) 100vw, 61rem"
-            className="object-cover transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
-            style={{ opacity: i === index ? 1 : 0 }}
+            className="object-cover transition-opacity ease-[var(--ease-in-out-soft)] motion-reduce:transition-none"
+            // The new picture fades in over the old one, which stays whole
+            // underneath until it is covered, so only the light changes.
+            style={{
+              opacity: i === index ? 1 : 0,
+              zIndex: i === index ? 1 : 0,
+              transitionDuration: i === index ? "var(--dur-slow)" : "0s",
+              transitionDelay: i === index ? "0s" : "var(--dur-slow)",
+            }}
           />
         ))}
       </div>
-      <p className="ss-accent tabular mt-3 text-right text-[0.9375rem] transition-colors duration-[var(--dur-base)]">
+      <p className="ss-accent tabular mt-3 text-right text-[0.9375rem]">
         {mode.time}
       </p>
 
@@ -94,7 +101,7 @@ export function Modes() {
             aria-controls="ss-mode-panel"
             tabIndex={i === index ? 0 : -1}
             onClick={() => setIndex(i)}
-            className={`relative -mb-px cursor-pointer px-4 pb-3 pt-2 text-[1.0625rem] transition-colors duration-[var(--dur-base)] md:px-6 md:text-[1.1875rem] ${
+            className={`relative -mb-px cursor-pointer px-4 pb-3 pt-2 text-[1.0625rem] transition-colors duration-[var(--dur-base)] ease-[var(--ease-out-soft)] md:px-6 md:text-[1.1875rem] ${
               i === index ? "text-mist" : "text-mist-dim hover:text-mist"
             }`}
           >
@@ -109,13 +116,21 @@ export function Modes() {
         ))}
       </div>
 
-      <p
-        key={mode.key}
-        aria-live="polite"
-        className="ss-mode-text mx-auto mt-8 max-w-[44rem] text-center text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.35] tracking-[-0.02em] text-mist-dim md:mt-10"
-      >
-        <span className="text-mist">{mode.line}</span> {mode.body}
-      </p>
+      {/* The three sentences share one cell, so the block is always as tall
+          as the longest and nothing below moves when the mode changes. */}
+      <div aria-live="polite" className="mx-auto mt-8 grid max-w-[44rem] md:mt-10">
+        {MODES.map((m, i) => (
+          <p
+            key={m.key}
+            aria-hidden={i !== index}
+            className={`[grid-area:1/1] text-center text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.35] tracking-[-0.02em] text-mist-dim ${
+              i === index ? "ss-mode-text" : "invisible"
+            }`}
+          >
+            <span className="text-mist">{m.line}</span> {m.body}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

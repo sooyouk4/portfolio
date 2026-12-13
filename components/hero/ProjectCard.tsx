@@ -47,26 +47,36 @@ function openWith(
   // Under a pointer the tile is already white; a touch starts from the dark tile.
   const face = event.currentTarget.querySelector(".card-face");
   const start = face ? getComputedStyle(face).backgroundColor : "#19191b";
-  const from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 28px)`;
+  const from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${matchMedia("(min-width: 48rem)").matches ? 24 : 16}px)`;
   const grow = veil.animate(
     [
       { clipPath: from, backgroundColor: start },
       { clipPath: "inset(0px 0px 0px 0px round 0px)", backgroundColor: "#ffffff" },
     ],
     // A script animation takes the curve itself; a CSS variable here throws.
-    { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+    { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
   );
 
+  // Where the click happened. If the visitor has gone somewhere else by the
+  // time the sheet has grown (another link, Back), it lets go, not follows.
+  const origin = location.pathname;
+  let left = false;
   const leave = () => {
+    if (left) return;
+    left = true;
+    removeEventListener("popstate", leave);
     const out = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
     out.finished.then(() => veil.remove(), () => veil.remove());
   };
+  addEventListener("popstate", leave);
   grow.finished.then(() => {
+    if (left || location.pathname !== origin) return leave();
     router.push(href);
     // Wait for the case study to be there and to have turned the room white,
     // but never hold the screen if something went wrong.
     const giveUp = performance.now() + 5000;
     const wait = () => {
+      if (left) return;
       const there = location.pathname === href && document.documentElement.dataset.ground;
       if (there || performance.now() > giveUp) requestAnimationFrame(leave);
       else requestAnimationFrame(wait);
@@ -95,7 +105,7 @@ export function ProjectCard({
       {/* A tile: a surface a shade above the ground, a hairline of light
           along its edge instead of a border, and the screen set into it like
           a display, running off the bottom. */}
-      <article className="card-face flex h-full flex-col overflow-hidden rounded-2xl bg-[#141415] ring-1 ring-inset ring-white/[0.07] transition-[background-color,transform] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] group-hover:bg-[#19191b] md:rounded-3xl md:group-hover:-translate-y-1">
+      <article className="card-face flex h-full flex-col overflow-hidden rounded-2xl bg-[#141415] ring-1 ring-inset ring-white/[0.07] transition-[background-color] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] group-hover:bg-[#19191b] md:rounded-3xl">
         {/* The whole tile is the link, so there is no "Case study" label to
             repeat four times. The bottom padding is the least air the text
             keeps above the screen, whichever tile has the most lines. */}
@@ -103,8 +113,9 @@ export function ProjectCard({
           {/* One line on every tile: the last part of a longer origin
               ("UGBA 190D, Berkeley Haas") is enough here; the case study
               gives it in full. */}
-          <p className="meta truncate">
-            {project.org.split(", ").at(-1)}, {project.year}
+          <p className="meta flex">
+            <span className="truncate">{project.org.split(", ").at(-1)}</span>
+            <span className="shrink-0">, {project.year}</span>
           </p>
 
           <h3 className="mt-1.5 text-[1.1875rem] leading-[1.1] tracking-[-0.03em] md:mt-2 md:text-[1.75rem]">
@@ -113,7 +124,7 @@ export function ProjectCard({
 
           {/* Two rows of tiles have to fit one phone screen, so the summary
               waits for the case list below the hero on narrow screens. */}
-          <p className="mt-3 hidden text-[0.9375rem] leading-[1.4] text-mist-dim md:block">
+          <p className="card-hook mt-3 hidden text-[0.9375rem] leading-[1.4] text-mist-dim md:block lg:min-h-[4.2em] xl:min-h-[2.8em]">
             {project.hook ?? project.summary}
           </p>
         </div>
@@ -122,7 +133,7 @@ export function ProjectCard({
             a little dimmed until the tile is hovered. */}
         <div
           data-card-part
-          className="card-screen relative mx-4 mt-auto aspect-[16/11] lg:aspect-auto lg:min-h-0 lg:flex-1 overflow-hidden rounded-t-[0.625rem] bg-[#1c1c1e] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_-18px_48px_-18px_rgba(0,0,0,0.9)] md:mx-7 md:rounded-t-[0.875rem]"
+          className="card-screen relative mx-4 mt-auto aspect-[16/11] max-md:aspect-auto max-md:min-h-0 max-md:flex-1 lg:aspect-auto lg:min-h-0 lg:flex-1 overflow-hidden rounded-t-lg bg-[#1c1c1e] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_-18px_48px_-18px_rgba(0,0,0,0.9)] md:mx-7 md:rounded-t-2xl"
         >
           {project.cover ? (
             <Image

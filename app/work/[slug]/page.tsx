@@ -206,8 +206,10 @@ export default async function CaseStudy({ params }: Props) {
       {/* A case study written in <Section>s lays itself out; one written
           as plain prose gets the single reading column. */}
       <div
-        className={sectioned ? "case-fade" : "case case-fade mt-16 px-6 md:mt-24"}
-        style={out(after + 8)}
+        // In the full-window layout the body is two screens down; a fade
+        // timed to the header's words would never be seen.
+        className={sectioned ? (bleed ? undefined : "case-fade") : "case case-fade mt-16 px-6 md:mt-24"}
+        style={bleed ? undefined : out(after + 8)}
       >
         <MDXRemote
           source={markPending(project.body)}

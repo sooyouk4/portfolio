@@ -88,7 +88,7 @@ const METHODS: [string, string][] = [
   ],
   [
     "Card sort",
-    "Students sorted cards into three groups based on whether each item helped them focus, distracted them, or depended on the situation. They then ranked the three biggest distractions and the three things that helped most.",
+    "Students sorted cards into three groups based on whether each item helped them focus, distracted them or depended on the situation. They then ranked the three biggest distractions and the three things that helped most.",
   ],
   [
     "Guided tour",
@@ -122,7 +122,7 @@ export function Research() {
 
         <dl className="mt-14 grid gap-x-10 border-t border-rule md:mt-20 md:grid-cols-2">
           {METHODS.map(([term, detail]) => (
-            <div key={term} className="ss-rise border-b border-rule py-5">
+            <div key={term} className="border-b border-rule py-5">
               <dt className="text-[1.1875rem] tracking-[-0.02em] text-mist">{term}</dt>
               <dd className="m-0 mt-1 text-[0.9375rem] leading-[1.45] text-mist-dim">
                 {detail}
@@ -149,7 +149,7 @@ export function Research() {
             >
               <p className="meta">{story.who}</p>
               <blockquote
-                className={`m-0 mt-4 font-medium leading-[1.16] tracking-[-0.03em] text-mist ${
+                className={`m-0 mt-4 text-balance font-medium leading-[1.16] tracking-[-0.03em] text-mist ${
                   i === 0
                     ? "text-[clamp(1.375rem,3vw,2rem)]"
                     : "text-[1.3125rem]"
@@ -212,14 +212,14 @@ export function Research() {
           {rest.map((cluster) => (
             <li
               key={cluster.theme}
-              className="ss-rise border-b border-rule py-3.5 text-[0.9375rem] text-mist-dim"
+              className="border-b border-rule py-3.5 text-[0.9375rem] text-mist-dim"
             >
               {cluster.theme}
             </li>
           ))}
         </ul>
 
-        <p className="ss-rise mt-12 max-w-[40rem] text-mist-dim md:mt-16">
+        <p className="mt-12 max-w-[40rem] text-mist-dim md:mt-16">
           I noticed that some students checked their phones when they got
           stuck on an assignment. Turning off notifications might not help in
           that situation.
@@ -254,7 +254,7 @@ export function Research() {
 
           <dl className="border-t border-rule">
             {FIRST_CONCEPT.map(([term, detail]) => (
-              <div key={term} className="ss-rise border-b border-rule py-4">
+              <div key={term} className="border-b border-rule py-4">
                 <dt className="text-mist">{term}</dt>
                 <dd className="m-0 mt-1 text-[0.9375rem] leading-[1.45] text-mist-dim">
                   {detail}
@@ -335,7 +335,7 @@ export function Research() {
           </div>
         </div>
 
-        <p className="ss-rise ss-lead mt-20 md:mt-28">
+        <p className="ss-lead mt-20 md:mt-28">
           Lucy estimated that her group spent about 20 minutes of a typical
           study hour talking.
         </p>
@@ -375,7 +375,7 @@ export function Research() {
           </p>
         </div>
 
-        <blockquote className="ss-rise m-0 mt-20 max-w-[28ch] text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] md:mt-28">
+        <blockquote className="ss-rise m-0 mt-20 max-w-[28ch] text-balance text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium leading-[1.14] tracking-[-0.03em] md:mt-28">
           “We usually refocus only when one person decides to lock in again.”
           <footer className="meta mt-4 font-normal">Lucy</footer>
         </blockquote>
