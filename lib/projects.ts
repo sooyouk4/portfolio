@@ -38,6 +38,10 @@ const Frontmatter = z.object({
       dashboard is too small to read. The case study still opens on the cover. */
   card: z.string().startsWith("/").optional(),
   cardAlt: z.string().min(1).optional(),
+  /** A shorter name for the home tile, where a long title takes two lines. */
+  cardTitle: z.string().min(1).optional(),
+  /** Which part of the picture the home tile keeps when it crops (CSS object-position). */
+  cardPosition: z.string().min(1).optional(),
   stack: z.array(z.string()).default([]),
   /** The deployed build, if there is one a visitor can open. */
   live: z.url().optional(),
@@ -126,12 +130,14 @@ export function getProject(slug: string): Project | undefined {
 /** What the machine needs: no MDX body, so it can cross to a client component. */
 export type CapsuleProject = Pick<
   Project,
-  "slug" | "title" | "org" | "year" | "summary" | "hook" | "role" | "stack" | "tint" | "cover" | "coverAlt" | "outcome" | "also"
+  "slug" | "title" | "org" | "year" | "summary" | "hook" | "role" | "stack" | "tint" | "cover" | "coverAlt" | "outcome" | "also" | "cardTitle" | "cardPosition"
 >;
 
 export function getCapsuleProjects(): CapsuleProject[] {
   return getProjects().map(
-    ({ slug, title, org, year, summary, hook, role, stack, tint, cover, coverAlt, card, cardAlt, outcome, also, glance }) => ({
+    ({ slug, title, org, year, summary, hook, role, stack, tint, cover, coverAlt, card, cardAlt, cardTitle, cardPosition, outcome, also, glance }) => ({
+      cardTitle,
+      cardPosition,
       outcome,
       also: also ?? glance?.find((g) => !g.src.endsWith(".mp4"))?.src,
       slug,

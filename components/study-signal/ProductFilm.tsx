@@ -75,7 +75,10 @@ export function ProductFilm({ className = "" }: { className?: string }) {
   const skip = () => {
     const el = track.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().bottom + scrollY - 48;
+    // Land on what follows the film, just under the header.
+    const next = el.nextElementSibling ?? el;
+    const edge = next === el ? el.getBoundingClientRect().bottom : next.getBoundingClientRect().top;
+    const top = edge + scrollY - 72;
     if (lenis.current) lenis.current.scrollTo(top, { immediate: true, force: true });
     else scrollTo(0, top);
   };

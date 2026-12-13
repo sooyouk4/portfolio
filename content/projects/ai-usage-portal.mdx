@@ -224,11 +224,15 @@ backgrounds. The next lighter gray did not.
 
 <Section
   paper
-  eyebrow="Motion"
-  fold="Motion details"
-  title="Dialog, tooltip and hover behavior"
-  lead="I adjusted how dialogs, tooltips and table rows respond to interaction."
+  eyebrow="Details"
+  title="Engineering details"
 >
+
+<Fold title="Motion and transitions">
+
+### Dialog, tooltip and hover behavior
+
+I adjusted how dialogs, tooltips and table rows respond to interaction.
 
 <Table
   rows={[
@@ -245,14 +249,13 @@ Dialogs open in 200ms and close in 150ms.
 I kept the command palette instant so people can start typing as soon as they
 press ⌘K.
 
-</Section>
+</Fold>
 
-<Section
-  eyebrow="Test data"
-  fold="Test data and what it found"
-  title="Testing with long, missing and very large values"
-  lead="I tested the layout with long names, missing descriptions, large amounts and lists of up to 1,000 rows."
->
+<Fold title="Testing and edge cases">
+
+### Testing with long, missing and very large values
+
+I tested the layout with long names, missing descriptions, large amounts and lists of up to 1,000 rows.
 
 The test set has a 69-character division name, a 79-character email, a
 one-character name, an empty description, 9,876,543,210 tokens, $12,480.50,
@@ -275,15 +278,13 @@ scroll area could not shrink because a `flex-1 overflow-y-auto` child had no
   alt="A film of the division overview: the table is sorted by two of its columns, then the page is scrolled through each project's spend by model, with every value also printed as text."
 />
 
-</Section>
+</Fold>
 
-<Section
-  paper
-  eyebrow="Verification"
-  fold="Measurements"
-  title="Testing 10 pages in light and dark mode"
-  lead="I ran the checks in headless Chrome over the DevTools Protocol, with no added dependencies."
->
+<Fold title="Light and dark mode checks">
+
+### Testing 10 pages in light and dark mode
+
+I ran the checks in headless Chrome over the DevTools Protocol, with no added dependencies.
 
 <Table
   rows={[
@@ -301,6 +302,8 @@ I also check the code for hard-coded colors, font weights other than 400,
 appear.
 
 I removed two unused font files totaling 140KB.
+
+</Fold>
 
 </Section>
 

@@ -1968,6 +1968,26 @@ html {
   outline-offset: 4px;
   border-radius: 0.5rem;
 }
+/* Several in a row read as one list: one line between rows, no gap. */
+.case.case-flush > details.fold + details.fold {
+  margin-top: 0;
+}
+/* .case-wide gives pictures room below; a row in a list has none. */
+.case.case-flush > details.fold:has(+ details.fold) {
+  margin-bottom: 0;
+}
+.fold + .fold > summary {
+  border-top: 0;
+}
+.case.case-flush > details.fold[open] + details.fold > summary {
+  border-top: 1px solid var(--rule);
+}
+.fold[open] > .fold-body {
+  padding-bottom: 3.5rem;
+}
+.fold-body > h3:first-child {
+  margin-top: 0;
+}
 .fold-mark {
   position: relative;
   flex: none;

@@ -649,8 +649,10 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
         <ul
           className={`cards absolute inset-x-0 top-1/2 mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${
             // Five tiles are two wide ones above three (cardPlace, below).
+            // The first row is the taller one, so the StudySignal device is
+            // seen whole; both rows together still fit one screen.
             projects.length > 4
-              ? "max-w-[76rem] md:grid-cols-3 lg:grid-cols-6 lg:auto-rows-[min(21.5rem,calc((100svh-8.5rem)/2))]"
+              ? "max-w-[76rem] md:grid-cols-3 lg:grid-cols-6 lg:grid-rows-[min(25rem,calc((100svh-7rem)*0.58))_min(18rem,calc((100svh-7rem)*0.42))]"
               : "max-w-[76rem] md:grid-cols-4"
           }`}
         >

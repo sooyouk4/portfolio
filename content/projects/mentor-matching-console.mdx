@@ -4,6 +4,7 @@ org: "SparkLabs"
 year: "2026"
 role: "Software engineering intern, sole developer"
 order: 3
+cardTitle: "Mentor Matching"
 outcome: "230+ portfolio companies, 300+ program teams"
 also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
@@ -224,49 +225,6 @@ room to distinguish closer matches.
 </Section>
 
 <Section
-  eyebrow="Going public"
-  fold="Technical implementation"
-  paper
-  title="Making a public demo"
-  lead="I replaced company records with sample data and moved scoring and storage into the browser."
->
-
-<Table
-  rows={[
-    ["Original", "Public demo"],
-    ["Google login and a company-domain check", "A demo user, no login"],
-    ["Hosted database and file storage", "localStorage, with cohort backups and a Reset Demo button"],
-    ["Language-model rerank", "Fixed rules in engine.ts"],
-    ["Hosted embeddings", "Hashed local vectors"],
-    ["Email delivery", "A local outbox"],
-    ["Video meeting links", "Fictional example.test links"],
-    ["Real companies and people", "1,900 lines of sample data under the fictional company Northwind Labs"],
-  ]}
-/>
-
-The internal tool scored candidates in the browser, then used a language
-model to rerank them. For the public demo, I translated the reranking
-instructions into TypeScript rules in `engine.ts`. I also rewrote every label
-that said a model had run.
-
-For offline search, `embedText()` uses FNV-1a to map words into a
-192-dimensional vector. It captures shared terms and has no built-in
-understanding of meaning.
-
-### Two problems from the conversion
-
-**Home jumped after loading.** The demo store kept the async functions the
-hosted database had used, so Home first rendered empty and then jumped when the
-saved data loaded. I added `readInitialState()` to read `localStorage` before
-the first render. In my desktop test, CLS fell from 0.120 to 0.
-
-**A badge that disagreed with the score.** A card could say "Same industry"
-even when the ranking penalized the match for being in a different industry.
-I changed the card and the scorer to use the same function.
-
-</Section>
-
-<Section
   eyebrow="The redesign"
   title="Rethinking the dashboard layout"
   lead="My first redesign changed the colors, type, corners and shadows. The dashboard still looked much the same, so I reorganized the layout around upcoming meetings and teams waiting for a mentor."
@@ -385,11 +343,56 @@ per row so the full explanation fits.
 </Section>
 
 <Section
-  eyebrow="Verification"
-  fold="Accessibility and performance checks"
-  title="Gray text passed on white but fell below 4.5:1 on the cards"
-  lead="I found these five issues by measuring. None was obvious on a desktop screen."
+  eyebrow="Details"
+  title="Engineering details"
 >
+
+<Fold title="Public demo implementation">
+
+### Making a public demo
+
+I replaced company records with sample data and moved scoring and storage into the browser.
+
+<Table
+  rows={[
+    ["Original", "Public demo"],
+    ["Google login and a company-domain check", "A demo user, no login"],
+    ["Hosted database and file storage", "localStorage, with cohort backups and a Reset Demo button"],
+    ["Language-model rerank", "Fixed rules in engine.ts"],
+    ["Hosted embeddings", "Hashed local vectors"],
+    ["Email delivery", "A local outbox"],
+    ["Video meeting links", "Fictional example.test links"],
+    ["Real companies and people", "1,900 lines of sample data under the fictional company Northwind Labs"],
+  ]}
+/>
+
+The internal tool scored candidates in the browser, then used a language
+model to rerank them. For the public demo, I translated the reranking
+instructions into TypeScript rules in `engine.ts`. I also rewrote every label
+that said a model had run.
+
+For offline search, `embedText()` uses FNV-1a to map words into a
+192-dimensional vector. It captures shared terms and has no built-in
+understanding of meaning.
+
+### Two problems from the conversion
+
+**Home jumped after loading.** The demo store kept the async functions the
+hosted database had used, so Home first rendered empty and then jumped when the
+saved data loaded. I added `readInitialState()` to read `localStorage` before
+the first render. In my desktop test, CLS fell from 0.120 to 0.
+
+**A badge that disagreed with the score.** A card could say "Same industry"
+even when the ranking penalized the match for being in a different industry.
+I changed the card and the scorer to use the same function.
+
+</Fold>
+
+<Fold title="Accessibility and performance">
+
+### Gray text passed on white but fell below 4.5:1 on the cards
+
+I found these five issues by measuring. None was obvious on a desktop screen.
 
 <Table
   rows={[
@@ -424,6 +427,8 @@ After the redesign: no horizontal overflow at 390px, no page errors loading Home
 and Matching in light, dark and mobile, and faint text between 5.01 and 5.85:1
 across all four dark surfaces. A 1,000-team list opens in about 110ms. The
 stylesheet still defines one easing curve.
+
+</Fold>
 
 </Section>
 

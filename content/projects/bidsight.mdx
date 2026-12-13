@@ -18,7 +18,7 @@ brief:
   result: "The demo uses fictional tenders and fixed scoring rules. Review decisions can reset when the server restarts or a different instance handles a request."
 cover: "/projects/bidsight/v3-dashboard.webp"
 card: "/projects/bidsight/card.webp"
-cardAlt: "A tender opened to its six scoring criteria in Bidsight, each with its score and the passage from the document that supports it."
+cardAlt: "Three scoring criteria in Bidsight: dedicated headcount, on-site requirement and track record, each with its score and the passage from the document that supports it."
 coverDark: "/projects/bidsight/v3-dashboard-dark.webp"
 coverAlt: "The Bidsight dashboard: a chart of score against closing date, a strip of five counts, and the list of screened tenders as rows on a white page."
 live: "https://spark-labs-internship-demo-bidsight-s5za.vercel.app/"
@@ -250,11 +250,15 @@ after a flat background made an active cell lighter on hover than at rest.
 </Section>
 
 <Section
-  eyebrow="Motion"
-  fold="Motion details"
-  title="The built stylesheet had two easing curves"
-  lead="I thought the app used one easing curve. In the compiled CSS, 59 transitions still used Tailwind's default."
+  eyebrow="Details"
+  title="Engineering details"
 >
+
+<Fold title="Motion and transitions">
+
+### The built stylesheet had two easing curves
+
+I thought the app used one easing curve. In the compiled CSS, 59 transitions still used Tailwind's default.
 
 I had only looked at the source file. In the compiled output, the 59
 `transition` utilities used `cubic-bezier(.4, 0, .2, 1)`. I changed them to
@@ -287,15 +291,13 @@ I left two things as they were. Tailwind 4 already wraps `hover:` in
 tooltip's timing already fit: 350ms the first time, instant while the pointer
 keeps moving, and delayed again after a pause.
 
-</Section>
+</Fold>
 
-<Section
-  paper
-  eyebrow="Verification"
-  fold="Issues and measurements"
-  title="Six issues I found with mobile layouts and unusual data"
-  lead="I found each one with a layout check or a test dataset. I had introduced two of them during the first redesign."
->
+<Fold title="Testing and edge cases">
+
+### Six issues I found with mobile layouts and unusual data
+
+I found each one with a layout check or a test dataset. I had introduced two of them during the first redesign.
 
 <Table
   rows={[
@@ -333,14 +335,13 @@ row, no rows and 1,000 tenders.
 I had first picked the lightest text color, `#6b7484`, by eye. It measured
 4.28:1, which fails, so I changed it to `#646c7b`.
 
-</Section>
+</Fold>
 
-<Section
-  eyebrow="Packaging"
-  fold="Technical implementation"
-  title="How the demo stores review decisions"
-  lead="Review decisions are stored in memory. There is no database, so the app installs and runs with two commands and makes no network calls."
->
+<Fold title="Demo storage">
+
+### How the demo stores review decisions
+
+Review decisions are stored in memory. There is no database, so the app installs and runs with two commands and makes no network calls.
 
 That means the app has to run as a single instance. Two instances would keep
 two different sets of decisions, and a restart clears them. I packaged the app
@@ -352,6 +353,8 @@ the documented path would have produced an image that could not start. I set
 `outputFileTracingRoot` to the project directory.
 
 The app reads no environment variables, so there is nothing to configure.
+
+</Fold>
 
 </Section>
 

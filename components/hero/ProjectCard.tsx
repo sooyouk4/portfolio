@@ -108,7 +108,7 @@ export function ProjectCard({
           </p>
 
           <h3 className="mt-1.5 text-[1.1875rem] leading-[1.1] tracking-[-0.03em] md:mt-2 md:text-[1.75rem]">
-            {project.title}
+            {project.cardTitle ?? project.title}
           </h3>
 
           {/* Two rows of tiles have to fit one phone screen, so the summary
@@ -136,6 +136,7 @@ export function ProjectCard({
               style={
                 {
                   viewTransitionName: `cover-${project.slug}`,
+                  objectPosition: project.cardPosition,
                 } as React.CSSProperties
               }
             />
