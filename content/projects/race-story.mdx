@@ -218,6 +218,26 @@ through their place at the end of every lap.
 A script also reads each replay file back and compares the order at the end
 with the official result.
 
+### Places that did not add up in the replay
+
+The replay describes each driver’s race in a few sentences, and each sentence
+gives a place. While checking the site, I found that the result page said one
+driver gained four places on the first lap and the replay said three. I
+checked all 23 races and found 178 sentences where the place did not follow
+from the one before.
+
+The data was correct. Each kind of sentence measured the place at a different
+moment. A pass was measured when it happened, a pit stop ten seconds after the
+car left the pits, and the first lap from a live order that still included
+cars that had already stopped.
+
+I changed every sentence to use one rule: the place at the end of a lap, among
+the cars still racing. Each place is now the previous one plus the change in
+that sentence.
+
+A script reads every sentence for every driver and checks that the places
+follow. Across 4,767 places, the count went from 178 breaks to none.
+
 </Section>
 
 <Section
@@ -234,6 +254,9 @@ interesting, so I redesigned the story around that instead.
 ### Limitations
 
 - Nineteen races have a result page and a replay but no full story.
+- The live running order and the official lap record disagree at about 1% of
+  lap ends, so 7 of 844 pit-stop sentences are one place off the official
+  chart.
 - The data does not record which side of the track a car is on. In the two
   overtakes seen from above, that part is drawn.
 - I tested in desktop Chromium and in Safari on iPhone simulators. I have not
