@@ -120,7 +120,7 @@ export function ScoreMax() {
       </div>
 
       <figcaption className="meta mx-auto mt-4 max-w-[42rem] leading-[1.45]">
-        The five scores are an example. The arithmetic is the demo’s: Overall is the rounded mean of the scored
+        The five scores are an example. It uses the same scoring logic as the public demo: Overall is the rounded mean of the scored
         criteria, and an unscored criterion leaves both the total and the maximum.
       </figcaption>
     </figure>

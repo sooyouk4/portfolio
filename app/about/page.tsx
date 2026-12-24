@@ -87,7 +87,7 @@ const PROJECTS: [name: string, kind: string, when: string, href: string, what: s
     "/work/race-story",
     [
       "Designed a site that replays all 23 races of the 2026 Formula 1 season from timing data. Four races are told in full, and any race can be replayed while following one driver.",
-      "Directed the design and development of an interactive Formula 1 website using Claude Code, FastF1 and Higgsfield.",
+      "Used FastF1 timing data to visualize overtakes and position changes, and directed the development of the site with Claude Code.",
     ],
   ],
 ];

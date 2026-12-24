@@ -16,14 +16,14 @@ card: "/projects/mentor-matching-console/card.webp"
 cardAlt: "Ranked mentor matches for Kestrel Studio: each card has a score, the criteria it fits on, the industry relation and one sentence of reasoning."
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
 brief:
-  problem: "The first version ranked some mentors highly because they used the same words as the applicant, even when they worked in different industries."
+  problem: "At SparkLabs, program staff relied on spreadsheets and manual review to find mentors for incoming startups. As the number of companies grew, it became harder to find relevant mentors consistently."
   did: "At SparkLabs, staff used the console to review mentor matches and schedule meetings across 230+ portfolio companies and 300+ program teams. The matching combined heuristic scoring with language-model reranking. I improved the matching algorithm and resolved a caching issue that caused inconsistent recommendations across users."
   result: "The public demo is a simplified version with fixed rules and fictional companies. In it, turning Industry off with the other four criteria on raises the cross-industry companies in the top ten from two to five."
 tagline: "How industry fit changes"
 taglineAccent: "mentor rankings"
 coverDark: "/projects/mentor-matching-console/v3-home-dark.webp"
 live: "https://spark-labs-internship-demo-mentor-maching-console.vercel.app/"
-repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
+repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo/tree/main/mentor-matching-console"
 stack:
   - "React 18"
   - "Vite 5"
@@ -301,8 +301,7 @@ per row so the full explanation fits.
 - I measured text contrast and keyboard access in the demo. I have not tested
   it with a screen reader, on iOS Safari or at 200% browser zoom.
 
-I used Claude Code while preparing the public demo, for code review,
-refactoring, translation, the fictional company records and testing. I set
-the demo’s scoring rules and decided how each recommendation is explained.
+I used Claude Code to help review and refactor the demo, translate the
+interface, generate fictional company profiles and test the application.
 
 </Section>

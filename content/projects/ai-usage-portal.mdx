@@ -22,7 +22,7 @@ cardAlt: "The spend chart on the AI Usage Portal dashboard: $925.44 spent so far
 coverDark: "/projects/ai-usage-portal/v2-dashboard-dark.webp"
 coverAlt: "The AI Usage Portal dashboard: API spend so far this month with a forecast to month end, and a notice that some totals are understated."
 live: "https://spark-labs-internship-demo-ai-usage-portal-z9lr.vercel.app/"
-repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo"
+repo: "https://github.com/sooyouk4/SparkLabs-Internship-Demo/tree/main/ai-usage-portal"
 stack:
   - "Next.js 16.2 (App Router)"
   - "React 19.2"
@@ -240,8 +240,9 @@ shift on Slow 4G stayed under 0.002.
   lead="The monthly report included older payments. On the dashboard, the totals differed because they covered different records."
 >
 
-These were two different problems. I wanted staff to be able to check both the
-date range and the source of a total.
+After finding two separate reporting errors, I started paying closer attention
+to how a number was calculated and whether someone else could verify it. That
+influenced how I designed the dashboard and labeled each spending total.
 
 - When two totals differ, staff can see the source of each and the gap
   between them. They still have to resolve it outside the dashboard.
@@ -250,8 +251,7 @@ date range and the source of a total.
   charge.
 - I’d let staff review the missing charges directly from the dashboard.
 
-I used Claude Code while preparing the public demo, for code review,
-refactoring, translation, sample records and testing. I chose the dashboard
-layout and decided which totals needed a source label.
+I used Claude Code to help prepare the public demo, including code review,
+refactoring, translation, generating sample billing records and testing.
 
 </Section>
