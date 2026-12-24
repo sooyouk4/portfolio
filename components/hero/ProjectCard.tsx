@@ -174,7 +174,7 @@ export function ProjectCard({
             {project.stack.length > 0 && (
               <>
                 <dt>Built with</dt>
-                <dd>{project.stack.slice(0, 4).join(", ")}</dd>
+                <dd>{project.stack.slice(0, 4).map((s) => s.replace(/\s*\(.*\)$/, "").replace(/\s+\d+(\.\d+)*$/, "")).join(", ")}</dd>
               </>
             )}
           </dl>

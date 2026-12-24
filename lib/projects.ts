@@ -22,7 +22,7 @@ const Frontmatter = z.object({
   role: z.string().min(1),
   order: z.number().int().positive(),
   tint: z.enum(TINTS),
-  summary: z.string().min(1).max(120),
+  summary: z.string().min(1).max(140),
   /** The problem in one line, for the home page's tiles and list. Taken from
       the case study's own words; the summary says what was built instead. */
   hook: z.string().max(90).optional(),
