@@ -16,7 +16,7 @@ brief:
   resultLabel: "Current state"
   problem: "I wrote the first race story for people who already follow Formula 1. When I read it back, I could not tell what it was saying without knowing the terms."
   did: "I rewrote it in plain words, then turned one story into a site: a page for every race, a replay that follows any driver and four races told in full. I wrote the Python scripts that turn timing data into what the pages draw."
-  result: "The site covers all 23 races and 25 drivers of 2026. Four races are told in full. Every other race has a result page and a replay."
+  result: "The site covers all 23 races and 25 drivers of 2026. Four races are told in full. Every other race has a result page and a replay. I tested it in desktop Chromium and in Safari on two iPhone simulators."
 cover: "/projects/race-story/finish.webp"
 hero: "/projects/race-story/hero.webp"
 heroPosition: "70% 100%"
@@ -32,7 +32,6 @@ stack:
   - "Python"
   - "FastF1"
 ---
-
 <Section
   eyebrow="The core decision"
   title="Each race is told by what it is remembered for"
@@ -41,12 +40,12 @@ stack:
 
 Formula 1 reported 352 overtakes in Las Vegas, more than in any race before
 it. I rebuilt the story around that number. Every pass that the timing data
-shows is drawn as a streak of light where it happened on the circuit.
+shows is drawn as a trail of light where it happened on the circuit.
 
 <Figure
   src="/projects/race-story/overtakes.webp"
-  alt="Las Vegas at night from above, with the race track running through the lit streets and streaks of light along it. A caption reads 38 in the first lap."
-  caption="The Las Vegas story. Each streak is one overtake from the first lap."
+  alt="Las Vegas at night from above, with the race track running through the lit streets and amber trails of light along it. A caption reads 47 in the first lap."
+  caption="The Las Vegas story. Each trail is one overtake from the first lap."
 />
 
 My own count is lower. The map shows 283, because I only count a pass when two
@@ -56,6 +55,19 @@ car. The story gives both numbers and says how each was counted.
 
 Now I choose the event before I write a race. The opening, the two drivers and
 the question the reader answers all come from it.
+
+<Table
+  rows={[
+    ["Race", "What the story is about"],
+    ["Las Vegas", "352 overtakes, the most in any race"],
+    ["Monza", "Kimi Antonelli starts 19th and wins by 3.9 seconds"],
+    ["Budapest", "Oscar Piastri leads 25 laps, is hit by a slower car on lap 38 and stops on lap 56"],
+    ["Abu Dhabi", "Max Verstappen takes the lead on lap 57 of 58"],
+  ]}
+/>
+
+The Budapest story follows Piastri, who did not finish. The winner appears on
+the result screen at the end.
 
 <Figure
   src="/projects/race-story/duel.webp"
@@ -76,7 +88,7 @@ says what happened and why. A term is explained where it first appears, and a
 chart shows the cars themselves, with up meaning ahead.
 
 The stories were also long. Monza had 42 screens and showed some events twice.
-I cut it to about 23, with one large number on each screen, and used the same
+I cut it to about 22, with one large number on each screen, and used the same
 structure for the other three.
 
 <Spec
@@ -99,6 +111,44 @@ Race Story is a personal project. It is not affiliated with Formula 1. The
 pictures and films of cars are generated, and each story says so. The film on
 the front page is my own recording from the Las Vegas race.
 </Note>
+
+</Section>
+
+<Section
+  eyebrow="The stories"
+  title="How a story opens and what is drawn on the road"
+  lead="The first stories opened on the circuit seen from above. Nothing on that screen said what the race was about."
+>
+
+Each story now opens on a film across the whole screen, with the title on it.
+As the reader scrolls, the film shrinks into a corner and the circuit comes up
+behind it.
+
+<Figure
+  src="/projects/race-story/opening.webp"
+  alt="The Las Vegas circuit at night from above. A film of an empty street with sparks on the road sits in the upper right, partly shrunk, over the title 352 overtakes."
+  caption="The opening of the Las Vegas story, partway through the scroll. The film is shrinking into the corner."
+/>
+
+<Cards
+  items={[
+    [
+      "The picture is built on the data",
+      "I generate each view from above from a diagram of the recorded track, drawn in meters. The road in the picture is where it really is, so I can place cars, gaps and overtakes on it from the timing data.",
+    ],
+    [
+      "Overtakes are trails of light",
+      "I tried team colors first, then plain white lines. Neither looked right on a night photograph. Each trail now has a faint tail and a bright head in the color of a street lamp. Where many share a corner they get thinner and stay on the road.",
+    ],
+    [
+      "One question per story",
+      "Before the ending, the reader answers one question about the race. The reply says how far off they were. No question is asked twice on the site.",
+    ],
+  ]}
+/>
+
+Each place is shown at its own hour: Las Vegas at night, Monza in autumn sun,
+Budapest in July heat and Abu Dhabi at dusk.
 
 </Section>
 
@@ -196,9 +246,112 @@ page one loud element: the film, a photograph, a team's color or the circuit.
   caption="Before a replay starts, the reader can guess where the driver finishes."
 />
 
-### What I’d do next
+</Section>
 
-Nineteen races still have only a result page and a replay. I’d write their
-stories the same way, starting from what each race is remembered for.
+<Section
+  paper
+  eyebrow="Appendix"
+  title="Engineering details"
+>
+
+<Fold title="Motion">
+
+### Scenes follow the scroll
+
+In a story, nothing runs by itself. The road and the cars move only while the
+reader scrolls, and stop when they stop.
+
+A mouse wheel moves the page in steps, and the scenes jumped with each step.
+Scenes now follow the scroll with a 70ms ease. The car on a map follows the
+track on a spring and comes to rest within half a second.
+
+<Table
+  rows={[
+    ["Element", "Behavior"],
+    ["Scroll scenes", "Follow the scroll position with a 70ms ease"],
+    ["Car on a map", "Follows the track on a spring and settles within half a second"],
+    ["Buttons, tabs and race cards", "Shrink to 0.97 while pressed"],
+    ["Hover effects", "Only with a mouse, so they do not stick after a tap on a phone"],
+    ["Reduced motion", "Movement stops. Fades and color changes stay"],
+  ]}
+/>
+
+</Fold>
+
+<Fold title="Testing on phones">
+
+### Two problems that only Safari on an iPhone showed
+
+Safari hides its toolbar as you scroll, which makes the screen taller than it
+was when the page loaded. I had sized the pinned scenes and the top bar to the
+first height.
+
+<Table
+  rows={[
+    ["Symptom", "Cause"],
+    ["A white band under every pinned scene", "The scene was as tall as the screen with the toolbar showing, and did not grow when it hid"],
+    ["The top bar stayed transparent over the text below the opening film", "The bar turned solid at one screen of scrolling, measured with the toolbar hidden, which is past the end of the film"],
+  ]}
+/>
+
+Pinned scenes now use the height of the screen as it is, and the top bar
+checks where the film ends.
+
+I checked the stories and the front page at 1440 and 390 pixels wide in
+Chromium, and on an iPhone 17e and an iPhone 18 Pro Max in the iOS Simulator.
+No page scrolls sideways.
+
+</Fold>
+
+<Fold title="Pictures and films">
+
+### Close-up pictures were blurry
+
+The close-up scenes show a picture at up to three times the width of the
+screen, and Next.js serves pictures at most 3,840 pixels wide. I enlarged each
+one as two overlapping halves and load them side by side, 5,440 pixels across.
+
+### What the pictures show
+
+- Cars carry their real 2026 race number. There are no logos, sponsor
+  lettering or faces.
+- Each race has its own viewpoints: Monza from beside the track, Budapest
+  through a wire fence, Las Vegas from a balcony and Abu Dhabi from behind a
+  mechanic's shoulder.
+- Films in which the cars looked slow run up to 2.6 times faster than they
+  were made.
+- The engine sound is a recording of Formula 1 cars at Fuji in 2007, shared on
+  Freesound by Heigh-hoo. The notes at the end of each story say so.
+
+</Fold>
+
+</Section>
+
+<Section
+  eyebrow="What I learned"
+  title="Choosing the event before the data"
+  lead="The timing data can show almost anything about a race. The stories became clearer when I chose the one event first and drew only what explained it."
+>
+
+The Las Vegas story has two overtake counts because I could not find how
+Formula 1 counts. Giving both, with my rule next to mine, was more useful than
+picking one.
+
+### What is still open
+
+- Nineteen races have a result page and a replay but no story.
+- Monte Carlo's position record breaks early in the race, so nothing can be
+  placed on its map yet.
+- In the views from above, the road is exact. The buildings, trees and water
+  around it are not.
+- The data does not record which side of the track a car is on. In the two
+  overtakes seen from above, that part is drawn.
+- Not checked yet: a physical phone, an iPad, Android and loading time on a
+  slow connection.
+
+### How I used AI
+
+I generated the pictures and films of cars with Higgsfield. I used Claude Code
+for building the site, the data scripts and testing.
 
 </Section>
