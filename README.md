@@ -1,56 +1,43 @@
 # Capsule
 
-My portfolio site. Visitors browse the projects by turning the handle of a capsule machine, either by scrolling or by dragging the handle.
+Capsule is my personal portfolio website. I built it around a capsule machine that lets visitors browse my projects by scrolling or dragging the handle.
 
-**Live site:** https://sooyoungkim.vercel.app
+[Portfolio](https://sooyoungkim.vercel.app/) · [Work](https://sooyoungkim.vercel.app/work) · [Case study](https://sooyoungkim.vercel.app/work/portfolio)
 
-## Overview
+## How It Works
 
-The home page is a capsule machine. The first turn of the handle opens my introduction, and the second drops a capsule for each project. Each card opens a case study, and every project can also be opened directly from the Work page.
+The first turn of the handle opens a capsule with a short introduction. The second reveals the projects. Each project opens a case study with the background, my role, and the decisions I made along the way.
 
-I designed the site and wrote the code. The machine and capsule images and videos were generated with Higgsfield.
+Visitors can also browse the projects directly from the Work page. With reduced motion enabled, the homepage displays a still image and a grid of project links.
 
-## Scroll and drag interactions
+## Project Background
 
-- Scrolling down advances the animation and scrolling up rewinds it.
-- Dragging the handle with a mouse or pen does the same thing. On touchscreens, swiping scrolls through the animation.
-- Each project card is a standard link, so it can be reached with Tab and opened with Enter.
+I wanted visitors to try something I designed as soon as they opened my portfolio. Turning the handle of a capsule machine felt like a fun way to introduce each project.
 
-## Animation architecture
+I originally used capsules throughout the case studies, including around the project summaries. Once I added longer sections of text and screenshots, I decided to keep the capsules at the beginning and end of each case study.
 
-Scrolling and dragging control one animation timeline. The angle of the handle is mapped to the scroll position, and each step of the sequence stores its start and end as values between 0 and 1.
+## Scrolling and Dragging
 
-| Path | What it holds |
-| --- | --- |
-| `lib/anim/sequence.ts` | The steps of the home sequence and their positions on the timeline |
-| `lib/anim/geometry.ts`, `lib/anim/capsule-layout.json` | Where the machine, the handle and the capsules sit |
-| `lib/scroll/LenisProvider.tsx` | Smooth scrolling, shared with GSAP ScrollTrigger |
-| `components/hero/` | The opening, the capsule sequence, the introduction and the project cards |
-| `components/machine/` | The machine itself |
+Scrolling and dragging control the same GSAP timeline. I mapped the angle of the handle to the scroll position so visitors can switch between the two without restarting the animation.
 
-## Content
+One issue I ran into was a small jump when the opening video switched to a still image. The glass sphere in the video was slightly wider and shorter, so I adjusted the two dimensions separately to line up the frames.
 
-Each project has one MDX file in `content/projects/`. Its frontmatter is validated with zod in `lib/projects.ts`, and the site uses it to build the capsule, the project card, the Work listing and the case study page.
+## Project Files
 
-## Accessibility and reduced motion
+- `content/projects` contains the MDX files for the case studies. Each file also provides the information used on the homepage and Work page.
+- `public/machine` contains the images and videos for the capsule machine.
+- `public/projects` contains the media for individual projects.
 
-- With reduced motion enabled, the home page shows a still image and a grid of project links instead of the animation (`components/hero/HeroStatic.tsx`).
-- Project text colors on white have a minimum contrast ratio of 4.5:1.
-- Tested in desktop Chromium and in Safari on an iPhone simulator. Not yet checked in desktop Safari or on physical phones.
+## Tech Stack
 
-## Tech stack
-
-- Next.js (App Router)
-- React
-- TypeScript
+- Next.js, React, and TypeScript
 - Tailwind CSS
-- GSAP ScrollTrigger
-- Lenis
-- MDX with zod-validated frontmatter
+- GSAP ScrollTrigger and Lenis
+- MDX
 
-## Local development
+## Running Locally
 
-Make sure Node.js and npm are installed.
+Install Node.js and npm, then run the following commands.
 
 ```bash
 git clone https://github.com/sooyouk4/portfolio.git
@@ -59,15 +46,13 @@ npm install
 npm run dev
 ```
 
-Then open:
+Open http://localhost:3000 in your browser. If that port is in use, follow the URL printed in your terminal.
 
-```text
-http://localhost:3000
-```
+## Design and Development
 
-No `.env` file or external credentials are required.
+I designed the layouts in Figma and implemented the scrolling and dragging interactions. I used Higgsfield to generate the images and videos of the capsule machine and capsules.
 
 ## Author
 
-**Sooyoung Kim**
+[Sooyoung Kim](https://sooyoungkim.vercel.app/)  
 University of California, Berkeley
