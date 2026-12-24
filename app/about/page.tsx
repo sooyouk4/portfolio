@@ -21,7 +21,7 @@ const EXPERIENCE: [role: string, where: string, when: string, what: string[]][] 
   [
     "Founding intern",
     "Wai",
-    "Oct 2026 to present",
+    "Oct to Dec 2026",
     [
       "Designed carousel templates in Figma for the team’s Instagram posts, and produced a Reel that earned 443K views in its first 24 hours.",
       "Analyzed engagement on wellness posts to develop five recurring series on health AI, medical discoveries and nutrition, and verified health claims against primary sources.",
@@ -114,15 +114,18 @@ export default function About() {
 
       <div className="mt-10 max-w-[40rem] space-y-5 text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.42] text-mist-dim md:mt-14">
         <p>
-          I design and build interfaces in code. I study Art Practice at UC
-          Berkeley, and in summer 2026 I built three internal tools as a
-          software engineering intern at SparkLabs.
+          I study Art Practice at UC Berkeley and plan to add Data Science
+          as a second major.
         </p>
         <p>
-          I like working things out with data, and art has taught me how to
-          show what I find. At SparkLabs, that meant explaining a spending
-          discrepancy and showing why a mentor was recommended. It is part of
-          why I study art and plan to add data science.
+          In summer 2026 I was a software engineering intern at SparkLabs,
+          where I built three internal tools. Since then I’ve been designing
+          and building interactive websites, usually about things I’m
+          interested in, like Formula 1.
+        </p>
+        <p>
+          I’m most interested in design engineering, data visualization and
+          product development.
         </p>
       </div>
 

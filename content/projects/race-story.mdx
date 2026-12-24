@@ -2,21 +2,21 @@
 title: "Race Story"
 org: "Independent"
 year: "2026"
-role: "Design, data and build"
+role: "Product design, data visualization and AI-assisted development"
 order: 6
 outcome: "All 23 races of 2026, 25 drivers"
 also: "/projects/race-story/order.webp"
 tint: "sage"
 layout: "bleed"
 summary: "Every 2026 Formula 1 race, replayed from its timing data. Pick any driver and follow them to the finish."
-hook: "The first version made sense only to people who already watched Formula 1"
+hook: "I went to the Las Vegas Grand Prix, then rebuilt the season from its timing data"
 tagline: "A Formula 1 season you can replay"
 taglineAccent: "one driver at a time"
 brief:
   resultLabel: "Current state"
-  problem: "I wrote the first race story for people who already follow Formula 1. When I read it back, I could not tell what it was saying without knowing the terms."
-  did: "I rewrote it in plain words, then turned one story into a site: a page for every race, a replay that follows any driver and four races told in full. I wrote the Python scripts that turn timing data into what the pages draw."
-  result: "The site covers all 23 races and 25 drivers of 2026. Four races are told in full. Every other race has a result page and a replay. I tested it in desktop Chromium and in Safari on two iPhone simulators."
+  problem: "I follow Formula 1 and went to the Las Vegas Grand Prix this year. I wanted to use race data to recreate the moments that make a race exciting, for people who do not watch the sport."
+  did: "I designed the site, chose what each race story is about and directed the visuals. Claude Code wrote all of the code. It was my first project built that way."
+  result: "The site is live with all 23 races and 25 drivers of 2026. Four races are told in full, and every race has a result page and a replay that follows any driver."
 cover: "/projects/race-story/finish.webp"
 hero: "/projects/race-story/hero.webp"
 heroPosition: "70% 100%"
@@ -24,6 +24,7 @@ coverAlt: "The finish of the Monza race from above: eight cars on a road in thei
 card: "/projects/race-story/card.webp"
 cardAlt: "Three race cars seen from above on a dark road, each with a name tag and its gap in seconds, in front of a checkered finish line."
 cardPosition: "100% 0%"
+live: "https://race-story.vercel.app/"
 repo: "https://github.com/sooyouk4/race-story"
 stack:
   - "Next.js 16 (App Router)"
@@ -31,30 +32,76 @@ stack:
   - "TypeScript"
   - "Python"
   - "FastF1"
+  - "Claude Code"
+  - "Higgsfield"
 ---
 <Section
-  eyebrow="The core decision"
-  title="Each race is told by what it is remembered for"
-  lead="My first Las Vegas story asked whether the leader could stay in front. It left out the reason people talked about that race."
+  eyebrow="Why I made this"
+  title="A race I watched in person"
+  lead="I follow Formula 1, and this year I went to the Las Vegas Grand Prix. The film on the front page of the site is one I recorded there."
 >
 
-Formula 1 reported 352 overtakes in Las Vegas, more than in any race before
-it. I rebuilt the story around that number. Every pass that the timing data
-shows is drawn as a trail of light where it happened on the circuit.
+Timing data records where every car was through a whole race. I wanted to see
+whether I could use it to recreate what makes a race exciting, in a way that
+works for someone who has never watched one.
+
+The site has three parts. Four races are told in full as you scroll. Every one
+of the 23 races has a result page. And any race can be replayed on its circuit
+while you follow one driver.
+
+[Explore Race Story](https://race-story.vercel.app/)
 
 <Figure
-  src="/projects/race-story/overtakes.webp"
-  alt="Las Vegas at night from above, with the race track running through the lit streets and amber trails of light along it. A caption reads 47 in the first lap."
-  caption="The Las Vegas story. Each trail is one overtake from the first lap."
+  src="/projects/race-story/stories.webp"
+  alt="Four cars from above, each parked in a painted box on a starting grid, under the heading 4 races, told lap by lap. Their titles are 352 overtakes, One pass to win, From first to out and Nineteenth to first."
+  caption="The four full stories on the front page."
 />
 
-My own count is lower. The map shows 283, because I only count a pass when two
-cars swap places, stay swapped for two seconds and can be placed on the track.
-I leave out places gained while a car was in the pits or behind the safety
-car. The story gives both numbers and says how each was counted.
+</Section>
 
-Now I choose the event before I write a race. The opening, the two drivers and
-the question the reader answers all come from it.
+<Section
+  eyebrow="Building with Claude Code"
+  title="My first project where Claude Code wrote all of the code"
+  lead="At SparkLabs I wrote the code myself. Here I wanted to see how far I could take a project from an idea to a working website by directing an AI instead."
+>
+
+I decided what each race story is about, how each screen looks and behaves,
+and whether a result was good enough to keep. Claude Code wrote the Next.js
+site and the Python scripts that process the timing data. I generated the
+pictures and films of cars with Higgsfield.
+
+These are the results I sent back.
+
+<Table
+  rows={[
+    ["What I got", "What I asked for instead"],
+    ["A Las Vegas story about whether the leader could stay in front", "A story about the 352 overtakes, which is what that race is remembered for"],
+    ["Copy full of terms like virtual safety car", "Plain words that work for someone who has never watched a race"],
+    ["Cars drawn as dots, then as white and colored drawings", "Photoreal cars seen from above. The drawings looked like toys next to photographs"],
+    ["A calm, mostly black design", "Wide headings and one loud element per page. The calm version did not feel like a race"],
+    ["A front page that opened on a chart of the season", "An opening on film, with the charts lower down"],
+    ["Films in which the cars looked slow", "The same films sped up, some to 2.6 times"],
+  ]}
+/>
+
+</Section>
+
+<Section
+  eyebrow="Designing the experience"
+  title="Scroll through a race, or follow one driver"
+>
+
+Each full story opens on a film across the whole screen. As you scroll, the
+film shrinks into a corner and the circuit comes up behind it. The cars move
+only while you scroll.
+
+<Figure
+  src="/projects/race-story/opening.webp"
+  alt="The Las Vegas circuit at night from above. A film of an empty street with sparks on the road sits in the upper right, partly shrunk, over the title 352 overtakes."
+  caption="The opening of the Las Vegas story, partway through the scroll."
+/>
+
+Every story is built on one event, and it is not always the win.
 
 <Table
   rows={[
@@ -66,292 +113,140 @@ the question the reader answers all come from it.
   ]}
 />
 
-The Budapest story follows Piastri, who did not finish. The winner appears on
-the result screen at the end.
-
-<Figure
-  src="/projects/race-story/duel.webp"
-  alt="A long straight street at night from above with two cars on it, labelled Verstappen and Russell, under the title Russell, 35 km/h faster."
-  caption="Lap 14 of the same story. The cars move only while the reader scrolls."
-/>
-
-</Section>
-
-<Section
-  eyebrow="The problem"
-  title="It only made sense if you already watched the sport"
-  lead="The first version used terms like virtual safety car and hard and medium tyres without explaining them."
->
-
-I rewrote the copy for someone who has never watched a race. Each sentence
-says what happened and why. A term is explained where it first appears, and a
-chart shows the cars themselves, with up meaning ahead.
-
-The stories were also long. Monza had 42 screens and showed some events twice.
-I cut it to about 22, with one large number on each screen, and used the same
-structure for the other three.
-
-<Spec
-  rows={[
-    ["Stories", "Four races told in full by scrolling: Monza, Budapest, Las Vegas and Abu Dhabi"],
-    ["Races", "A result page for each of the 23 races, with the finish drawn from above and every driver's place on every lap"],
-    ["Drivers", "A page for each of the 25 drivers with their whole season"],
-    ["Replay", "The whole race on the circuit. Pick a driver, guess where they finish and follow them"],
-  ]}
-/>
-
-<Figure
-  src="/projects/race-story/stories.webp"
-  alt="Four cars from above, each parked in a painted box on a starting grid, under the heading 4 races, told lap by lap. Their titles are 352 overtakes, One pass to win, From first to out and Nineteenth to first."
-  caption="The four stories, parked on a starting grid. Each car opens its race."
-/>
-
-<Note>
-Race Story is a personal project. It is not affiliated with Formula 1. The
-pictures and films of cars are generated, and each story says so. The film on
-the front page is my own recording from the Las Vegas race.
-</Note>
-
-</Section>
-
-<Section
-  eyebrow="The stories"
-  title="How a story opens and what is drawn on the road"
-  lead="The first stories opened on the circuit seen from above. Nothing on that screen said what the race was about."
->
-
-Each story now opens on a film across the whole screen, with the title on it.
-As the reader scrolls, the film shrinks into a corner and the circuit comes up
-behind it.
-
-<Figure
-  src="/projects/race-story/opening.webp"
-  alt="The Las Vegas circuit at night from above. A film of an empty street with sparks on the road sits in the upper right, partly shrunk, over the title 352 overtakes."
-  caption="The opening of the Las Vegas story, partway through the scroll. The film is shrinking into the corner."
-/>
-
-<Cards
-  items={[
-    [
-      "The picture is built on the data",
-      "I generate each view from above from a diagram of the recorded track, drawn in meters. The road in the picture is where it really is, so I can place cars, gaps and overtakes on it from the timing data.",
-    ],
-    [
-      "Overtakes are trails of light",
-      "I tried team colors first, then plain white lines. Neither looked right on a night photograph. Each trail now has a faint tail and a bright head in the color of a street lamp. Where many share a corner they get thinner and stay on the road.",
-    ],
-    [
-      "One question per story",
-      "Before the ending, the reader answers one question about the race. The reply says how far off they were. No question is asked twice on the site.",
-    ],
-  ]}
-/>
-
-Each place is shown at its own hour: Las Vegas at night, Monza in autumn sun,
-Budapest in July heat and Abu Dhabi at dusk.
-
-</Section>
-
-<Section
-  paper
-  eyebrow="The data"
-  title="Turning timing data into something to watch"
-  lead="Positions, gaps and speeds come from Formula 1 timing data, which I read with FastF1 and process in Python."
->
-
-<Cards
-  items={[
-    [
-      "The first circuit map was mirrored",
-      "I had drawn the position data with one axis flipped, so Monza ran the wrong way. I fixed the mapping and now check the driving direction for every circuit.",
-    ],
-    [
-      "One race had almost no position data",
-      "From about lap 15, the Hungarian race records around 26 new positions a lap, where a normal lap has about 320. I place those cars from the official end of each lap and the positions that agree with it.",
-    ],
-    [
-      "Every replay is checked against the result",
-      "A script reads each replay file back the way the page does and compares the order at the end with the official result.",
-    ],
-  ]}
-/>
-
-To test the fix for Hungary, I removed data from the Monza race in the same
-way and compared the rebuilt positions with the real ones. They were about 9
-meters apart.
-
-<Figure
-  src="/projects/race-story/replay.webp"
-  alt="The Monza circuit from above with one driver's name tag on the track, a large Lap 1 of 53, a list of key moments on the right and a bar of controls along the bottom in the team's pink."
-  caption="The replay following one driver. The list on the right is picked from the data for that driver."
-/>
-
-</Section>
-
-<Section
-  eyebrow="Result pages"
-  title="Charts that show what was recorded"
-  lead="I tried a smooth curve from each driver's start to their finish. It hid everything that happened in between."
->
-
-The chart now has a straight line through each driver's place at the end of
-every lap. One driver is in their team's color, and the title and text beside
-the chart are written from that driver's places.
-
-<Figure
-  src="/projects/race-story/order.webp"
-  alt="A chart of every driver's place on every lap at Monza. One line is in color and climbs from 19th at the start to 1st at the finish, beside the words Antonelli started 19th and won."
-  caption="Monza. The text on the left is generated from the highlighted driver's place on each lap."
-/>
-
-Above it, the first eight cars are drawn at the finish line and spaced by the
-seconds between them. The spacing changes from race to race, so the seconds
-are always written next to each car.
-
-<Figure
-  src="/projects/race-story/season.webp"
-  alt="One driver's season on a blue page: a column for each of the 23 races, with a car at the place he finished and a line back to where he started."
-  caption="A driver's season. Each car is at the finishing place and the line runs back to the starting place."
-/>
-
-</Section>
-
-<Section
-  eyebrow="What changed"
-  title="Dots, drawings, then photographs of cars"
->
-
-I first marked each car with a dot, then with a drawn car in white, then with
-a drawn car in its team's color. Next to photographs, the drawings looked like
-toys. I replaced them with photoreal cars seen from above, generated with
-Higgsfield and cut out, and lit them like outdoor race photography.
-
-The first front page opened on a chart of the season. It explained the site
-before showing anything. I moved the charts lower and opened on film, followed
-by the three ways into the site.
-
-<Figure
-  src="/projects/race-story/races.webp"
-  alt="A grid of white cards under the heading All 23 races. Each card has a circuit drawn as a line, the round and date, and the first three finishers with their times."
-  caption="Every race has a card with its circuit and its first three finishers."
-/>
-
-I also changed the look once. The first design was calm and mostly black, and
-it did not feel like a race. The current one uses wide headings and gives each
-page one loud element: the film, a photograph, a team's color or the circuit.
+The replay covers all 23 races. You pick a driver, guess where they finish and
+then watch the race on the circuit.
 
 <Figure
   src="/projects/race-story/guess.webp"
   alt="A pink page with the name Gasly in very large letters behind a pink and blue car seen from above, and a row of 22 numbered boxes to pick a finishing place."
-  caption="Before a replay starts, the reader can guess where the driver finishes."
+  caption="The guess before a replay starts."
+/>
+
+<Figure
+  src="/projects/race-story/replay.webp"
+  alt="The Monza circuit from above with one driver's name tag on the track, a large Lap 1 of 53, a list of key moments on the right and a bar of controls along the bottom in the team's pink."
+  caption="A replay following one driver at Monza."
 />
 
 </Section>
 
 <Section
   paper
-  eyebrow="Appendix"
-  title="Engineering details"
+  eyebrow="Visualizing 352 overtakes"
+  title="Why the map shows 283"
+  lead="Formula 1 reported 352 overtakes in Las Vegas. The map in my story shows 283."
 >
 
-<Fold title="Motion">
+Working on Las Vegas raised the question of what counts as an overtake. Two
+drivers can swap places for a moment and swap back. A driver can gain a place
+while another car is in the pits. Counting every change gives a different
+number.
 
-### Scenes follow the scroll
+I could not find how Formula 1 counts, so I set my own rule. The map counts a
+pass when two cars swap places, stay swapped for two seconds and can be
+located on the circuit. It leaves out places gained in the pits or behind the
+safety car. I kept both numbers in the story and explained the rule behind the
+lower one.
 
-In a story, nothing runs by itself. The road and the cars move only while the
-reader scrolls, and stop when they stop.
-
-A mouse wheel moves the page in steps, and the scenes jumped with each step.
-Scenes now follow the scroll with a 70ms ease. The car on a map follows the
-track on a spring and comes to rest within half a second.
-
-<Table
-  rows={[
-    ["Element", "Behavior"],
-    ["Scroll scenes", "Follow the scroll position with a 70ms ease"],
-    ["Car on a map", "Follows the track on a spring and settles within half a second"],
-    ["Buttons, tabs and race cards", "Shrink to 0.97 while pressed"],
-    ["Hover effects", "Only with a mouse, so they do not stick after a tap on a phone"],
-    ["Reduced motion", "Movement stops. Fades and color changes stay"],
-  ]}
+<Figure
+  src="/projects/race-story/overtakes.webp"
+  alt="Las Vegas at night from above, with the race track running through the lit streets and amber trails of light along it. A caption reads 47 in the first lap."
+  caption="Each trail is one overtake from the first lap."
 />
 
-</Fold>
+The trails took a few tries. Team colors and plain white lines both looked
+wrong on a night photograph. Each trail now has a faint tail and a bright head
+in the color of a street lamp.
 
-<Fold title="Testing on phones">
-
-### Two problems that only Safari on an iPhone showed
-
-Safari hides its toolbar as you scroll, which makes the screen taller than it
-was when the page loaded. I had sized the pinned scenes and the top bar to the
-first height.
-
-<Table
-  rows={[
-    ["Symptom", "Cause"],
-    ["A white band under every pinned scene", "The scene was as tall as the screen with the toolbar showing, and did not grow when it hid"],
-    ["The top bar stayed transparent over the text below the opening film", "The bar turned solid at one screen of scrolling, measured with the toolbar hidden, which is past the end of the film"],
-  ]}
-/>
-
-Pinned scenes now use the height of the screen as it is, and the top bar
-checks where the film ends.
-
-I checked the stories and the front page at 1440 and 390 pixels wide in
-Chromium, and on an iPhone 17e and an iPhone 18 Pro Max in the iOS Simulator.
-No page scrolls sideways.
-
-</Fold>
-
-<Fold title="Pictures and films">
-
-### Close-up pictures were blurry
-
-The close-up scenes show a picture at up to three times the width of the
-screen, and Next.js serves pictures at most 3,840 pixels wide. I enlarged each
-one as two overlapping halves and load them side by side, 5,440 pixels across.
-
-### What the pictures show
-
-- Cars carry their real 2026 race number. There are no logos, sponsor
-  lettering or faces.
-- Each race has its own viewpoints: Monza from beside the track, Budapest
-  through a wire fence, Las Vegas from a balcony and Abu Dhabi from behind a
-  mechanic's shoulder.
-- Films in which the cars looked slow run up to 2.6 times faster than they
-  were made.
-- The engine sound is a recording of Formula 1 cars at Fuji in 2007, shared on
-  Freesound by Heigh-hoo. The notes at the end of each story say so.
-
-</Fold>
+[Open the Las Vegas story](https://race-story.vercel.app/2026-las-vegas)
 
 </Section>
 
 <Section
-  eyebrow="What I learned"
-  title="Choosing the event before the data"
-  lead="The timing data can show almost anything about a race. The stories became clearer when I chose the one event first and drew only what explained it."
+  eyebrow="Design iterations"
+  title="From dots to photographs of cars"
 >
 
-The Las Vegas story has two overtake counts because I could not find how
-Formula 1 counts. Giving both, with my rule next to mine, was more useful than
-picking one.
+The cars went through four versions: a dot, a drawn car in white, a drawn car
+in its team color, then a photoreal car seen from above. I generated the last
+ones with Higgsfield, cut them out and lit them like outdoor race photography.
+
+<Figure
+  src="/projects/race-story/duel.webp"
+  alt="A long straight street at night from above with two cars on it, labelled Verstappen and Russell, under the title Russell, 35 km/h faster."
+  caption="Two cars on lap 14 of the Las Vegas story."
+/>
+
+Each view from above is generated from a diagram of the recorded track, so the
+road in the picture is where it really is. That is what lets cars, gaps and
+overtakes be placed on it from the data. The buildings, trees and water around
+the road are not exact.
+
+The result pages changed too. A smooth curve from each driver’s start to their
+finish hid everything in between, so the chart now draws a straight line
+through their place at the end of every lap.
+
+<Figure
+  src="/projects/race-story/order.webp"
+  alt="A chart of every driver's place on every lap at Monza. One line is in color and climbs from 19th at the start to 1st at the finish, beside the words Antonelli started 19th and won."
+  caption="Position changes at Monza, with one driver highlighted."
+/>
+
+</Section>
+
+<Section
+  paper
+  eyebrow="Working with imperfect data"
+  title="A mirrored circuit and a race with missing positions"
+  lead="The timing data comes from Formula 1’s live timing, read with FastF1 and processed in Python."
+>
+
+<Cards
+  items={[
+    [
+      "Monza ran the wrong way",
+      "When I watched the first Monza replay, the cars were going around the circuit in the wrong direction. I asked Claude Code to check the mapping, and one axis of the position data had been flipped. The driving direction is now checked for every circuit.",
+    ],
+    [
+      "Hungary had almost no position data",
+      "From about lap 15, the Hungarian race records around 26 new positions a lap, where a normal lap has about 320. Those cars are placed from the official end of each lap and the positions that agree with it.",
+    ],
+    [
+      "Testing the rebuild",
+      "To test the Hungary fix, the same data was removed from the Monza race and the rebuilt positions were compared with the real ones. They were about 9 meters apart.",
+    ],
+  ]}
+/>
+
+A script also reads each replay file back and compares the order at the end
+with the official result.
+
+</Section>
+
+<Section
+  eyebrow="Reflections"
+  title="What I’d do differently"
+  lead="The stories got clearer once I chose the event first and showed only the data that explained it. I would start every race that way."
+>
+
+Getting code written was the easy part. Directing the work was harder. I
+rarely got what I wanted on the first try, so I had to keep checking each
+result and working out what was wrong with it.
 
 ### What is still open
 
-- Nineteen races have a result page and a replay but no story.
-- Monte Carlo's position record breaks early in the race, so nothing can be
-  placed on its map yet.
-- In the views from above, the road is exact. The buildings, trees and water
-  around it are not.
+- Nineteen races have a result page and a replay but no full story.
 - The data does not record which side of the track a car is on. In the two
   overtakes seen from above, that part is drawn.
-- Not checked yet: a physical phone, an iPad, Android and loading time on a
-  slow connection.
+- I tested in desktop Chromium and in Safari on iPhone simulators. I have not
+  tested on a physical phone, an iPad or Android.
 
-### How I used AI
+<Note>
+Race Story is a personal project and is not affiliated with Formula 1. The
+pictures and films of cars are generated, and each story says so.
+</Note>
 
-I generated the pictures and films of cars with Higgsfield. I used Claude Code
-for building the site, the data scripts and testing.
+[Explore Race Story](https://race-story.vercel.app/) or
+[view it on GitHub](https://github.com/sooyouk4/race-story).
 
 </Section>
