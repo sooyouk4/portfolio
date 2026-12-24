@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useRef } from "react";
 import { loadFilm } from "@/lib/anim/film";
 import { Machine } from "@/components/machine/Machine";
 import { ProjectCard } from "./ProjectCard";
-import { cardPlace } from "@/lib/cards";
+import { cardGrid, cardPlace } from "@/lib/cards";
 import { HeroStatic } from "./HeroStatic";
 import { Intro } from "./Intro";
 import { useIsNarrow, useReducedMotion } from "@/lib/scroll/useReducedMotion";
@@ -598,6 +600,18 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
     // no longer find it where it had left it, and navigating to a case study
     // failed with "insertBefore ... is not a child of this node".
     <div>
+    {/* The tiles are hidden until the scene has been scrolled, so the Tab key
+        would pass them by. This list is the same links, shown only while the
+        keyboard is in it. */}
+    <nav aria-label="Projects" className="skip-projects">
+      <ul>
+        {projects.map((project) => (
+          <li key={project.slug}>
+            <Link href={`/work/${project.slug}`}>{project.cardTitle ?? project.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <div ref={root} className="relative h-screen overflow-hidden">
       {/* The machine and its capsules. One scaled group, so the capsules come
           along for the approach without any extra wiring. */}
@@ -647,14 +661,8 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             tile and opens there; the tile then rises in its place and the
             capsule is gone. Nothing is left floating above the tiles. */}
         <ul
-          className={`cards absolute inset-x-0 top-1/2 max-md:top-[calc(50%+1.5rem)] max-md:grid-rows-[repeat(3,min(12.0625rem,calc((100svh-5.5rem)/3)))] mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${
-            // Five tiles are two wide ones above three (cardPlace, below).
-            // The first row is the taller one, so the StudySignal device is
-            // seen whole; both rows together still fit one screen.
-            projects.length > 4
-              ? "max-w-[76rem] md:grid-cols-3 lg:grid-cols-6 lg:grid-rows-[min(25rem,calc((100svh-7rem)*0.58))_min(18rem,calc((100svh-7rem)*0.42))]"
-              : "max-w-[76rem] md:grid-cols-4"
-          }`}
+          className={`cards absolute inset-x-0 top-1/2 max-md:top-[calc(50%+1.5rem)] max-md:grid-rows-[repeat(3,min(12.0625rem,calc((100svh-5.5rem)/3)))] mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${cardGrid(projects.length, true)} max-w-[76rem]`}
+          data-six={projects.length >= 6 ? "" : undefined}
         >
           {projects.map((project, i) => (
             <li key={project.slug} {...cardPlace(i, projects.length)}>

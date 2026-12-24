@@ -3,6 +3,8 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Compare } from "./Compare";
 import { Demo } from "./Demo";
 import { RankingToggle } from "./RankingToggle";
+import { ThreeTotals } from "./ThreeTotals";
+import { ScoreMax } from "./ScoreMax";
 import { Fold, Section } from "./Section";
 import { Note, Spec } from "./Spec";
 import { Palette, TypeScale } from "./System";
@@ -218,6 +220,8 @@ export const mdxComponents = {
   Panel,
   Shot,
   RankingToggle,
+  ThreeTotals,
+  ScoreMax,
   Section,
   Statement,
   Walkthrough,

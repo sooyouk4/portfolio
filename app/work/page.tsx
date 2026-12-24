@@ -4,7 +4,7 @@ import { getCapsuleProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Five projects: three internal tools built at SparkLabs, a class project at Berkeley and this site.",
+  description: "Six projects: three internal tools built at SparkLabs, a class project at Berkeley, a Formula 1 replay site and this site.",
 };
 
 /**

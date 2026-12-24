@@ -55,6 +55,8 @@ const Frontmatter = z.object({
   coverDark: z.string().optional(),
   /** The picture behind the full-window opening, when it is not the dark cover. */
   hero: z.string().optional(),
+  /** Which part of that picture the opening keeps when it crops (CSS object-position). */
+  heroPosition: z.string().optional(),
   /** The case study in pictures, under its brief (components/case/Glance). */
   glance: z
     .array(

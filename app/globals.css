@@ -2176,3 +2176,55 @@ html {
     min-height: 2.75rem;
   }
 }
+
+/* Six tiles: two wide ones above four. The four are too narrow for their
+   line of text, which the Work list and the hover panel both carry. */
+@media (min-width: 64rem) {
+  .cards[data-six] > li:not([data-wide]) .card-hook {
+    display: none;
+  }
+  .cards[data-six] > li:not([data-wide]) h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* The projects for the keyboard on the home page (CapsuleSequence): out of
+   sight like .sr-only until focus is inside it, then a small sheet under the
+   header. */
+.skip-projects {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-projects:focus-within {
+  position: fixed;
+  top: 4rem;
+  left: 1rem;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  --signal: #1d1d1f;
+}
+.skip-projects ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skip-projects a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  color: #1d1d1f;
+}

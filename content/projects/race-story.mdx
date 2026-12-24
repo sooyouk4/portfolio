@@ -1,0 +1,204 @@
+---
+title: "Race Story"
+org: "Independent"
+year: "2026"
+role: "Design, data and build"
+order: 5
+outcome: "All 23 races of 2026, 25 drivers"
+also: "/projects/race-story/order.webp"
+tint: "sage"
+layout: "bleed"
+summary: "Every 2026 Formula 1 race, replayed from its timing data. Pick any driver and follow them to the finish."
+hook: "The first version made sense only to people who already watched Formula 1"
+tagline: "A Formula 1 season you can replay"
+taglineAccent: "one driver at a time"
+brief:
+  resultLabel: "Current state"
+  problem: "I wrote the first race story for people who already follow Formula 1. When I read it back, I could not tell what it was saying without knowing the terms."
+  did: "I rewrote it in plain words, then turned one story into a site: a page for every race, a replay that follows any driver and four races told in full. I wrote the Python scripts that turn timing data into what the pages draw."
+  result: "The site covers all 23 races and 25 drivers of 2026. Four races are told in full. Every other race has a result page and a replay."
+cover: "/projects/race-story/finish.webp"
+hero: "/projects/race-story/hero.webp"
+heroPosition: "70% 100%"
+coverAlt: "The finish of the Monza race from above: eight cars on a road in their team colours, spaced by the seconds between them, with the first at a checkered line."
+card: "/projects/race-story/card.webp"
+cardAlt: "Three race cars seen from above on a dark road, each with a name tag and its gap in seconds, in front of a checkered finish line."
+cardPosition: "100% 0%"
+repo: "https://github.com/sooyouk4/race-story"
+stack:
+  - "Next.js 16 (App Router)"
+  - "React 19"
+  - "TypeScript"
+  - "Python"
+  - "FastF1"
+---
+
+<Section
+  eyebrow="The core decision"
+  title="Each race is told by what it is remembered for"
+  lead="My first Las Vegas story asked whether the leader could stay in front. It left out the reason people talked about that race."
+>
+
+Formula 1 reported 352 overtakes in Las Vegas, more than in any race before
+it. I rebuilt the story around that number. Every pass that the timing data
+shows is drawn as a streak of light where it happened on the circuit.
+
+<Figure
+  src="/projects/race-story/overtakes.webp"
+  alt="Las Vegas at night from above, with the race track running through the lit streets and streaks of light along it. A caption reads 38 in the first lap."
+  caption="The Las Vegas story. Each streak is one overtake from the first lap."
+/>
+
+My own count is lower. The map shows 283, because I only count a pass when two
+cars swap places, stay swapped for two seconds and can be placed on the track.
+I leave out places gained while a car was in the pits or behind the safety
+car. The story gives both numbers and says how each was counted.
+
+Now I choose the event before I write a race. The opening, the two drivers and
+the question the reader answers all come from it.
+
+<Figure
+  src="/projects/race-story/duel.webp"
+  alt="A long straight street at night from above with two cars on it, labelled Verstappen and Russell, under the title Russell, 35 km/h faster."
+  caption="Lap 14 of the same story. The cars move only while the reader scrolls."
+/>
+
+</Section>
+
+<Section
+  eyebrow="The problem"
+  title="It only made sense if you already watched the sport"
+  lead="The first version used terms like virtual safety car and hard and medium tyres without explaining them."
+>
+
+I rewrote the copy for someone who has never watched a race. Each sentence
+says what happened and why. A term is explained where it first appears, and a
+chart shows the cars themselves, with up meaning ahead.
+
+The stories were also long. Monza had 42 screens and showed some events twice.
+I cut it to about 23, with one large number on each screen, and used the same
+structure for the other three.
+
+<Spec
+  rows={[
+    ["Stories", "Four races told in full by scrolling: Monza, Budapest, Las Vegas and Abu Dhabi"],
+    ["Races", "A result page for each of the 23 races, with the finish drawn from above and every driver's place on every lap"],
+    ["Drivers", "A page for each of the 25 drivers with their whole season"],
+    ["Replay", "The whole race on the circuit. Pick a driver, guess where they finish and follow them"],
+  ]}
+/>
+
+<Figure
+  src="/projects/race-story/stories.webp"
+  alt="Four cars from above, each parked in a painted box on a starting grid, under the heading 4 races, told lap by lap. Their titles are 352 overtakes, One pass to win, From first to out and Nineteenth to first."
+  caption="The four stories, parked on a starting grid. Each car opens its race."
+/>
+
+<Note>
+Race Story is a personal project. It is not affiliated with Formula 1. The
+pictures and films of cars are generated, and each story says so. The film on
+the front page is my own recording from the Las Vegas race.
+</Note>
+
+</Section>
+
+<Section
+  paper
+  eyebrow="The data"
+  title="Turning timing data into something to watch"
+  lead="Positions, gaps and speeds come from Formula 1 timing data, which I read with FastF1 and process in Python."
+>
+
+<Cards
+  items={[
+    [
+      "The first circuit map was mirrored",
+      "I had drawn the position data with one axis flipped, so Monza ran the wrong way. I fixed the mapping and now check the driving direction for every circuit.",
+    ],
+    [
+      "One race had almost no position data",
+      "From about lap 15, the Hungarian race records around 26 new positions a lap, where a normal lap has about 320. I place those cars from the official end of each lap and the positions that agree with it.",
+    ],
+    [
+      "Every replay is checked against the result",
+      "A script reads each replay file back the way the page does and compares the order at the end with the official result.",
+    ],
+  ]}
+/>
+
+To test the fix for Hungary, I removed data from the Monza race in the same
+way and compared the rebuilt positions with the real ones. They were about 9
+meters apart.
+
+<Figure
+  src="/projects/race-story/replay.webp"
+  alt="The Monza circuit from above with one driver's name tag on the track, a large Lap 1 of 53, a list of key moments on the right and a bar of controls along the bottom in the team's pink."
+  caption="The replay following one driver. The list on the right is picked from the data for that driver."
+/>
+
+</Section>
+
+<Section
+  eyebrow="Result pages"
+  title="Charts that show what was recorded"
+  lead="I tried a smooth curve from each driver's start to their finish. It hid everything that happened in between."
+>
+
+The chart now has a straight line through each driver's place at the end of
+every lap. One driver is in their team's color, and the title and text beside
+the chart are written from that driver's places.
+
+<Figure
+  src="/projects/race-story/order.webp"
+  alt="A chart of every driver's place on every lap at Monza. One line is in color and climbs from 19th at the start to 1st at the finish, beside the words Antonelli started 19th and won."
+  caption="Monza. The text on the left is generated from the highlighted driver's place on each lap."
+/>
+
+Above it, the first eight cars are drawn at the finish line and spaced by the
+seconds between them. The spacing changes from race to race, so the seconds
+are always written next to each car.
+
+<Figure
+  src="/projects/race-story/season.webp"
+  alt="One driver's season on a blue page: a column for each of the 23 races, with a car at the place he finished and a line back to where he started."
+  caption="A driver's season. Each car is at the finishing place and the line runs back to the starting place."
+/>
+
+</Section>
+
+<Section
+  eyebrow="What changed"
+  title="Dots, drawings, then photographs of cars"
+>
+
+I first marked each car with a dot, then with a drawn car in white, then with
+a drawn car in its team's color. Next to photographs, the drawings looked like
+toys. I replaced them with photoreal cars seen from above, generated with
+Higgsfield and cut out, and lit them like outdoor race photography.
+
+The first front page opened on a chart of the season. It explained the site
+before showing anything. I moved the charts lower and opened on film, followed
+by the three ways into the site.
+
+<Figure
+  src="/projects/race-story/races.webp"
+  alt="A grid of white cards under the heading All 23 races. Each card has a circuit drawn as a line, the round and date, and the first three finishers with their times."
+  caption="Every race has a card with its circuit and its first three finishers."
+/>
+
+I also changed the look once. The first design was calm and mostly black, and
+it did not feel like a race. The current one uses wide headings and gives each
+page one loud element: the film, a photograph, a team's color or the circuit.
+
+<Figure
+  src="/projects/race-story/guess.webp"
+  alt="A pink page with the name Gasly in very large letters behind a pink and blue car seen from above, and a row of 22 numbered boxes to pick a finishing place."
+  caption="Before a replay starts, the reader can guess where the driver finishes."
+/>
+
+### What I’d do next
+
+Nineteen races still have only a result page and a replay. I’d write their
+stories the same way, starting from what each race is remembered for.
+
+</Section>

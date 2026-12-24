@@ -89,6 +89,7 @@ export default async function CaseStudy({ params }: Props) {
               sizes="100vw"
               preload
               className={`object-cover ${project.hero ? "object-[center_38%]" : project.coverDark ? "object-left-top" : "object-center"}`}
+              style={project.heroPosition ? { objectPosition: project.heroPosition } : undefined}
             />
           </BleedHero>
           <BleedOpen facts={facts} summary={project.summary} brief={project.brief} results={project.results} />
