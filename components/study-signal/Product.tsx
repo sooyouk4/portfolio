@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CompanionApp } from "./CompanionApp";
 import { ASSETS } from "./content";
 import { Modes } from "./Modes";
 import { ProductFilm } from "./ProductFilm";
@@ -127,6 +128,7 @@ export function Product() {
       </Section>
 
       <Refocus />
+      <CompanionApp />
     </>
   );
 }
