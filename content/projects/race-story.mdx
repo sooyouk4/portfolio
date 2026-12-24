@@ -8,14 +8,14 @@ outcome: "All 23 races of 2026, 25 drivers"
 also: "/projects/race-story/order.webp"
 tint: "sage"
 layout: "bleed"
-summary: "Every 2026 Formula 1 race, replayed from its timing data. Pick any driver and follow them to the finish."
-hook: "I went to the Las Vegas Grand Prix, then rebuilt the season from its timing data"
+summary: "All 23 races of 2026, replayed from timing data. Pick any driver and follow them to the finish."
+hook: "Exploring Formula 1 through interactive race data"
 tagline: "A Formula 1 season you can replay"
 taglineAccent: "one driver at a time"
 brief:
   resultLabel: "Current state"
-  problem: "I follow Formula 1 and went to the Las Vegas Grand Prix this year. I wanted to use race data to recreate the moments that make a race exciting, for people who do not watch the sport."
-  did: "I designed the site, chose what each race story is about and directed the visuals. Claude Code wrote all of the code. It was my first project built that way."
+  problem: "I wanted to use race data to recreate the moments that make a race exciting, for people who do not watch the sport."
+  did: "I designed the site, chose what each race story is about and directed the visuals. Claude Code wrote all of the code."
   result: "The site is live with all 23 races and 25 drivers of 2026. Four races are told in full, and every race has a result page and a replay that follows any driver."
 cover: "/projects/race-story/finish.webp"
 hero: "/projects/race-story/hero.webp"
@@ -25,6 +25,8 @@ card: "/projects/race-story/card.webp"
 cardAlt: "Three race cars seen from above on a dark road, each with a name tag and its gap in seconds, in front of a checkered finish line."
 cardPosition: "100% 0%"
 live: "https://race-story.vercel.app/"
+liveLabel: "Explore Race Story"
+liveNote: "Explore the 2026 Formula 1 season."
 repo: "https://github.com/sooyouk4/race-story"
 stack:
   - "Next.js 16 (App Router)"
@@ -41,13 +43,10 @@ stack:
   lead="I follow Formula 1, and this year I went to the Las Vegas Grand Prix. The film on the front page of the site is one I recorded there."
 >
 
-Timing data records where every car was through a whole race. I wanted to see
-whether I could use it to recreate what makes a race exciting, in a way that
-works for someone who has never watched one.
-
-The site has three parts. Four races are told in full as you scroll. Every one
-of the 23 races has a result page. And any race can be replayed on its circuit
-while you follow one driver.
+Timing data records where every car was through a whole race. The site uses
+it in three ways. Four races are told in full as you scroll, every race has a
+result page, and any race can be replayed on its circuit while you follow one
+driver.
 
 [Explore Race Story](https://race-story.vercel.app/)
 
@@ -60,13 +59,13 @@ while you follow one driver.
 </Section>
 
 <Section
-  eyebrow="Building with Claude Code"
-  title="My first project where Claude Code wrote all of the code"
-  lead="At SparkLabs I wrote the code myself. Here I wanted to see how far I could take a project from an idea to a working website by directing an AI instead."
+  eyebrow="Process"
+  title="Building with Claude Code"
+  lead="Race Story was my first project where I used Claude Code to generate the entire codebase."
 >
 
-I decided what each race story is about, how each screen looks and behaves,
-and whether a result was good enough to keep. Claude Code wrote the Next.js
+I focused on product decisions, visual direction, interaction design and
+reviewing each result. Claude Code wrote the Next.js
 site and the Python scripts that process the timing data. I generated the
 pictures and films of cars with Higgsfield.
 
@@ -74,7 +73,7 @@ These are the results I sent back.
 
 <Table
   rows={[
-    ["What I got", "What I asked for instead"],
+    ["Initial output", "My revision"],
     ["A Las Vegas story about whether the leader could stay in front", "A story about the 352 overtakes, which is what that race is remembered for"],
     ["Copy full of terms like virtual safety car", "Plain words that work for someone who has never watched a race"],
     ["Cars drawn as dots, then as white and colored drawings", "Photoreal cars seen from above. The drawings looked like toys next to photographs"],
@@ -204,7 +203,7 @@ through their place at the end of every lap.
 <Cards
   items={[
     [
-      "Monza ran the wrong way",
+      "Fixing a mirrored circuit",
       "When I watched the first Monza replay, the cars were going around the circuit in the wrong direction. I asked Claude Code to check the mapping, and one axis of the position data had been flipped. The driving direction is now checked for every circuit.",
     ],
     [
@@ -226,14 +225,16 @@ with the official result.
 <Section
   eyebrow="Reflections"
   title="What I’d do differently"
-  lead="The stories got clearer once I chose the event first and showed only the data that explained it. I would start every race that way."
+  lead="I would start every race by choosing the event its story is about, then show only the data that explains it."
 >
 
-Getting code written was the easy part. Directing the work was harder. I
-rarely got what I wanted on the first try, so I had to keep checking each
-result and working out what was wrong with it.
+Writing the code took less of my time than checking it. I rarely got what I
+wanted on the first try, so I kept reviewing each result and working out what
+was wrong with it. The first Las Vegas story was about whether the leader
+could stay in front. After I rebuilt it around the 352 overtakes, it was much
+easier to decide which data and interactions belonged in the story.
 
-### What is still open
+### Limitations
 
 - Nineteen races have a result page and a replay but no full story.
 - The data does not record which side of the track a car is on. In the two

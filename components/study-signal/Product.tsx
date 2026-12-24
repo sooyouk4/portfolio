@@ -39,7 +39,7 @@ const FORM = [
   {
     src: `${ASSETS}/tent-side.webp`,
     alt: "The device from above: the light key glows green on the top edge, and the screens on the front and the back both read 17:30.",
-    title: "The same time on both sides",
+    title: "Dual-sided display",
     body: "The front and back screens show one countdown.",
   },
   {

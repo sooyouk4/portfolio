@@ -8,8 +8,8 @@ outcome: "Billing from 8 vendors across 7 departments"
 also: "/projects/ai-usage-portal/v2-sources.webp"
 tint: "plum"
 layout: "bleed"
-summary: "Staff can track software costs, manage API keys and check monthly reports against billing records."
-hook: "A monthly report overstated spend by 56% and still looked plausible"
+summary: "One monthly report overstated spend by 56% and still looked plausible. The portal labels where each total comes from."
+hook: "Tracking AI and software spending across seven departments"
 tagline: "A spending portal that shows"
 taglineAccent: "when a total is incomplete"
 brief:
@@ -32,7 +32,7 @@ stack:
 ---
 
 <Section
-  eyebrow="The core problem"
+  eyebrow="Reporting error"
   title="A monthly total was 56% too high"
   lead="One monthly report showed a higher total than the team expected."
 >
@@ -47,8 +47,11 @@ is missing charges.
 
 ### The portal counted cents as dollars
 
-I traced one provider’s total back to the individual charges. The portal had
-treated cents as dollars, making the amount 100 times too high. I kept that
+A separate total, for Anthropic API usage, was also too high. I first
+suspected pagination and changed how the portal read each page of results.
+The gap got wider, so I reverted the change and compared individual charges
+with the provider’s console. The API returned costs in cents and the portal
+read them as dollars, which made the amount 100 times too high. I kept that
 path from a total to each charge in the interface.
 
 <Demo
@@ -60,9 +63,9 @@ path from a total to each charge in the interface.
 </Section>
 
 <Section
-  eyebrow="The problem"
-  title="Checking a monthly report meant opening several billing systems"
-  lead="Staff had to check provider dashboards, a spreadsheet of company card subscriptions, and approval messages in chat and email."
+  eyebrow="Context"
+  title="How the team reviewed spending"
+  lead="Billing came from eight vendors across seven departments. To check a monthly report, staff opened provider dashboards, a spreadsheet of company card subscriptions, and approval messages in chat and email."
 >
 
 The portal puts the answers to four questions in one place:
@@ -129,7 +132,8 @@ where its figure comes from and how it relates to the other.
   caption="The dashboard compares provider charges with the payments recorded in the portal."
 />
 
-The division card has a matching line: “Top 5 of 6 divisions · $1,301.43 in
+The screenshot was taken on a later day of the demo month, so its amounts
+are higher than the ones in the table. The division card has a matching line: “Top 5 of 6 divisions · $1,301.43 in
 API spend across all of them”.
 
 - A tooltip claimed the OpenRouter figures covered "the last 30 days". The code
@@ -178,80 +182,22 @@ I chose the lighter version because it made the spending totals easier to
 compare with the billing records. Amounts are in darker text and supporting
 details are in gray.
 
+The forecast used to be more prominent than the actual spend. I made the
+amount already spent more prominent and used a dashed line for the forecast.
+
 <Compare
   before="/projects/ai-usage-portal/v2-dashboard-prior.webp"
   after="/projects/ai-usage-portal/v2-dashboard.webp"
   alt="The dashboard before and after the redesign: the earlier version with a blue chart line and blue figures, and the lighter version with dark lines and figures."
 />
 
-<Fold title="Implementation and contrast">
-
-### How I implemented the design
-
-<Table
-  rows={[
-    ["Decision", "How I implemented it"],
-    ["One weight", "Headings, figures and labels all use weight 400. font-medium appears in 255 places, so I mapped --font-weight-medium to 400 in the Tailwind scale. I can revert it in one place"],
-    ["Two text colors", "PageHeader shows the main point of a subtitle in darker text and the qualifier in gray. Short subtitles use one color. I did not change the wording"],
-    ["No panel shadows", "I removed shadows from panels and used a 1px border. The seven floating elements, such as dialogs, tooltips and the command palette, still have a shadow"],
-    ["Blue for actions only", "Single-series charts use dark lines and bars. I reserved blue for primary actions, selected items and links"],
-    ["Two radii", "6px for every control and 12px for every panel, mapped onto the rounded-lg and rounded-2xl classes the app already used"],
-  ]}
-/>
-
-The forecast used to be more prominent than the actual spend. I made the
-$925.44 already spent more prominent and used a dashed line for the $2,868.85
-forecast.
-
-### Contrast
-
-I checked the lightest text color on both the white page and the gray panels
-before choosing one.
-
-<Table
-  rows={[
-    ["Text color", "On #ffffff", "On #f4f2f0"],
-    ["#5f5e5c", "6.48", "5.80"],
-    ["#6d6c6b, used", "5.24", "4.69"],
-    ["#767571", "4.61", "4.13, fails"],
-  ]}
-/>
-
-I chose #6d6c6b, Ramp’s own muted gray, because it cleared 4.5:1 on both
-backgrounds. The next lighter gray did not.
-
-</Fold>
-
 </Section>
 
 <Section
   paper
   eyebrow="Appendix"
-  title="Engineering details"
+  title="Testing"
 >
-
-<Fold title="Motion and transitions">
-
-### Dialog, tooltip and hover behavior
-
-I adjusted how dialogs, tooltips and table rows respond to interaction.
-
-<Table
-  rows={[
-    ["Before", "After", "Why"],
-    ["Dialog closed with return null", "u-dialog-out, unmounted after 150ms", "The dialog faded in but disappeared in a single frame"],
-    ["Tooltip used @keyframes", "transition with @starting-style", "Moving across a row of chart markers restarted the animation at every point. A transition continues from the current position"],
-    ["Tooltip scaled from its center", "transform-origin: var(--tip-origin)", "The tooltip now scales from the side where it opens, next to its marker"],
-    [".u-row:hover ungated", "@media (hover: hover) and (pointer: fine)", "On a touchscreen, a tap left the hover style on the row, so it looked selected"],
-  ]}
-/>
-
-Dialogs open in 200ms and close in 150ms.
-
-I kept the command palette instant so people can start typing as soon as they
-press ⌘K.
-
-</Fold>
 
 <Fold title="Testing and edge cases">
 
@@ -274,6 +220,10 @@ narrowed it from 248px to 224px, one nav item wrapped onto two lines, and the
 scroll area could not shrink because a `flex-1 overflow-y-auto` child had no
 `min-h-0`.
 
+I ran the checks in headless Chrome on 10 pages, in light and dark mode at
+1440px and 390px. None had horizontal overflow or console errors, and layout
+shift on Slow 4G stayed under 0.002.
+
 <Demo
   src="/projects/ai-usage-portal/clip-divisions.mp4"
   poster="/projects/ai-usage-portal/clip-divisions-poster.webp"
@@ -282,52 +232,23 @@ scroll area could not shrink because a `flex-1 overflow-y-auto` child had no
 
 </Fold>
 
-<Fold title="Light and dark mode checks">
-
-### Testing 10 pages in light and dark mode
-
-I ran the checks in headless Chrome over the DevTools Protocol, with no added dependencies.
-
-<Table
-  rows={[
-    ["Check", "Result"],
-    ["Light and dark at 1440px", "10 pages, 0 overflow, 0 console errors"],
-    ["Light and dark at 390px", "10 pages, 0 overflow, 0 console errors"],
-    ["CLS at 1440px, Slow 4G, cache disabled", "0.00101"],
-    ["CLS at 390px, Slow 4G, cache disabled", "0.00147"],
-    ["TypeScript, ESLint, build", "0 errors, clean, passes"],
-  ]}
-/>
-
-I also check the code for hard-coded colors, font weights other than 400,
-`transition: all`, and transitions longer than 300ms outside dialogs. None
-appear.
-
-I removed two unused font files totaling 140KB.
-
-</Fold>
-
 </Section>
 
 <Section
-  eyebrow="What I learned"
-  title="Numbers from different sources need labels"
+  eyebrow="Reflection"
+  title="Limitations and next steps"
   lead="The monthly report included older payments. On the dashboard, the totals differed because they covered different records."
 >
 
 These were two different problems. I wanted staff to be able to check both the
 date range and the source of a total.
 
-### What I would do next
-
-- I’d rewrite the subtitles where the automatic color split makes the main
-  point hard to find.
+- When two totals differ, staff can see the source of each and the gap
+  between them. They still have to resolve it outside the dashboard.
 - Every division row shows dollars, won and an estimated conversion. I’d label
   the conversion more clearly so staff can tell it apart from the original
   charge.
 - I’d let staff review the missing charges directly from the dashboard.
-
-### How I used AI
 
 I used Claude Code while preparing the public demo, for code review,
 refactoring, translation, sample data and testing.

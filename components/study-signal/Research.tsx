@@ -170,10 +170,12 @@ export function Research() {
               )}
 
               <div className="mt-auto pt-6">
-                <p className="text-[0.9375rem] leading-[1.45] text-mist-dim">
-                  {story.note ?? story.moral}
-                </p>
-                <p className="meta mt-4">
+                {(story.note ?? story.moral) && (
+                  <p className="mb-4 text-[0.9375rem] leading-[1.45] text-mist-dim">
+                    {story.note ?? story.moral}
+                  </p>
+                )}
+                <p className="meta">
                   {story.title}. Interview by {story.by}.
                 </p>
               </div>
@@ -353,7 +355,7 @@ export function Research() {
             data-accent="over"
             className="mt-8 grid grid-cols-12 gap-1.5 md:gap-2.5"
             role="img"
-            aria-label="Twelve blocks of five minutes. Eight are study time, four are talking."
+            aria-label="Twelve blocks of five minutes. Four are talking, eight are the rest of the hour."
           >
             {Array.from({ length: 12 }, (_, i) => (
               <span
@@ -366,7 +368,7 @@ export function Research() {
             ))}
           </div>
           <div data-accent="over" className="mt-3 flex justify-between text-[0.9375rem]">
-            <span className="text-mist-dim">40 min study time</span>
+            <span className="text-mist-dim">40 min, the rest of the hour</span>
             <span className="ss-accent">20 min talking</span>
           </div>
           <p className="meta mt-3">

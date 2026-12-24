@@ -53,7 +53,8 @@ export type Interview = {
   who: string;
   quote: string;
   moral: string;
-  /** Shown in place of the moral where the moral goes past what the quote says. */
+  /** Shown in place of the moral where the moral goes past what the quote says.
+      Empty where the quote needs no line under it. */
   note?: string;
   sketch?: { src: string; width: number; height: number; alt: string };
 };
@@ -88,7 +89,7 @@ export const INTERVIEWS: Interview[] = [
     quote:
       "When I’m with other people who are also doing their work, it makes it a lot easier.",
     moral: "Focus depends on managing energy and knowing when to take a break.",
-    note: "Allison found it easier to work when the people around her were studying too.",
+    note: "",
     sketch: {
       src: `${ASSETS}/sketch-allison.webp`,
       width: 840,
@@ -132,7 +133,7 @@ export const INTERVIEWS: Interview[] = [
       "Seeing other people studying helps so I feel like I can focus and mirror them.",
     moral:
       "A space that feels comfortable does not always support focus. The right environment offers motivation while keeping temptations out of reach.",
-    note: "Carly said seeing others study helped her settle into her own work.",
+    note: "",
   },
   {
     title: "Leaving Home to Focus, Only to Get Pulled Back by a Phone",

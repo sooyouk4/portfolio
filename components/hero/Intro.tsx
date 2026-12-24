@@ -29,7 +29,7 @@ export function Intro({ center = false }: { center?: boolean }) {
         data-intro-part
         className="mt-7 text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-[1.42] text-mist-dim"
       >
-        I design and build interfaces in code. I study Art Practice at UC
+        I design and build interfaces. I study Art Practice at UC
         Berkeley, and in summer 2026 I built three internal tools as a software
         engineering intern at SparkLabs.
       </p>

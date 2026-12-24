@@ -26,6 +26,11 @@ export function generateMetadata(): Metadata {
   return project ? { title: project.title, description: project.summary } : {};
 }
 
+const OWNERSHIP: [string, string[]][] = [
+  ["Team project, five people", ["User interviews", "Field observation", "Research synthesis", "Paper prototype", "Prototype testing"]],
+  ["Independent, after the course", ["Device design", "3D modeling in Fusion", "Materials, renders and animation in Blender", "SwiftUI app prototype"]],
+];
+
 export default function StudySignal() {
   const projects = getProjects();
   const index = projects.findIndex((p) => p.slug === SLUG);
@@ -59,6 +64,20 @@ export default function StudySignal() {
         />
       </BleedHero>
       <BleedOpen facts={facts} summary={project.summary} brief={project.brief} />
+
+      {/* Who did what, once, so the sections below do not have to repeat it. */}
+      <div className="mx-auto mt-16 grid max-w-[64rem] gap-x-10 gap-y-10 px-6 md:mt-24 md:grid-cols-2">
+        {OWNERSHIP.map(([label, items]) => (
+          <div key={label} className="border-t border-rule pt-5">
+            <h2 className="meta">{label}</h2>
+            <ul className="mt-3 space-y-1 text-[1.0625rem] leading-[1.45] text-mist">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
       {/* The device and what can be tried come first; how the team got
           there follows. */}

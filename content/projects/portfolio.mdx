@@ -9,7 +9,7 @@ also: "/projects/portfolio/case-2.webp"
 tint: "ash"
 layout: "bleed"
 summary: "Scroll or drag the handle to turn the capsule machine. Each capsule opens a project."
-hook: "I wanted visitors to try an interaction I built as soon as they landed on my site"
+hook: "An interactive portfolio built around a capsule machine"
 tagline: "A portfolio you can browse"
 taglineAccent: "by turning a handle"
 brief:
@@ -32,9 +32,13 @@ stack:
 
 <Section
   eyebrow="The idea"
-  title="The capsule machine"
-  lead="I wanted the home page to feel playful and the case studies to be easy to read."
+  title="Why a capsule machine"
+  lead="I wanted visitors to interact with something I designed as soon as they entered my portfolio."
 >
+
+Turning a handle and opening a capsule felt like a playful way to discover
+each project. I also wanted visitors to be able to skip the interaction, so
+every project opens directly from the Work page.
 
 The first turn of the handle opens my introduction. The second drops a capsule
 for each project. Select a card to open the case study, then use the capsule at
@@ -43,7 +47,6 @@ the bottom of the page to move to the next project.
 <Spec
   rows={[
     ["Home", "Scroll down to advance the animation or up to rewind it"],
-    ["Handle", "I mapped the angle of the handle to the scroll position, so dragging and scrolling control the same animation"],
     ["Case studies", "One MDX file per project. Its frontmatter creates the capsule, the card, the Work listing and the page"],
     ["Reduced motion", "With reduced motion enabled, visitors see a still image and a grid of project links"],
   ]}
@@ -58,22 +61,22 @@ dragging.
 </Section>
 
 <Section
-  eyebrow="Three decisions"
-  title="How scrolling, dragging and keyboard navigation work"
+  eyebrow="Interaction design"
+  title="Scrolling, dragging and keyboard navigation"
 >
 
 <Cards
   items={[
     [
-      "The timing lives in one file",
-      "I store each animation’s start and end points as values between 0 and 1. I can adjust the timing in one file without editing the component.",
+      "Synchronizing scroll and drag",
+      "Scrolling and dragging the handle control one animation timeline. I mapped the angle of the handle to the scroll position, and I store each step’s start and end as values between 0 and 1.",
     ],
     [
-      "The cards are standard links",
+      "Keyboard navigation",
       "Each card is a standard link, so visitors can press Tab to reach it and Enter to open it, even before JavaScript loads.",
     ],
     [
-      "The opening video lines up with the still machine",
+      "Aligning the opening video with the still image",
       "The machine jumped when the opening video switched to a still image. The sphere in the video was 1.2% wider and 0.7% shorter. I adjusted its width and height separately to line up the two frames.",
     ],
   ]}
@@ -88,7 +91,7 @@ dragging.
 </Section>
 
 <Section
-  eyebrow="The system"
+  eyebrow="Visual identity"
   title="Typography and project colors"
   lead="I kept the surrounding text and colors simple so the machine would draw attention first."
 >
@@ -98,17 +101,16 @@ have tighter letter spacing, and nothing is set in italics or all capitals.
 
 <TypeScale />
 
-I used black behind the machine and white behind the case study text. Buttons
-and links are the capsules’ ivory on black and near-black on white. Each
-project has a muted capsule color and a darker version for text on white, with
-a minimum contrast ratio of 4.5:1.
+The machine sits on black and the case study text on white. Each project has
+a muted capsule color and a darker version for text on white, with a minimum
+contrast ratio of 4.5:1.
 
 <Palette />
 
 </Section>
 
 <Section
-  eyebrow="What changed"
+  eyebrow="Iterations"
   title="The first version had the capsule everywhere"
 >
 
@@ -155,7 +157,7 @@ decision it illustrates.
 You can drag the handle with a mouse or pen. On touchscreens, swipe to scroll
 through the animation.
 
-### What I’d test next
+### Limitations
 
 I tested the site in desktop Chromium and in Safari on an iPhone simulator. I
 still need to check desktop Safari and physical phones.

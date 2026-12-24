@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s — Sooyoung Kim",
   },
   description:
-    "Design engineer. I design and build interfaces in code. Selected work in internal tools and product interfaces.",
+    "Design engineer. I design and build interfaces. Selected work in internal tools and product interfaces.",
   // Share images need a full address. Set NEXT_PUBLIC_SITE_URL to the real
   // domain when there is one; on Vercel the deployment's own address is used.
   metadataBase: new URL(

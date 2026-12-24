@@ -9,16 +9,16 @@ outcome: "230+ portfolio companies, 300+ program teams"
 also: "/projects/mentor-matching-console/v3-why.webp"
 tint: "iris"
 layout: "bleed"
-summary: "Staff can match startups with mentors, schedule meetings and track follow-ups."
-hook: "Two companies could score highly just because they both mentioned AI"
+summary: "Two companies could rank as a match because both mentioned AI. I changed the ranking to compare industries."
+hook: "Matching startups with relevant industry mentors"
 cover: "/projects/mentor-matching-console/v3-home.webp"
 card: "/projects/mentor-matching-console/card.webp"
 cardAlt: "Ranked mentor matches for Kestrel Studio: each card has a score, the criteria it fits on, the industry relation and one sentence of reasoning."
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
 brief:
   problem: "The first version ranked some mentors highly because they used the same words as the applicant, even when they worked in different industries."
-  did: "At SparkLabs, staff used the console to review mentor matches and schedule meetings across 230+ portfolio companies and 300+ program teams. I changed how it compares industries and moved the explanation to the top of each result. For the public demo, I rewrote the ranking rules in TypeScript so they could run in the browser."
-  result: "In this demo, Lumen Atelier stays visible in 10th place whenever Industry is on, so you can inspect the mismatch. Turn Industry off and it can rank as high as third."
+  did: "At SparkLabs, staff used the console to review mentor matches and schedule meetings across 230+ portfolio companies and 300+ program teams. The matching combined heuristic scoring with language-model reranking. I fixed a ranking that rewarded shared keywords and a cache that gave different users different results."
+  result: "The public demo is a simplified version with fixed rules and fictional companies. In it, turning Industry off with the other four criteria on raises the cross-industry companies in the top ten from two to five."
 tagline: "How industry fit changes"
 taglineAccent: "mentor rankings"
 coverDark: "/projects/mentor-matching-console/v3-home-dark.webp"
@@ -33,57 +33,74 @@ stack:
 ---
 
 <Section
-  eyebrow="The core problem"
-  title="Keyword overlap ranked the wrong mentors first"
-  lead="The first version scored candidates mostly on the words their descriptions shared with the applicant’s. Top results were often in an unrelated market."
+  eyebrow="The internal tool"
+  paper
+  title="What I built at SparkLabs"
+  lead="Staff used the console to match incoming founders with mentors from 230+ portfolio companies and to schedule their meetings. Before it, matching ran on spreadsheets and manual review."
 >
 
-Kestrel Studio makes marketing videos for consumer brands. Lumen Atelier
-automates jewelry design. Both descriptions mention AI, automation and design,
-so keyword matching treats them as a much closer match than they are.
+### Matching
 
-I kept this pair in the demo. Turn the Industry criterion off to see how the
-ranking changes.
+A heuristic scorer compared each pair across an industry taxonomy with four
+axes: sector, customer type, problem and growth stage. A language model then
+reranked the shortlist. I added a comparison feature for GPT-4o, Gemini and
+DeepSeek so I could test the same match on each.
+
+### A cache that gave different users different results
+
+After a model upgrade, different users were seeing inconsistent mentor
+recommendations because the shared Supabase cache still contained results
+from the previous model. I added cache versioning so that recommendations
+from different model versions would no longer be mixed.
+
+### Scheduling
+
+A meeting time goes through a proposal, a counter-proposal and a
+confirmation. When it is confirmed, the console creates the Google Calendar
+event and its Google Meet link.
+
+I also matched company records between the internal system and an external
+database. Exact matches were accepted first. A language model proposed the
+rest, and low-confidence pairs went to a person for review.
+
+### What the public demo replaces
+
+<Table
+  rows={[
+    ["Original", "Public demo"],
+    ["Google login and a company-domain check", "A demo user, no login"],
+    ["Hosted database and file storage", "localStorage, with cohort backups and a Reset Demo button"],
+    ["Language-model rerank", "Fixed rules in engine.ts"],
+    ["Hosted embeddings", "Hashed local vectors"],
+    ["Email delivery", "A local outbox"],
+    ["Video meeting links", "Fictional example.test links"],
+    ["Real companies and people", "1,900 lines of sample data under the fictional company Northwind Labs"],
+  ]}
+/>
+
+</Section>
+
+<Section
+  eyebrow="Ranking"
+  title="Keyword overlap ranked the wrong mentors first"
+  lead="While testing models for the internal tool, I found that candidates from other industries were scoring too high. They shared surface keywords with the applicant, such as “AI automation”."
+>
+
+The public demo reproduces the problem with fictional companies. Kestrel Studio makes marketing videos for consumer brands. Lumen
+Atelier automates jewelry design. Both descriptions mention AI, automation and
+design, so keyword matching treats them as a much closer match than they are.
+
+I kept this pair in the demo. With the other four criteria on, turning
+Industry off raises the number of cross-industry companies in the top ten from
+two to five, and Lumen Atelier moves from 10th to 8th.
 
 <RankingToggle />
 
 </Section>
 
 <Section
-  eyebrow="The problem"
-  title="Tracking mentor introductions in a spreadsheet"
-  lead="Mentor matching ran on spreadsheets and manual review."
->
-
-As the program grew, staff spent more time looking for mentors. The
-spreadsheet did not consistently show why someone had suggested a match or who
-was following up.
-
-I built one place for staff to compare mentors, schedule meetings and follow
-up.
-
-<Spec
-  rows={[
-    ["Team list", "Divisions, projects and teams. Spreadsheet import with a downloadable template, keyword and help-topic search, and a profile per team"],
-    ["Matching", "Staff choose the criteria, exclude conflicts, and filter by investment status and mentor capacity. Each result has a score per criterion and a written reason. Results export to CSV"],
-    ["Requests and meetings", "Staff can track a request from the first introduction through scheduling, and see when a meeting stalls, gets canceled or is missed. Each status has a short explanation on screen"],
-    ["Mail", "18 email templates, editable by admins and written to a local outbox instead of sent"],
-    ["Directory", "Mentor and portfolio-company records, editable, with investment status"],
-    ["Admin", "Activity log, cohort backups and restore, mail templates, demo reset"],
-  ]}
-/>
-
-<Note>
-Everything shown is the public demo. It uses a fictional company, Northwind
-Labs, and sample records. Scoring runs in the browser, and there is no login.
-</Note>
-
-</Section>
-
-<Section
-  eyebrow="What I changed"
-  paper
-  title="Shared words like “AI” no longer make two companies a match"
+  eyebrow="Scoring"
+  title="Reducing irrelevant matches"
   lead="I compare each company’s industry and market category. Terms like “AI” and “automation” do not count toward industry fit."
 >
 
@@ -179,7 +196,8 @@ room to distinguish closer matches.
 
 <Section
   eyebrow="One match, start to finish"
-  title="The reasoning stays on screen"
+  paper
+  title="Explaining each recommendation"
   lead="Four screens, from choosing the criteria to opening the explanation for a result."
 >
 
@@ -225,30 +243,13 @@ room to distinguish closer matches.
 </Section>
 
 <Section
-  eyebrow="The redesign"
-  title="Rethinking the dashboard layout"
+  eyebrow="Interface"
+  title="Redesigning the matching dashboard"
   lead="My first redesign changed the colors, type, corners and shadows. The dashboard still looked much the same, so I reorganized the layout around upcoming meetings and teams waiting for a mentor."
 >
 
-The app already used thin borders on white, so the new values made little
-visible difference.
-
-### Choosing a reference
-
-I mocked up the home page and a result card using Cal.com, Linear, Notion and
-Ramp as references.
-
-<Cards
-  items={[
-    ["Cal.com", "Black primary action, gray summary tiles, panels that carry their own header, pill segmented controls."],
-    ["Linear", "Dense, dark-first, monochrome with one accent."],
-    ["Notion", "Document-like, very soft, few containers."],
-    ["Ramp", "Finance-dashboard figures and tables."],
-  ]}
-/>
-
-I chose Cal.com as the reference for the layout. Cal Sans is proprietary, so
-I used Inter at weight 600 with slightly tighter letter spacing for headings.
+I mocked up the home page and a result card in four styles and used Cal.com
+as the reference for the layout.
 
 <Compare
   before="/projects/mentor-matching-console/v3-home-prior.webp"
@@ -256,43 +257,6 @@ I used Inter at weight 600 with slightly tighter letter spacing for headings.
   alt="Home before and after the redesign: five equal count cards under a paragraph of explanation, and the new Home with a one-line header, a dark Next meeting card, three gray counts and two working panels."
 />
 
-</Section>
-
-<Section
-  eyebrow="The decisions"
-  paper
-  title="How I used color for actions and selections"
-  lead="I used black for primary actions and kept indigo for selections and data."
->
-
-Black, or white in dark mode, marks actions: Start matching, Request and the
-logo mark. Indigo marks selected items and data: the selected team’s avatar,
-the division chart and the New status dot. Red is for errors only.
-
-### Upcoming meetings and teams still waiting for a mentor
-
-- **A one-line header.** "Home · 9 teams waiting for a mentor" on the left; on
-  the right, a This week / This month / Cohort switch and the one primary
-  action.
-- **Four summary cards.** I gave the next meeting the widest card so staff
-  could see who was meeting and when.
-- **Two working panels**, each with its header inside the card: Upcoming
-  meetings, and Waiting for a mentor.
-- **The explanatory paragraph** became a one-line note at the foot of the page.
-
-The period switch filters the meeting count, its label and the Upcoming list.
-
-The old home page only showed teams with requests. I added a list of teams
-still waiting for a mentor, with what each wants help with. Selecting a team
-opens Matching with that team already selected.
-
-### Team rows show what the team needs
-
-Rows in the Matching team list used to read “CEO · industry” as one gray line.
-Now the company name comes first with the CEO under it, and the team’s
-help-wanted topics (Regulatory, B2B Sales, Fundraising) appear as tags. Those
-topics are what a mentor is matched on, so I show them in the list where staff
-pick a team. Search covers them too.
 
 ### The result card leads with the reason
 
@@ -316,146 +280,20 @@ rationale sentence, which is the most important text on the card, was cut to a
 fragment, and status text in the footer was clipped. I went back to one card
 per row so the full explanation fits.
 
-<Fold title="Motion details">
-
-### Motion
-
-<Table
-  rows={[
-    ["Before", "After", "Why"],
-    ["The period switch’s white chip jumped to the new option", "It slides there in 220ms, on the project’s one ease-out curve", "The chip moves to the option that was pressed"],
-    ["Changing the period swapped the numbers instantly", "A 180ms blur cross-fade, only on change, not when Home opens", "Home is opened often, so the fade runs only when the period changes"],
-    ["Sidebar and list rows shrank when pressed", "Rows take a surface step instead", "When a full-width row shrank, the list looked like it had jumped"],
-    ["Result cards gained a shadow on hover", "No hover shadow", "The card as a whole is not clickable, so it should not lift like a button"],
-    ["Results appeared all at once", "The cards appear in sequence, within 100ms of each other", "Reviewers can interact with the results during the animation"],
-    ["The new animations had no reduced-motion handling", "Under reduced motion they fade without moving", "People who turn motion off still see that something changed"],
-  ]}
-/>
-
-<Demo
-  src="/projects/mentor-matching-console/clip-dark.mp4"
-  poster="/projects/mentor-matching-console/clip-dark-poster.webp"
-  alt="A film of the Home screen switched from light to dark and back."
-/>
-
-</Fold>
-
 </Section>
 
 <Section
-  eyebrow="Appendix"
-  title="Engineering details"
+  eyebrow="Reflection"
+  title="Limitations and next steps"
+  lead="A reviewer can open a match and see which criteria raised its score."
 >
 
-<Fold title="Public demo implementation">
-
-### Making a public demo
-
-I replaced company records with sample data and moved scoring and storage into the browser.
-
-<Table
-  rows={[
-    ["Original", "Public demo"],
-    ["Google login and a company-domain check", "A demo user, no login"],
-    ["Hosted database and file storage", "localStorage, with cohort backups and a Reset Demo button"],
-    ["Language-model rerank", "Fixed rules in engine.ts"],
-    ["Hosted embeddings", "Hashed local vectors"],
-    ["Email delivery", "A local outbox"],
-    ["Video meeting links", "Fictional example.test links"],
-    ["Real companies and people", "1,900 lines of sample data under the fictional company Northwind Labs"],
-  ]}
-/>
-
-The internal tool scored candidates in the browser, then used a language
-model to rerank them. For the public demo, I translated the reranking
-instructions into TypeScript rules in `engine.ts`. I also rewrote every label
-that said a model had run.
-
-For offline search, `embedText()` uses FNV-1a to map words into a
-192-dimensional vector. It captures shared terms and has no built-in
-understanding of meaning.
-
-### Two problems from the conversion
-
-**Home jumped after loading.** The demo store kept the async functions the
-hosted database had used, so Home first rendered empty and then jumped when the
-saved data loaded. I added `readInitialState()` to read `localStorage` before
-the first render. In my desktop test, CLS fell from 0.120 to 0.
-
-**A badge that disagreed with the score.** A card could say “Same industry”
-even when the ranking penalized the match for being in a different industry.
-I changed the card and the scorer to use the same function.
-
-</Fold>
-
-<Fold title="Accessibility and performance">
-
-### Gray text passed on white but fell below 4.5:1 on the cards
-
-I found these five issues by measuring. None was obvious on a desktop screen.
-
-<Table
-  rows={[
-    ["Issue", "How I found it", "Fix"],
-    ["At 390px, This week and Start matching wrapped onto two lines and the button ran off the right edge", "Screenshot at 390×844", "Labels never wrap. On phones the switch fills one row and the button takes the next"],
-    ["Gray label text on the gray summary cards was 4.43:1, below the 4.5 that WCAG AA needs", "Contrast computed for every text color on every surface", "#6B7280 to #646A76: 4.98 on the gray card, 5.43 on white"],
-    ["The green Same industry label on the gray box was 3.46:1", "The same check", "#059669 to #047857: 5.03"],
-    ["The amber need-coordination text on gray was 4.46:1", "The same check", "#9A6700 to #865A00: 5.54"],
-    ["Opening Why this match made the card jump to full width and pushed its neighbor down", "Measuring card width before and after opening", "The panel opens inside the card in one column; the width stays constant"],
-  ]}
-/>
-
-Cal.com’s gray text, #6B7280, passes on white and fails on Cal.com’s gray card
-color. I had assumed the two were safe to combine until I measured them.
-
-### Checks I repeated after the redesign
-
-I had done four rounds of fixes before the redesign, and I repeated their
-checks afterward.
-
-<Table
-  rows={[
-    ["Round", "What I fixed"],
-    ["Accessibility", "Keyboard access to rows and cards, contrast on the faint text step, focus-trapped dialogs, a live region for toasts, a skip link. 17 findings, all fixed"],
-    ["Test data", "A development-only data switch for extreme, empty, single-record and very large datasets. 12 issues found and fixed. One was a ranking bug: a renamed mentor lost their investment status because it was keyed by name, not id"],
-    ["Layout shift", "Every page measured on Slow 4G with the cache off, at 390px and 1440px. Home went from 0.120 to 0 on desktop and from 0.077 to 0 on mobile"],
-    ["Interaction and motion", "One easing curve, press feedback by shape, tooltips that open instantly after the first. Ten animation findings, all fixed"],
-  ]}
-/>
-
-After the redesign: no horizontal overflow at 390px, no page errors loading Home
-and Matching in light, dark and mobile, and faint text between 5.01 and 5.85:1
-across all four dark surfaces. A 1,000-team list opens in about 110ms. The
-stylesheet still defines one easing curve.
-
-</Fold>
-
-</Section>
-
-<Section
-  eyebrow="What I learned"
-  title="Showing what a match is based on"
-  lead="Keyword overlap gave a wrong match the same high score as a right one, and the score alone gave a reviewer no way to tell them apart."
->
-
-A reviewer can now open a match and see which criteria raised its score. If
-the criteria have changed since the last search, the console flags the results
-and offers to run it again.
-
-### What is still open
-
-- Using black for the main actions left less room for the original indigo.
-- Muted text on the hover state of a gray card is 4.39:1. It lasts only while
-  the pointer is over the card, but it is under 4.5.
-- Teams with a declined request still fall outside the waiting list. I’d
-  check with program staff whether those teams should appear there.
-- The period switch filters meetings only. Teams registered and Matches
-  confirmed stay cohort-wide. The labels say so, but someone may expect every
-  figure to follow the switch.
-- Not checked in a real environment: VoiceOver or NVDA speech, iOS Safari, and
-  200% browser zoom.
-
-### How I used AI
+- The demo’s fixed rules stand in for the language-model reranking, so its
+  rankings are not the internal tool’s.
+- In the demo, teams with a declined request fall outside the waiting list.
+  I’d check with program staff whether those teams should appear there.
+- I measured text contrast and keyboard access in the demo. I have not tested
+  it with a screen reader, on iOS Safari or at 200% browser zoom.
 
 I used Claude Code while preparing the public demo, for code review,
 refactoring, translation, sample data and testing.

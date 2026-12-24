@@ -20,6 +20,7 @@ export function BleedHero({
   title,
   tagline,
   live,
+  liveLabel,
   repo,
   screen = false,
   children,
@@ -28,6 +29,7 @@ export function BleedHero({
   title: string;
   tagline?: string;
   live?: string;
+  liveLabel?: string;
   repo?: string;
   /** The picture is a product screen: set it under the words, not behind them. */
   screen?: boolean;
@@ -59,7 +61,7 @@ export function BleedHero({
         <div className="bleed-hero-foot case-out" style={out(after)}>
           {live && (
             <a href={live} target="_blank" rel="noreferrer" className="pill">
-              Open the live demo
+              {liveLabel ?? "Open the live demo"}
             </a>
           )}
           {repo && (

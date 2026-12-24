@@ -79,6 +79,7 @@ export default async function CaseStudy({ params }: Props) {
             title={project.title}
             tagline={`${project.tagline ?? ""} ${project.taglineAccent ?? ""}`.trim() || undefined}
             live={project.live}
+            liveLabel={project.liveLabel}
             repo={project.repo}
             screen={!project.hero && Boolean(project.coverDark)}
           >
@@ -165,7 +166,7 @@ export default async function CaseStudy({ params }: Props) {
               <div className="case-out case-buttons mt-5 flex flex-wrap gap-2 md:mt-8 md:gap-3" style={out(after)}>
                 {project.live && (
                   <a href={project.live} target="_blank" rel="noreferrer" className="pill">
-                    Open the live demo
+                    {project.liveLabel ?? "Open the live demo"}
                   </a>
                 )}
                 {project.repo && (
@@ -229,11 +230,11 @@ export default async function CaseStudy({ params }: Props) {
                 Try it yourself
               </p>
               <p className="mt-3 text-mist-dim">
-                Try the demo with sample data.
+                {project.liveNote ?? "Try the demo with sample data."}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href={project.live} target="_blank" rel="noreferrer" className="pill">
-                  Open the live demo
+                  {project.liveLabel ?? "Open the live demo"}
                 </a>
                 {project.repo && (
                   <a href={project.repo} target="_blank" rel="noreferrer" className="pill pill-quiet">
@@ -263,7 +264,7 @@ export default async function CaseStudy({ params }: Props) {
         <CaseBar
           title={project.title}
           href={project.live ?? project.repo ?? ""}
-          action={project.live ? "Open the live demo" : "View the code"}
+          action={project.live ? (project.liveLabel ?? "Open the live demo") : "View the code"}
         />
       )}
 

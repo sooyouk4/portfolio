@@ -45,6 +45,10 @@ const Frontmatter = z.object({
   stack: z.array(z.string()).default([]),
   /** The deployed build, if there is one a visitor can open. */
   live: z.url().optional(),
+  /** What the button to the deployed build says, and the line above it at the
+      foot of the page. The defaults describe a demo that runs on sample data. */
+  liveLabel: z.string().min(1).optional(),
+  liveNote: z.string().min(1).optional(),
   /** The source repository, where it is public. */
   repo: z.url().optional(),
   /** One bold line under the title. `taglineAccent` is its ending, set in

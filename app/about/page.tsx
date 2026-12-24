@@ -77,6 +77,17 @@ const PROJECTS: [name: string, kind: string, when: string, href: string, what: s
       "Designed a shared study device with four classmates to help students manage study sessions and breaks.",
       "We redesigned the device around separate focus, collaboration and break modes after prototype testing showed that noise level alone could not tell a productive discussion from a distraction.",
       "After the course ended, I designed and modeled the device in Fusion and created the materials, renders and animations in Blender.",
+      "Made a SwiftUI prototype of the companion app for session check-in, personal goals and study summaries.",
+    ],
+  ],
+  [
+    "Race Story",
+    "Formula 1 data visualization website",
+    "Dec 2026",
+    "/work/race-story",
+    [
+      "Designed a site that replays all 23 races of the 2026 Formula 1 season from timing data. Four races are told in full, and any race can be replayed while following one driver.",
+      "Directed the build with Claude Code, which wrote all of the code, and reviewed and revised each result.",
     ],
   ],
 ];
@@ -140,7 +151,6 @@ export default function About() {
           <ul className="mt-2 space-y-1 leading-[1.5] text-mist-dim">
             <li>B.A. in Art Practice</li>
             <li>Intended second major in Data Science</li>
-            <li>GPA 3.988 / 4.00</li>
             <li>Transferred from UC Irvine</li>
           </ul>
           <p className="mt-4 max-w-[38rem] text-[0.9375rem] leading-[1.5] text-mist-faint">
