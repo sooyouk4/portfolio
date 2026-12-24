@@ -65,7 +65,7 @@ const PROJECTS: [name: string, kind: string, when: string, href: string, what: s
     "/work/portfolio",
     [
       "Built this site in Next.js, React, TypeScript and GSAP. Visitors browse projects by scrolling or by dragging the handle of a capsule machine.",
-      "Standardized typography, spacing and animation across eight pages, and wrote scripts to test page layouts and navigation at desktop and mobile widths.",
+      "Standardized typography, spacing and animations across the portfolio and wrote scripts to test layouts and navigation at desktop and mobile screen sizes.",
     ],
   ],
   [
@@ -87,7 +87,7 @@ const PROJECTS: [name: string, kind: string, when: string, href: string, what: s
     "/work/race-story",
     [
       "Designed a site that replays all 23 races of the 2026 Formula 1 season from timing data. Four races are told in full, and any race can be replayed while following one driver.",
-      "Directed the build with Claude Code, which wrote all of the code, and reviewed and revised each result.",
+      "Directed the design and development of an interactive Formula 1 website using Claude Code, FastF1 and Higgsfield.",
     ],
   ],
 ];

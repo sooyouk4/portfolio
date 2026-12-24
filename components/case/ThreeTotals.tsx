@@ -23,7 +23,7 @@ const FIGURES = [
     value: PORTAL,
     counted: "Charges recorded in the portal",
     missing: "Billed by a provider, not yet recorded",
-    text: "The largest number on the dashboard came from the portal’s own records. Charges the providers had billed but the portal had not recorded yet were not in it.",
+    text: "The most prominent figure on the dashboard showed only the charges recorded in the portal. Charges the providers had billed but the portal had not recorded yet were not in it.",
   },
   {
     key: "platform",

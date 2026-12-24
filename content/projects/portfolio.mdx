@@ -4,7 +4,7 @@ org: "Independent"
 year: "2026"
 role: "Design and build"
 order: 5
-outcome: "Scroll and drag interactions"
+outcome: "Next.js, GSAP and Lenis"
 also: "/projects/portfolio/case-2.webp"
 tint: "ash"
 layout: "bleed"
@@ -14,7 +14,7 @@ tagline: "A portfolio you can browse"
 taglineAccent: "by turning a handle"
 brief:
   resultLabel: "Current design"
-  problem: "I wanted the first thing visitors tried on my site to be something I had designed and coded."
+  problem: "I wanted visitors to interact with something I designed as soon as they entered my portfolio."
   did: "I built a capsule machine that responds to scrolling and dragging. Each project also has its own page that opens directly from Work."
   result: "Each project has one content file. The site uses it to build the capsule, project card, Work listing and case study. I tested the site in desktop Chromium and in Safari on an iPhone simulator."
 cover: "/projects/portfolio/home-2.webp"
@@ -33,12 +33,11 @@ stack:
 <Section
   eyebrow="The idea"
   title="Why a capsule machine"
-  lead="I wanted visitors to interact with something I designed as soon as they entered my portfolio."
+  lead="Turning a handle and opening a capsule felt like a playful way to discover each project."
 >
 
-Turning a handle and opening a capsule felt like a playful way to discover
-each project. I also wanted visitors to be able to skip the interaction, so
-every project opens directly from the Work page.
+I also wanted visitors to be able to skip the interaction, so every project
+opens directly from the Work page.
 
 The first turn of the handle opens my introduction. The second drops a capsule
 for each project. Select a card to open the case study, then use the capsule at
@@ -47,7 +46,6 @@ the bottom of the page to move to the next project.
 <Spec
   rows={[
     ["Home", "Scroll down to advance the animation or up to rewind it"],
-    ["Case studies", "One MDX file per project. Its frontmatter creates the capsule, the card, the Work listing and the page"],
     ["Reduced motion", "With reduced motion enabled, visitors see a still image and a grid of project links"],
   ]}
 />
@@ -118,9 +116,6 @@ The first version used the capsule in seven places, even around the project
 summaries. It felt too playful for the longer case studies, so I kept the
 capsule at the beginning and end of each one and made those pages white.
 
-I tried moving my introduction to the About page, then brought it back to the
-first capsule. The second turn reveals the projects.
-
 With five cards in one row, the screenshots were too small to read. I compared
 three layouts in Figma and chose two wide cards above a row of smaller
 ones. The site now has six projects, with four in the second row.
@@ -159,7 +154,6 @@ through the animation.
 
 ### Limitations
 
-I tested the site in desktop Chromium and in Safari on an iPhone simulator. I
-still need to check desktop Safari and physical phones.
+I still need to check the site in desktop Safari and on physical phones.
 
 </Section>

@@ -17,7 +17,7 @@ cardAlt: "Ranked mentor matches for Kestrel Studio: each card has a score, the c
 coverAlt: "The Mentor Matching Console home screen: nine teams waiting for a mentor, the next meeting, three counts, upcoming meetings, a to-do list naming each stalled introduction, and registrations by division."
 brief:
   problem: "The first version ranked some mentors highly because they used the same words as the applicant, even when they worked in different industries."
-  did: "At SparkLabs, staff used the console to review mentor matches and schedule meetings across 230+ portfolio companies and 300+ program teams. The matching combined heuristic scoring with language-model reranking. I fixed a ranking that rewarded shared keywords and a cache that gave different users different results."
+  did: "At SparkLabs, staff used the console to review mentor matches and schedule meetings across 230+ portfolio companies and 300+ program teams. The matching combined heuristic scoring with language-model reranking. I improved the matching algorithm and resolved a caching issue that caused inconsistent recommendations across users."
   result: "The public demo is a simplified version with fixed rules and fictional companies. In it, turning Industry off with the other four criteria on raises the cross-industry companies in the top ten from two to five."
 tagline: "How industry fit changes"
 taglineAccent: "mentor rankings"
@@ -112,14 +112,28 @@ two to five, and Lumen Atelier moves from 10th to 8th.
     ],
     [
       "46 common terms are excluded from the industry comparison",
-      "For companies in different or unknown markets, I check how much of the overlap comes from those terms. If at least two of them account for 35% or more of the shared words, the scoring rules reduce the Solution and Problem scores by up to 35% and multiply the overall score by 0.92.",
+      "Words such as “AI”, “SaaS” and “automation” appear in many company descriptions. When they account for much of the overlap between two companies in different markets, the match scores lower.",
     ],
     [
       "An unknown industry gets a smaller penalty than a mismatch",
-      "When I cannot identify a company’s industry, I flag the match for review and apply a smaller penalty than I would for a confirmed mismatch. The table below has the numbers.",
+      "When I cannot identify a company’s industry, I flag the match for review and apply a smaller penalty than I would for a confirmed mismatch.",
     ],
   ]}
 />
+
+The adjustment scales with the Industry weight. With Industry off there is no
+boost and no penalty, as the ranking above shows.
+
+<Demo
+  src="/projects/mentor-matching-console/clip-lookalike.mp4"
+  poster="/projects/mentor-matching-console/clip-lookalike-poster.webp"
+  alt="A film of the ranking for Kestrel Studio scrolled from the first result, scored 73, down to Lumen Atelier in tenth place with 17. Its card is opened to the reasoning by axis and a caution about method words."
+  caption="Lumen Atelier stays in the list in 10th place. Both companies use AI. One makes marketing videos and the other designs jewelry."
+/>
+
+<Fold title="Detailed scoring rules">
+
+### Industry factor
 
 <Table
   rows={[
@@ -133,20 +147,12 @@ two to five, and Lumen Atelier moves from 10th to 8th.
 
 I treat two industries as nearby if they share a specific market tag, or if
 one company’s category was inferred from its tags and matches the other’s.
-Words such as “AI”, “SaaS” and “automation” are removed before the tags are
-compared.
+The 46 common terms are removed before the tags are compared.
 
-The adjustment scales with the Industry weight. With Industry off there is no
-boost and no penalty, as the ranking above shows.
-
-<Demo
-  src="/projects/mentor-matching-console/clip-lookalike.mp4"
-  poster="/projects/mentor-matching-console/clip-lookalike-poster.webp"
-  alt="A film of the ranking for Kestrel Studio scrolled from the first result, scored 73, down to Lumen Atelier in tenth place with 17. Its card is opened to the reasoning by axis and a caution about method words."
-  caption="Lumen Atelier stays in the list in 10th place. Both companies use AI. One makes marketing videos and the other designs jewelry."
-/>
-
-<Fold title="Detailed scoring rules">
+For companies in different or unknown markets, I check how much of the
+overlap comes from those terms. If at least two of them account for 35% or
+more of the shared words, the scoring rules reduce the Solution and Problem
+scores by up to 35% and multiply the overall score by 0.92.
 
 ### How the score is put together
 
