@@ -36,6 +36,7 @@ export function Section({
   title,
   lead,
   paper = false,
+  id,
   fold,
   children,
 }: {
@@ -46,6 +47,8 @@ export function Section({
   fold?: string;
   /** Set on a light panel, when the page takes its ground from the capsule. */
   paper?: boolean;
+  /** A name for links within the page. */
+  id?: string;
   children?: ReactNode;
 }) {
   // The opening run: prose, then a Spec, then perhaps a Note.
@@ -58,7 +61,7 @@ export function Section({
   const rest = beside ? kids.slice(at + (noted ? 2 : 1)) : kids;
 
   const section = (
-    <section className="ss-section">
+    <section id={id} className="ss-section scroll-mt-16">
       <div className="ss-rise">
         <p className="ss-eyebrow">{eyebrow}</p>
         <h2 className="ss-h max-w-[24ch]">{title}</h2>

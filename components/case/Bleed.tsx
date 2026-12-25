@@ -22,6 +22,7 @@ export function BleedHero({
   live,
   liveLabel,
   repo,
+  jump,
   screen = false,
   children,
 }: {
@@ -31,6 +32,8 @@ export function BleedHero({
   live?: string;
   liveLabel?: string;
   repo?: string;
+  /** A link to a part of this page, shown first among the buttons. */
+  jump?: { label: string; href: string };
   /** The picture is a product screen: set it under the words, not behind them. */
   screen?: boolean;
   children: ReactNode;
@@ -56,9 +59,14 @@ export function BleedHero({
           </p>
         )}
       </div>
-      {(live || repo) && (
+      {(live || repo || jump) && (
         <div className="bleed-hero-fade">
         <div className="bleed-hero-foot case-out" style={out(after)}>
+          {jump && (
+            <a href={jump.href} className="pill">
+              {jump.label}
+            </a>
+          )}
           {live && (
             <a href={live} target="_blank" rel="noreferrer" className="pill">
               {liveLabel ?? "Open the live demo"}

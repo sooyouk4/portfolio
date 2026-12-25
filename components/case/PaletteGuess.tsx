@@ -62,19 +62,29 @@ export function PaletteGuess() {
   const [rounds, setRounds] = useState<Round[] | null>(null);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<City[]>([]);
+  /** After the score: which of the missed rounds is being looked at again. */
+  const [review, setReview] = useState<number | null>(null);
   const next = useRef<HTMLButtonElement>(null);
 
   const start = () => {
     setRounds(deal());
     setIndex(0);
     setAnswers([]);
+    setReview(null);
   };
 
-  const done = rounds !== null && index >= rounds.length;
-  const round = rounds && !done ? rounds[index] : null;
-  const answer = round ? answers[index] : undefined;
+  const finished = rounds !== null && index >= rounds.length;
+  const missed = rounds && finished ? rounds.map((r, i) => i).filter((i) => answers[i] !== rounds[i].city) : [];
+  const reviewing = finished && review !== null;
+  const done = finished && !reviewing;
+  // The round on the stage: the one being played, or a missed one shown again.
+  const at = reviewing ? missed[review] : index;
+  const round = rounds && !done ? rounds[at] : null;
+  const answer = round ? answers[at] : undefined;
   const answered = answer !== undefined;
   const score = rounds ? answers.filter((a, i) => a === rounds[i].city).length : 0;
+  const right = (city: City) =>
+    rounds ? rounds.filter((r, i) => r.city === city && answers[i] === city).length : 0;
 
   const choose = (city: City) => {
     if (answered) return;
@@ -84,12 +94,18 @@ export function PaletteGuess() {
   };
 
   return (
-    <figure className="case-wide">
+    <figure id="quiz" className="case-wide scroll-mt-20">
       <div className="mx-auto max-w-[46rem] rounded-2xl bg-void-lift p-5 ring-1 ring-inset ring-white/[0.07] md:rounded-3xl md:p-8">
         <div className="flex items-baseline justify-between gap-6">
           <p className="m-0 text-[1.0625rem] font-medium text-mist">Seoul or Los Angeles</p>
           <p className="meta m-0">
-            {round ? `${index + 1} of ${rounds!.length}` : done ? "Finished" : `${LENGTH} palettes`}
+            {reviewing
+              ? `Missed ${review! + 1} of ${missed.length}`
+              : round
+                ? `${index + 1} of ${rounds!.length}`
+                : done
+                  ? "Finished"
+                  : `${LENGTH} palettes`}
           </p>
         </div>
 
@@ -129,15 +145,18 @@ export function PaletteGuess() {
           )}
 
           {done && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-              <p className="m-0 text-[clamp(2.5rem,8vw,4rem)] font-medium leading-none tracking-[-0.03em] tabular-nums text-mist">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-5 text-center sm:gap-2">
+              <p className="m-0 text-[clamp(2.25rem,8vw,4rem)] font-medium leading-none tracking-[-0.03em] tabular-nums text-mist">
                 {score} of {rounds!.length}
               </p>
-              <p className="m-0 mt-2 max-w-[24rem] text-[0.9375rem] leading-[1.45] text-mist-dim">
+              <p className="m-0 mt-1 text-[0.9375rem] leading-[1.45] tabular-nums text-mist sm:mt-2">
+                Seoul {right("seoul")} of {LENGTH / 2}, Los Angeles {right("la")} of {LENGTH / 2}
+              </p>
+              <p className="m-0 max-w-[24rem] text-[0.9375rem] leading-[1.45] text-mist-dim">
                 Guessing at random gets 5 on average. Color alone says less about the city than I
                 expected.
               </p>
-              <ol className="mt-4 flex list-none gap-1.5 p-0" aria-label="Your answers in order">
+              <ol className="mt-2 flex list-none gap-1.5 p-0 sm:mt-4" aria-label="Your answers in order">
                 {rounds!.map((r, i) => (
                   <li key={r.id} className="m-0">
                     <span className="sr-only">
@@ -161,10 +180,24 @@ export function PaletteGuess() {
               Wider bands cover more of the photograph.
             </p>
           )}
+          {done && missed.length > 0 && (
+            <button
+              type="button"
+              className="text-[0.9375rem] leading-[1.45] text-mist underline decoration-[var(--mist-faint)] underline-offset-4"
+              onClick={() => setReview(0)}
+            >
+              {missed.length === 1 ? "See the one you missed" : `See the ${missed.length} you missed`}
+            </button>
+          )}
           {round && answered && (
             <>
               <p className="m-0 text-[0.9375rem] leading-[1.45] text-mist">
-                {answer === round.city ? "Right." : "Not this one."} {round.place}, {round.cityName}.
+                {reviewing
+                  ? `You chose ${answer === "seoul" ? "Seoul" : "Los Angeles"}.`
+                  : answer === round.city
+                    ? "Right."
+                    : "Not this one."}{" "}
+                {round.place}, {round.cityName}.
               </p>
               <p className="meta m-0 mt-1 text-[0.8125rem]">
                 Photograph ©{" "}
@@ -189,7 +222,16 @@ export function PaletteGuess() {
                 {name}
               </button>
             ))}
-          {round && answered && (
+          {reviewing && (
+            <button
+              type="button"
+              className="pill col-span-2 min-h-[3rem] text-center"
+              onClick={() => setReview(review! + 1 < missed.length ? review! + 1 : null)}
+            >
+              {review! + 1 < missed.length ? "Next missed palette" : "Back to the score"}
+            </button>
+          )}
+          {round && answered && !reviewing && (
             <button
               ref={next}
               type="button"
@@ -200,9 +242,14 @@ export function PaletteGuess() {
             </button>
           )}
           {done && (
-            <button type="button" className="pill col-span-2 min-h-[3rem] text-center" onClick={start}>
-              Play again
-            </button>
+            <>
+              <button type="button" className="pill pill-quiet min-h-[3rem] text-center" onClick={start}>
+                Play again
+              </button>
+              <a href="#results" className="pill flex min-h-[3rem] items-center justify-center text-center">
+                See the results
+              </a>
+            </>
           )}
           {rounds === null && <div aria-hidden="true" className="col-span-2 min-h-[3rem]" />}
         </div>

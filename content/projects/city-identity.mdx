@@ -1,21 +1,24 @@
 ---
 title: "City Identity"
 org: "Independent"
-year: "2027"
+year: "2026–2027"
 role: "Research question, data collection and analysis"
-order: 7
+order: 3
 outcome: "394 street photographs measured"
 also: "/projects/city-identity/spread.webp"
 tint: "ash"
 layout: "bleed"
 summary: "I measured the colors of 394 street photographs to test whether Seoul really looks more uniform than Los Angeles."
 hook: "Testing a claim from my own paper with data"
-tagline: "Measuring whether Seoul's streets are more uniform in color"
-taglineAccent: "than Los Angeles's"
+tagline: "Do Seoul's streets look more uniform"
+taglineAccent: "than Los Angeles's?"
+heroLink:
+  label: "Try the quiz"
+  href: "#quiz"
 brief:
   resultLabel: "What I found"
-  problem: "In a 2025 paper I argued that Seoul's streets look uniform and Los Angeles's look varied. The people I surveyed saw Seoul as the more unified city, but nobody had measured it."
-  did: "I set the question and the hypothesis, chose eight neighborhoods, reviewed the photographs and decided how to measure uniformity. Claude Code wrote the collection scripts, the analysis in Python and the guessing game on this page."
+  problem: "In a 2025 paper I argued that Seoul's streets look uniform and Los Angeles's look varied. The people I surveyed saw Seoul as the more unified city, but I hadn't measured it myself."
+  did: "I chose the eight neighborhoods, reviewed 745 street photographs and decided how to measure color uniformity. I also checked how different ways of removing the sky and road affected the results."
   result: "Seoul is a little more uniform, mostly because its colors are less saturated. Most of the gap I first measured was sky."
 cover: "/projects/city-identity/palette-wall.webp"
 hero: "/projects/city-identity/hero.webp"
@@ -34,7 +37,7 @@ stack:
 ---
 <Section
   eyebrow="Why I made this"
-  title="A claim I had made without measuring it"
+  title="Revisiting my 2025 paper"
   lead="In 2025 I wrote a paper comparing how Seoul and Los Angeles look. I described Seoul as visually uniform and Los Angeles as varied."
 >
 
@@ -80,10 +83,12 @@ photograph. I wrote the hypothesis down before collecting anything:
 />
 
 The photographs come from Mapillary, where people upload street-level images
-under a CC BY-SA licence. A script picked them with fixed rules: daytime only,
-at least 30 m apart and no more than 40% from one contributor.
+under a CC BY-SA licence. A script picked the candidates with fixed rules:
+daytime only, at least 30 m apart and no more than 40% of a neighborhood's
+candidates from one contributor.
 
-Then I looked at all 745 downloads and rejected 204 by eye.
+I reviewed all 745 candidates and rejected 204. Of the 541 that passed, a
+script drew 50 at random for each neighborhood. Banpo had only 44.
 
 <Table
   rows={[
@@ -96,6 +101,9 @@ Then I looked at all 745 downloads and rejected 204 by eye.
     ["Blurred, dark, washed out by the sun or indoors", "33"],
   ]}
 />
+
+The 40% limit applied to the candidates, before my review. After it, one
+contributor can make up more of a neighborhood, as in Banpo.
 
 <Note>
 Banpo has 44 photographs. Most Mapillary coverage there was taken from Banpo
@@ -157,6 +165,7 @@ is about the smallest difference a person can see. Then I measured two things.
 
 <Section
   paper
+  id="results"
   eyebrow="Result"
   title="Most of the difference was sky"
   lead="With the whole frame, Seoul looks far more uniform. With sky and road removed, most of that gap closes."
@@ -190,7 +199,7 @@ given me the answer I expected for the wrong reason.
 One difference did hold. Seoul's palettes sit closer to each other in hue and
 saturation, and Seoul's colors are less saturated: 7.2 against 9.3.
 
-### Where the hypothesis holds and where it fails
+### How the neighborhoods compare
 
 The claim is strongest in the apartment district and fails in the old center.
 
@@ -219,7 +228,7 @@ The claim is strongest in the apartment district and fails in the old center.
 
 <Section
   eyebrow="Survey and measurement"
-  title="What people said and what the photographs show"
+  title="Survey results and color measurements"
   lead="The survey asked whether each city's planning feels centralized or decentralized. It did not ask about color."
 >
 
@@ -253,7 +262,7 @@ in LAB units with sky and road removed.
 <Section
   paper
   eyebrow="Reflection"
-  title="Four assumptions that did not hold"
+  title="What I got wrong"
   lead="The middle band would have confirmed my paper. I only saw the problem because I checked what the band kept before using it."
 >
 
@@ -283,9 +292,9 @@ in LAB units with sky and road removed.
 - I chose the eight neighborhoods, and a different eight could move these
   numbers.
 
-I used Claude Code to write the collection scripts, the analysis in Python and
-the guessing game. I set the question and the hypothesis, chose the
-neighborhoods, reviewed the photographs and decided how to measure uniformity.
+I used Claude Code to write the data collection scripts, the Python analysis
+and the guessing game. I defined the research question, chose the methods and
+interpreted the results.
 
 <Fold title="Sources and credits">
 

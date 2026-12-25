@@ -49,6 +49,8 @@ const Frontmatter = z.object({
       foot of the page. The defaults describe a demo that runs on sample data. */
   liveLabel: z.string().min(1).optional(),
   liveNote: z.string().min(1).optional(),
+  /** A button in the opening that jumps to a part of the page, such as a game. */
+  heroLink: z.object({ label: z.string().min(1), href: z.string().startsWith("#") }).optional(),
   /** The source repository, where it is public. */
   repo: z.url().optional(),
   /** One bold line under the title. `taglineAccent` is its ending, set in

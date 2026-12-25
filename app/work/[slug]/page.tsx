@@ -81,6 +81,7 @@ export default async function CaseStudy({ params }: Props) {
             live={project.live}
             liveLabel={project.liveLabel}
             repo={project.repo}
+            jump={project.heroLink}
             screen={!project.hero && Boolean(project.coverDark)}
           >
             <Image
