@@ -661,7 +661,7 @@ export function CapsuleSequence({ projects }: { projects: CapsuleProject[] }) {
             tile and opens there; the tile then rises in its place and the
             capsule is gone. Nothing is left floating above the tiles. */}
         <ul
-          className={`cards absolute inset-x-0 top-1/2 max-md:top-[calc(50%+1.5rem)] max-md:grid-rows-[repeat(3,min(12.0625rem,calc((100svh-5.5rem)/3)))] mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${cardGrid(projects.length, true)} max-w-[76rem]`}
+          className={`cards absolute inset-x-0 top-1/2 max-md:top-[calc(50%+1.5rem)] ${projects.length === 7 ? "max-md:grid-rows-[repeat(4,min(12.0625rem,calc((100svh-6.25rem)/4)))]" : "max-md:grid-rows-[repeat(3,min(12.0625rem,calc((100svh-5.5rem)/3)))]"} mx-auto grid -translate-y-1/2 auto-rows-fr grid-cols-2 gap-3 px-4 md:mt-4 md:gap-5 md:px-10 ${cardGrid(projects.length, true)} max-w-[76rem]`}
           data-six={projects.length >= 6 ? "" : undefined}
         >
           {projects.map((project, i) => (
