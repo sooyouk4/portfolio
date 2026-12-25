@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Compare } from "./Compare";
 import { Demo } from "./Demo";
+import { PaletteGuess } from "./PaletteGuess";
 import { RankingToggle } from "./RankingToggle";
 import { ThreeTotals } from "./ThreeTotals";
 import { ScoreMax } from "./ScoreMax";
@@ -220,6 +221,7 @@ export const mdxComponents = {
   Panel,
   Shot,
   RankingToggle,
+  PaletteGuess,
   ThreeTotals,
   ScoreMax,
   Section,

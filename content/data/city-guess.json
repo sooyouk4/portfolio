@@ -1,0 +1,797 @@
+{
+ "licence": "CC BY-SA 4.0",
+ "rounds": [
+  {
+   "id": "643468995243765",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Banpo",
+   "palette": [
+    [
+     "#2f302b",
+     0.347
+    ],
+    [
+     "#525042",
+     0.251
+    ],
+    [
+     "#777870",
+     0.24
+    ],
+    [
+     "#a4a8a4",
+     0.102
+    ],
+    [
+     "#e2e7e5",
+     0.06
+    ]
+   ],
+   "width": 960,
+   "height": 544,
+   "by": "motov",
+   "year": "2025",
+   "source": "https://www.mapillary.com/app/?pKey=643468995243765"
+  },
+  {
+   "id": "971225633875566",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Banpo",
+   "palette": [
+    [
+     "#121412",
+     0.405
+    ],
+    [
+     "#383939",
+     0.264
+    ],
+    [
+     "#636464",
+     0.182
+    ],
+    [
+     "#232e1b",
+     0.131
+    ],
+    [
+     "#bdc5cd",
+     0.017
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "eneerhut",
+   "year": "2023",
+   "source": "https://www.mapillary.com/app/?pKey=971225633875566"
+  },
+  {
+   "id": "1218512472136027",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Banpo",
+   "palette": [
+    [
+     "#0e0f0f",
+     0.301
+    ],
+    [
+     "#242524",
+     0.228
+    ],
+    [
+     "#3c3b39",
+     0.207
+    ],
+    [
+     "#585654",
+     0.197
+    ],
+    [
+     "#7d7f81",
+     0.067
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "eneerhut",
+   "year": "2023",
+   "source": "https://www.mapillary.com/app/?pKey=1218512472136027"
+  },
+  {
+   "id": "325898199056241",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Mar Vista",
+   "palette": [
+    [
+     "#1b2823",
+     0.446
+    ],
+    [
+     "#486155",
+     0.317
+    ],
+    [
+     "#799583",
+     0.144
+    ],
+    [
+     "#d5ece6",
+     0.085
+    ],
+    [
+     "#29a1e0",
+     0.008
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "lvl5",
+   "year": "2018",
+   "source": "https://www.mapillary.com/app/?pKey=325898199056241"
+  },
+  {
+   "id": "797729467560822",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Mar Vista",
+   "palette": [
+    [
+     "#3d5047",
+     0.262
+    ],
+    [
+     "#62745f",
+     0.215
+    ],
+    [
+     "#1b2827",
+     0.185
+    ],
+    [
+     "#cde4cf",
+     0.183
+    ],
+    [
+     "#98ac99",
+     0.155
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "lvl5",
+   "year": "2018",
+   "source": "https://www.mapillary.com/app/?pKey=797729467560822"
+  },
+  {
+   "id": "564603784975845",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Mar Vista",
+   "palette": [
+    [
+     "#566b5f",
+     0.357
+    ],
+    [
+     "#283c38",
+     0.271
+    ],
+    [
+     "#9fab88",
+     0.144
+    ],
+    [
+     "#e2efde",
+     0.129
+    ],
+    [
+     "#93cee2",
+     0.101
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "lvl5",
+   "year": "2018",
+   "source": "https://www.mapillary.com/app/?pKey=564603784975845"
+  },
+  {
+   "id": "1343375350202520",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Seongsu",
+   "palette": [
+    [
+     "#60706f",
+     0.254
+    ],
+    [
+     "#2a3133",
+     0.25
+    ],
+    [
+     "#46504d",
+     0.196
+    ],
+    [
+     "#89938b",
+     0.167
+    ],
+    [
+     "#b3c0be",
+     0.132
+    ]
+   ],
+   "width": 960,
+   "height": 544,
+   "by": "motov",
+   "year": "2025",
+   "source": "https://www.mapillary.com/app/?pKey=1343375350202520"
+  },
+  {
+   "id": "2625670190945519",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Seongsu",
+   "palette": [
+    [
+     "#2d2c2a",
+     0.362
+    ],
+    [
+     "#3b4149",
+     0.3
+    ],
+    [
+     "#5d5e5f",
+     0.179
+    ],
+    [
+     "#9a9d9b",
+     0.132
+    ],
+    [
+     "#955146",
+     0.026
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "West9876",
+   "year": "2024",
+   "source": "https://www.mapillary.com/app/?pKey=2625670190945519"
+  },
+  {
+   "id": "653827783935591",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Seongsu",
+   "palette": [
+    [
+     "#5d6965",
+     0.358
+    ],
+    [
+     "#404744",
+     0.268
+    ],
+    [
+     "#242a2b",
+     0.195
+    ],
+    [
+     "#79827c",
+     0.139
+    ],
+    [
+     "#b3c3c1",
+     0.04
+    ]
+   ],
+   "width": 960,
+   "height": 544,
+   "by": "motov",
+   "year": "2025",
+   "source": "https://www.mapillary.com/app/?pKey=653827783935591"
+  },
+  {
+   "id": "3954815791305504",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Sawtelle",
+   "palette": [
+    [
+     "#4c5849",
+     0.259
+    ],
+    [
+     "#27332e",
+     0.257
+    ],
+    [
+     "#9da694",
+     0.228
+    ],
+    [
+     "#727b6f",
+     0.205
+    ],
+    [
+     "#c9d7d1",
+     0.051
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "lvl5",
+   "year": "2018",
+   "source": "https://www.mapillary.com/app/?pKey=3954815791305504"
+  },
+  {
+   "id": "265945575215564",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Sawtelle",
+   "palette": [
+    [
+     "#1f231f",
+     0.346
+    ],
+    [
+     "#474b3e",
+     0.31
+    ],
+    [
+     "#828274",
+     0.19
+    ],
+    [
+     "#696b42",
+     0.096
+    ],
+    [
+     "#d0d4cc",
+     0.059
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "lvl5",
+   "year": "2018",
+   "source": "https://www.mapillary.com/app/?pKey=265945575215564"
+  },
+  {
+   "id": "946909459453326",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Sawtelle",
+   "palette": [
+    [
+     "#2a2522",
+     0.272
+    ],
+    [
+     "#524840",
+     0.258
+    ],
+    [
+     "#a1968c",
+     0.241
+    ],
+    [
+     "#7c7067",
+     0.174
+    ],
+    [
+     "#e4e3e1",
+     0.055
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "victuallers",
+   "year": "2019",
+   "source": "https://www.mapillary.com/app/?pKey=946909459453326"
+  },
+  {
+   "id": "974102828604362",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Myeong-dong",
+   "palette": [
+    [
+     "#1c1c1d",
+     0.318
+    ],
+    [
+     "#3f3b3b",
+     0.308
+    ],
+    [
+     "#aaadad",
+     0.148
+    ],
+    [
+     "#705753",
+     0.142
+    ],
+    [
+     "#6f7271",
+     0.084
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "ruslan_fat",
+   "year": "2026",
+   "source": "https://www.mapillary.com/app/?pKey=974102828604362"
+  },
+  {
+   "id": "445690498565897",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Myeong-dong",
+   "palette": [
+    [
+     "#747677",
+     0.257
+    ],
+    [
+     "#9ba1a2",
+     0.227
+    ],
+    [
+     "#505359",
+     0.216
+    ],
+    [
+     "#22262b",
+     0.157
+    ],
+    [
+     "#d7d3c8",
+     0.143
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "zuraimi",
+   "year": "2025",
+   "source": "https://www.mapillary.com/app/?pKey=445690498565897"
+  },
+  {
+   "id": "3673302392897886",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Myeong-dong",
+   "palette": [
+    [
+     "#4c5251",
+     0.283
+    ],
+    [
+     "#727a7c",
+     0.262
+    ],
+    [
+     "#b3bdc4",
+     0.256
+    ],
+    [
+     "#7b95ae",
+     0.157
+    ],
+    [
+     "#727f56",
+     0.043
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "eneerhut",
+   "year": "2023",
+   "source": "https://www.mapillary.com/app/?pKey=3673302392897886"
+  },
+  {
+   "id": "1418136708519595",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Hollywood Blvd",
+   "palette": [
+    [
+     "#555455",
+     0.282
+    ],
+    [
+     "#978e87",
+     0.24
+    ],
+    [
+     "#d2d4d2",
+     0.196
+    ],
+    [
+     "#212228",
+     0.195
+    ],
+    [
+     "#6493bf",
+     0.087
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "jopparn",
+   "year": "2016",
+   "source": "https://www.mapillary.com/app/?pKey=1418136708519595"
+  },
+  {
+   "id": "846055896256408",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Hollywood Blvd",
+   "palette": [
+    [
+     "#0b0f0f",
+     0.486
+    ],
+    [
+     "#272829",
+     0.225
+    ],
+    [
+     "#525355",
+     0.132
+    ],
+    [
+     "#a39c90",
+     0.08
+    ],
+    [
+     "#62789a",
+     0.077
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "sarawabreus",
+   "year": "2016",
+   "source": "https://www.mapillary.com/app/?pKey=846055896256408"
+  },
+  {
+   "id": "209411267659003",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Hollywood Blvd",
+   "palette": [
+    [
+     "#2c2c2b",
+     0.321
+    ],
+    [
+     "#5a564a",
+     0.281
+    ],
+    [
+     "#948a78",
+     0.196
+    ],
+    [
+     "#d7d2bd",
+     0.154
+    ],
+    [
+     "#4e5b78",
+     0.049
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "canadarunner",
+   "year": "2015",
+   "source": "https://www.mapillary.com/app/?pKey=209411267659003"
+  },
+  {
+   "id": "803578783920209",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Jongno 3-ga",
+   "palette": [
+    [
+     "#202120",
+     0.465
+    ],
+    [
+     "#424140",
+     0.265
+    ],
+    [
+     "#dcdbd8",
+     0.098
+    ],
+    [
+     "#7f7d7a",
+     0.091
+    ],
+    [
+     "#a77b54",
+     0.08
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "scangiano",
+   "year": "2017",
+   "source": "https://www.mapillary.com/app/?pKey=803578783920209"
+  },
+  {
+   "id": "951247735415149",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Jongno 3-ga",
+   "palette": [
+    [
+     "#2e2d2e",
+     0.48
+    ],
+    [
+     "#64625e",
+     0.273
+    ],
+    [
+     "#58578a",
+     0.121
+    ],
+    [
+     "#d9d4c1",
+     0.097
+    ],
+    [
+     "#b05755",
+     0.029
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "scangiano",
+   "year": "2017",
+   "source": "https://www.mapillary.com/app/?pKey=951247735415149"
+  },
+  {
+   "id": "764641061941728",
+   "city": "seoul",
+   "cityName": "Seoul",
+   "place": "Jongno 3-ga",
+   "palette": [
+    [
+     "#bbb6ab",
+     0.248
+    ],
+    [
+     "#212225",
+     0.246
+    ],
+    [
+     "#4f4d4d",
+     0.239
+    ],
+    [
+     "#837e77",
+     0.206
+    ],
+    [
+     "#85a0c1",
+     0.061
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "West9876",
+   "year": "2023",
+   "source": "https://www.mapillary.com/app/?pKey=764641061941728"
+  },
+  {
+   "id": "3923769797737754",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Historic Core",
+   "palette": [
+    [
+     "#928575",
+     0.295
+    ],
+    [
+     "#22211d",
+     0.252
+    ],
+    [
+     "#50544c",
+     0.244
+    ],
+    [
+     "#cdd4c5",
+     0.181
+    ],
+    [
+     "#953e35",
+     0.027
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "ekaxi",
+   "year": "2020",
+   "source": "https://www.mapillary.com/app/?pKey=3923769797737754"
+  },
+  {
+   "id": "558072211822374",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Historic Core",
+   "palette": [
+    [
+     "#191618",
+     0.343
+    ],
+    [
+     "#dbc8a6",
+     0.246
+    ],
+    [
+     "#483f39",
+     0.152
+    ],
+    [
+     "#91836b",
+     0.139
+    ],
+    [
+     "#eef2ef",
+     0.12
+    ]
+   ],
+   "width": 960,
+   "height": 720,
+   "by": "moeizlack",
+   "year": "2015",
+   "source": "https://www.mapillary.com/app/?pKey=558072211822374"
+  },
+  {
+   "id": "458173511908093",
+   "city": "la",
+   "cityName": "Los Angeles",
+   "place": "Historic Core",
+   "palette": [
+    [
+     "#272327",
+     0.278
+    ],
+    [
+     "#c5bebb",
+     0.241
+    ],
+    [
+     "#6b6a71",
+     0.23
+    ],
+    [
+     "#a67d65",
+     0.2
+    ],
+    [
+     "#364274",
+     0.051
+    ]
+   ],
+   "width": 960,
+   "height": 540,
+   "by": "wsp_us",
+   "year": "2017",
+   "source": "https://www.mapillary.com/app/?pKey=458173511908093"
+  }
+ ]
+}
