@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import data from "@/content/data/city-guess.json";
 
 /**
- * The case study's question, handed to the reader: here are the five colours
+ * The case study's question, handed to the reader: here are the five colors
  * of one street photograph, with sky and road removed. Seoul or Los Angeles?
  *
  * Nothing is computed here. Each palette is the notebook's own output for that
@@ -98,7 +98,7 @@ export function PaletteGuess() {
           {rounds === null && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
               <p className="m-0 max-w-[26rem] text-[1.0625rem] leading-[1.4] text-mist-dim">
-                Each palette is five colours taken from one street photograph, with the sky and the
+                Each palette is five colors taken from one street photograph, with the sky and the
                 road removed. Guess which city it came from.
               </p>
               <button type="button" className="pill" onClick={start}>
@@ -134,7 +134,7 @@ export function PaletteGuess() {
                 {score} of {rounds!.length}
               </p>
               <p className="m-0 mt-2 max-w-[24rem] text-[0.9375rem] leading-[1.45] text-mist-dim">
-                Guessing at random gets 5 on average. Colour alone says less about the city than I
+                Guessing at random gets 5 on average. Color alone says less about the city than I
                 expected.
               </p>
               <ol className="mt-4 flex list-none gap-1.5 p-0" aria-label="Your answers in order">
@@ -209,7 +209,7 @@ export function PaletteGuess() {
       </div>
 
       <figcaption className="meta mx-auto mt-4 max-w-[42rem] leading-[1.45]">
-        24 photographs, three from each neighbourhood, ten per game. Nothing is saved.
+        24 photographs, three from each neighborhood, ten per game. Nothing is saved.
       </figcaption>
     </figure>
   );

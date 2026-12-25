@@ -1,25 +1,30 @@
 ---
 title: "City Identity"
 org: "Independent"
-year: "2026"
+year: "2027"
 role: "Research question, data collection and analysis"
 order: 7
 outcome: "394 street photographs measured"
+also: "/projects/city-identity/spread.webp"
 tint: "ash"
-summary: "I measured the colours of 394 street photographs to test whether Seoul really looks more uniform than Los Angeles."
+layout: "bleed"
+summary: "I measured the colors of 394 street photographs to test whether Seoul really looks more uniform than Los Angeles."
 hook: "Testing a claim from my own paper with data"
-tagline: "Is Seoul's street colour more uniform"
+tagline: "Measuring whether Seoul's streets are more uniform in color"
 taglineAccent: "than Los Angeles's"
 brief:
   resultLabel: "What I found"
   problem: "In a 2025 paper I argued that Seoul's streets look uniform and Los Angeles's look varied. The people I surveyed saw Seoul as the more unified city, but nobody had measured it."
-  did: "I chose eight neighbourhoods, collected and reviewed the photographs, wrote the analysis in Python and built the guessing game on this page."
-  result: "Seoul is a little more uniform, mostly because its colours are less saturated. Most of the gap I first measured was sky."
+  did: "I set the question and the hypothesis, chose eight neighborhoods, reviewed the photographs and decided how to measure uniformity. Claude Code wrote the collection scripts, the analysis in Python and the guessing game on this page."
+  result: "Seoul is a little more uniform, mostly because its colors are less saturated. Most of the gap I first measured was sky."
 cover: "/projects/city-identity/palette-wall.webp"
+hero: "/projects/city-identity/hero.webp"
+heroPosition: "50% 100%"
 repo: "https://github.com/sooyouk4/city-identity"
-coverAlt: "Eight panels of thin colour columns, one column per street photograph: four Seoul neighbourhoods on the left in greys and four Los Angeles neighbourhoods on the right with more green and tan."
+coverAlt: "Eight panels of thin color columns, one column per street photograph: four Seoul neighborhoods on the left in grays and four Los Angeles neighborhoods on the right with more green and tan."
 stack:
   - "Python"
+  - "Jupyter Notebook"
   - "NumPy and pandas"
   - "scikit-learn"
   - "scikit-image"
@@ -28,7 +33,7 @@ stack:
   - "Mapillary API"
 ---
 <Section
-  eyebrow="Question"
+  eyebrow="Why I made this"
   title="A claim I had made without measuring it"
   lead="In 2025 I wrote a paper comparing how Seoul and Los Angeles look. I described Seoul as visually uniform and Los Angeles as varied."
 >
@@ -37,11 +42,11 @@ The paper rests on reading and on an online survey I ran with 48 people. They
 saw Seoul as the more unified of the two. That is a perception, and I wanted
 to know whether a camera sees the same thing.
 
-I narrowed the question to colour, because colour can be measured from a
+I narrowed the question to color, because color can be measured from a
 photograph. I wrote the hypothesis down before collecting anything:
 
-- One Seoul street photograph holds a narrower range of colours than one from Los Angeles
-- Two Seoul photographs look more alike in colour than two from Los Angeles
+- One Seoul street photograph holds a narrower range of colors than one from Los Angeles
+- Two Seoul photographs look more alike in color than two from Los Angeles
 
 [Read the paper](/papers/visual-aesthetics-urban-branding.pdf)
 
@@ -49,7 +54,7 @@ photograph. I wrote the hypothesis down before collecting anything:
 
 <Section
   eyebrow="Try it"
-  title="Guess the city from five colours"
+  title="Guess the city from five colors"
   lead="Before the results, try the question yourself. Each palette comes from one photograph in the study."
 >
 
@@ -58,9 +63,10 @@ photograph. I wrote the hypothesis down before collecting anything:
 </Section>
 
 <Section
+  paper
   eyebrow="Data"
-  title="Eight neighbourhoods and 394 photographs"
-  lead="I paired four kinds of neighbourhood across the two cities and took up to 50 photographs from each."
+  title="Eight neighborhoods and 394 photographs"
+  lead="I paired four kinds of neighborhood across the two cities and took up to 50 photographs from each."
 >
 
 <Table
@@ -69,7 +75,7 @@ photograph. I wrote the hypothesis down before collecting anything:
     ["Residential", "Banpo apartments", "Mar Vista"],
     ["Commercial", "Seongsu", "Sawtelle"],
     ["Tourist", "Myeong-dong", "Hollywood Boulevard"],
-    ["Old centre", "Jongno 3-ga and Ikseon-dong", "Historic Core"],
+    ["Old center", "Jongno 3-ga and Ikseon-dong", "Historic Core"],
   ]}
 />
 
@@ -94,7 +100,7 @@ Then I looked at all 745 downloads and rejected 204 by eye.
 <Note>
 Banpo has 44 photographs. Most Mapillary coverage there was taken from Banpo
 Bridge and the riverside expressway, which I rejected. Every city figure on
-this page is the average of its four neighbourhoods, so Banpo counts the same
+this page is the average of its four neighborhoods, so Banpo counts the same
 as the others.
 </Note>
 
@@ -103,11 +109,11 @@ as the others.
 <Section
   eyebrow="Method"
   title="Removing the sky and the road"
-  lead="Sky and road are not the street's own colour, so I had to take them out before measuring."
+  lead="Sky and road are not the street's own color, so I had to take them out before measuring."
 >
 
 My first plan was to keep a band across the middle of each photograph. Before
-trusting it I labelled every pixel with a pretrained segmentation model and
+trusting it I labeled every pixel with a pretrained segmentation model and
 checked what the band kept.
 
 <Table
@@ -122,27 +128,27 @@ checked what the band kept.
 
 The band left twice as much sky and road in Los Angeles as in Seoul, and it
 threw away half of the street in both. I dropped it and removed the pixels the
-model labelled as sky or road.
+model labeled as sky or road.
 
 <Figure
   src="/projects/city-identity/method.webp"
-  alt="Four street photographs, each shown three ways: the original, the same photograph with sky and road blanked out, and a column of five colour bands."
-  caption="Each photograph, the pixels that are measured and its five colours. Photographs © West9876, lvl5, scangiano and jesolem, via Mapillary, CC BY-SA."
+  alt="Four street photographs, each shown three ways: the original, the same photograph with sky and road blanked out, and a column of five color bands."
+  caption="Each photograph, the pixels that are measured and its five colors. Photographs © West9876, lvl5, scangiano and jesolem, via Mapillary, CC BY-SA."
   height={1997}
 />
 
-I converted each photograph to CIELAB, a colour space where a distance of 1
+I converted each photograph to CIELAB, a color space where a distance of 1
 is about the smallest difference a person can see. Then I measured two things.
 
 <Cards
   items={[
     [
       "Spread inside one photograph",
-      "How far the pixels sit from the photograph's average colour. A low number means the photograph is close to one colour.",
+      "How far the pixels sit from the photograph's average color. A low number means the photograph is close to one color.",
     ],
     [
       "Distance between two photographs",
-      "Each photograph is reduced to five colours with K-means. The distance is how much colour has to move to turn one palette into the other.",
+      "Each photograph is reduced to five colors with K-means. The distance is how much color has to move to turn one palette into the other.",
     ],
   ]}
 />
@@ -150,6 +156,7 @@ is about the smallest difference a person can see. Then I measured two things.
 </Section>
 
 <Section
+  paper
   eyebrow="Result"
   title="Most of the difference was sky"
   lead="With the whole frame, Seoul looks far more uniform. With sky and road removed, most of that gap closes."
@@ -171,40 +178,40 @@ is about the smallest difference a person can see. Then I measured two things.
   ]}
 />
 
-A Los Angeles photograph is about a third blue sky over a grey road. That is a
-wide range of colour inside one image, and the sky changes from one image to
+A Los Angeles photograph is about a third blue sky over a gray road. That is a
+wide range of color inside one image, and the sky changes from one image to
 the next. Once it is gone, a Seoul photograph is only slightly narrower in
-colour than one from Los Angeles, and the range in brackets includes zero.
+color than one from Los Angeles, and the range in brackets includes zero.
+The brackets are 95% bootstrap intervals.
 
 The middle band would have reported the largest gaps of all. It would have
 given me the answer I expected for the wrong reason.
 
 One difference did hold. Seoul's palettes sit closer to each other in hue and
-saturation, and Seoul's colours are less saturated: 7.2 against 9.3.
+saturation, and Seoul's colors are less saturated: 7.2 against 9.3.
 
-</Section>
+### Where the hypothesis holds and where it fails
 
-<Section
-  eyebrow="By neighbourhood"
-  title="Where the hypothesis holds and where it fails"
-  lead="The claim is strongest in the apartment district and fails in the old centre."
->
+The claim is strongest in the apartment district and fails in the old center.
 
 <Figure
   src="/projects/city-identity/spread.webp"
-  alt="Dot plot with one dot per photograph in four rows of paired neighbourhoods. Banpo's average of 20.3 is well below Mar Vista's 23.9, while Jongno 3-ga at 24.8 and Historic Core at 24.6 are level."
-  caption="Colour spread inside each photograph, sky and road removed. Each dot is a photograph and each bar is a neighbourhood's average."
+  alt="Dot plot with one dot per photograph in four rows of paired neighborhoods. Banpo's average of 20.3 is well below Mar Vista's 23.9, while Jongno 3-ga at 24.8 and Historic Core at 24.6 are level."
+  caption="Color spread inside each photograph, sky and road removed. Each dot is a photograph and each bar is a neighborhood's average."
   height={963}
 />
 
-- **Banpo is the most uniform of the eight.** My paper built its case on grey apartment blocks, and that is where the numbers agree with it
-- **Jongno 3-ga is as varied as Historic Core.** Signs, awnings and market stalls put as much colour into one photograph as anything in Los Angeles
-- **Los Angeles is not evenly varied.** Historic Core's palettes are closer to every Seoul neighbourhood than to Mar Vista
+- Banpo is the most uniform of the eight. My paper built its case on gray
+  apartment blocks, and that is where the numbers agree with it.
+- Jongno 3-ga is as varied as Historic Core. Signs, awnings and market stalls
+  put as much color into one photograph as anything in Los Angeles.
+- Los Angeles is not evenly varied. Historic Core's palettes are closer to
+  every Seoul neighborhood than to Mar Vista.
 
 <Figure
   src="/projects/city-identity/palette-wall.webp"
-  alt="Eight panels of thin colour columns, one column per photograph. The Seoul panels are mostly grey. The Los Angeles panels carry more green, tan and pale blue."
-  caption="Every photograph as one column of its five colours, sky and road removed."
+  alt="Eight panels of thin color columns, one column per photograph. The Seoul panels are mostly gray. The Los Angeles panels carry more green, tan and pale blue."
+  caption="Every photograph as one column of its five colors, sky and road removed."
   height={1264}
 />
 
@@ -213,7 +220,7 @@ saturation, and Seoul's colours are less saturated: 7.2 against 9.3.
 <Section
   eyebrow="Survey and measurement"
   title="What people said and what the photographs show"
-  lead="The survey asked whether each city's planning feels centralized or decentralized. It did not ask about colour."
+  lead="The survey asked whether each city's planning feels centralized or decentralized. It did not ask about color."
 >
 
 The first answer on the scale was "Mostly centralized, unified and coordinated
@@ -225,7 +232,7 @@ design". It is the closest the survey comes to asking about uniformity.
     ["Survey, October 2025: chose mostly centralized", "45.8%", "16.7%"],
     ["Survey: chose somewhat centralized", "25%", "41.7%"],
     ["Survey: chose a balanced mix", "18.8%", "27.1%"],
-    ["Measurement, 2026: colour spread in one photograph", "22.9", "24.3"],
+    ["Measurement: color spread in one photograph", "22.9", "24.3"],
     ["Measurement: palette distance between photographs", "15.0", "17.6"],
     ["Measurement: saturation", "7.2", "9.3"],
   ]}
@@ -237,39 +244,48 @@ survey gap is much wider than the measured one.
 
 <Note>
 The two halves of the table do not ask the same question. The survey is about
-how planning feels and the measurement is about colour only. Measurements are
+how planning feels and the measurement is about color only. Measurements are
 in LAB units with sky and road removed.
 </Note>
 
 </Section>
 
 <Section
-  eyebrow="What I got wrong"
-  title="Four assumptions that did not survive"
+  paper
+  eyebrow="Reflection"
+  title="Four assumptions that did not hold"
+  lead="The middle band would have confirmed my paper. I only saw the problem because I checked what the band kept before using it."
 >
 
 <Table
   rows={[
     ["I assumed", "What happened"],
     ["Cropping the top and bottom removes sky and road", "It left twice as much of them in Los Angeles and discarded half of the street"],
-    ["A box around a neighbourhood gives me that neighbourhood", "A larger box around Sawtelle returned 71 photographs of the 405 freeway"],
+    ["A box around a neighborhood gives me that neighborhood", "A larger box around Sawtelle returned 71 photographs of the 405 freeway"],
     ["Fifty photographs are fifty observations", "One dashcam on one morning supplies 28 of Banpo's 44"],
     ["Uniform means one thing", "The two metrics gave different strengths of answer, and saturation was the steadier difference"],
   ]}
 />
 
-</Section>
+### Limitations
 
-<Section
-  eyebrow="Limits"
-  title="What this cannot show"
->
+- The sample is small and uneven. Each neighborhood has 3 to 15 contributors.
+  I report ranges and do not claim statistical significance. The ranges redraw
+  whole contributors, so they are wide.
+- The cameras, years and weather differ. Most Los Angeles photographs are from
+  2014 to 2021 in sun. Many Seoul photographs are from 2023 to 2026, and a
+  large share of Banpo and Seongsu is from one overcast morning. Part of
+  Seoul's lower saturation could be weather.
+- The viewpoints differ. Los Angeles is seen from a car on wide roads. Much of
+  Seoul is seen on foot in narrow streets.
+- All of the photographs are from the daytime. Seoul's signs are lit at night,
+  and this study does not include that.
+- I chose the eight neighborhoods, and a different eight could move these
+  numbers.
 
-- **The sample is small and uneven.** Each neighbourhood has 3 to 15 contributors. I report ranges and do not claim statistical significance. The ranges redraw whole contributors, so they are wide
-- **The cameras, years and weather differ.** Most Los Angeles photographs are from 2014 to 2021 in sun. Many Seoul photographs are from 2023 to 2026, and a large share of Banpo and Seongsu is from one overcast morning. Part of Seoul's lower saturation could be weather
-- **The viewpoints differ.** Los Angeles is seen from a car on wide roads. Much of Seoul is seen on foot in narrow streets
-- **Daytime only.** Seoul's signs are lit at night, which this cannot see
-- **Eight neighbourhoods are not two cities.** I chose them, and a different eight could move these numbers
+I used Claude Code to write the collection scripts, the analysis in Python and
+the guessing game. I set the question and the hypothesis, chose the
+neighborhoods, reviewed the photographs and decided how to measure uniformity.
 
 <Fold title="Sources and credits">
 
